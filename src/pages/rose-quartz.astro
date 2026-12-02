@@ -2,7 +2,9 @@
 import ConceptLayout from "../layouts/ConceptLayout.astro";
 import BrandLogo from "../components/BrandLogo.astro";
 import InstallmentCalc from "../components/InstallmentCalc.astro";
+import SignatureCapsules from "../components/SignatureCapsules.astro";
 import GalleryLightbox from "../components/GalleryLightbox.astro";
+import FaqSection from "../components/FaqSection.astro";
 import Footer from "../components/Footer.astro";
 import { EMPIRE_DATA } from "../data/empire";
 import "../styles/theme-rose.css";
@@ -11,7 +13,7 @@ const orderedCourses = [
   EMPIRE_DATA.courses[2], // Flagship Profesionalna first (zero overlap with Hero)
   EMPIRE_DATA.courses[1], // Napredna
   EMPIRE_DATA.courses[3], // Izrada
-  EMPIRE_DATA.courses[0]  // Osnovna (hero-rose uses a distinct crop, kept last here)
+  EMPIRE_DATA.courses[0]  // Osnovna
 ];
 ---
 
@@ -24,13 +26,14 @@ const orderedCourses = [
     <header class="rq-header" data-site-header>
       <div class="rq-header-inner">
         <BrandLogo href="#vrh" />
-        <nav class="rq-nav" aria-label="Glavna navigacija">
-          <a href="#kalkulator">Kalkulator rata</a>
+        <nav class="rq-nav" data-scrollspy-nav aria-label="Glavna navigacija">
+          <span class="rq-nav-indicator" data-nav-indicator aria-hidden="true"></span>
+          <a href="#kalkulator">Kalkulator</a>
           <a href="#edukacije">Programi</a>
           <a href="#radovi">Radovi</a>
           <a href="#o-meni">Olga Kovtunets</a>
           <a href="#fransiza">Franšiza</a>
-          <a href="#kontakti">Kontakti</a>
+          <a href="#faq">Pitanja</a>
         </nav>
         <div style="display: flex; align-items: center; gap: 8px;">
           <button type="button" class="btn-primary" data-book>Prijava</button>
@@ -46,7 +49,7 @@ const orderedCourses = [
           <a href="#radovi">Moji radovi</a>
           <a href="#o-meni">Olga Kovtunets</a>
           <a href="#fransiza">Empire Franšiza</a>
-          <a href="#kontakti">Kontakti u Osijeku</a>
+          <a href="#faq">Česta pitanja</a>
         </nav>
       </div>
     </header>
@@ -62,15 +65,25 @@ const orderedCourses = [
             <button type="button" class="path-btn" data-path="nadogradnja" aria-pressed="false">Želim nadogradnju</button>
             <button type="button" class="path-btn" data-path="fransiza" aria-pressed="false">Franšiza</button>
           </div>
-          <h1 id="pathTitle">Postani certificirana majstorica u 1 do 3 dana</h1>
-          <p id="pathCopy" class="rq-hero-copy">Praktična nastava u Osijeku s plaćanjem na 2 do 4 rate i prvim zaradama većim od 1.000 € mjesečno.</p>
+          <div id="pathTextWrap">
+            <h1 id="pathTitle">Postani certificirana majstorica u 1 do 3 dana</h1>
+            <p id="pathCopy" class="rq-hero-copy">Praktična nastava u Osijeku s plaćanjem na 2 do 4 rate i prvim zaradama većim od 1.000 € mjesečno.</p>
+          </div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
             <button id="pathCta" type="button" class="btn-primary" data-book data-course="Profesionalna">Prijavi se na edukaciju</button>
             <a id="pathJump" href="#kalkulator" class="btn-secondary">Izračunaj ratu</a>
           </div>
         </div>
         <div class="rq-hero-img">
-          <img id="pathImg" src="/assets/web/hero-rose.webp" width="1200" height="1476" fetchpriority="high" alt="Olga Kovtunets podučava polaznicu u studiju u Osijeku" />
+          <img
+            id="pathImg"
+            src="/assets/web/hero-rose.webp"
+            width="1200"
+            height="1476"
+            fetchpriority="high"
+            data-parallax
+            alt="Olga Kovtunets podučava polaznicu u studiju u Osijeku"
+          />
         </div>
       </div>
     </section>
@@ -86,9 +99,16 @@ const orderedCourses = [
 
         <div class="cards-grid">
           {orderedCourses.map((c, idx) => (
-            <article class={`course-card ${c.isFlagship ? "is-flagship" : ""}`} data-reveal style={`--stagger: ${idx % 2};`}>
+            <article class={`course-card ${c.isFlagship ? "is-flagship" : ""}`} data-reveal data-glow-card style={`--stagger: ${idx % 2};`}>
               <div class="card-img">
-                <img src={c.image} width="1400" height="2100" loading="lazy" alt={c.title} />
+                <img
+                  src={c.image}
+                  width="1400"
+                  height="2100"
+                  loading="lazy"
+                  alt={c.title}
+                  style={`object-position: ${c.imagePosition};`}
+                />
               </div>
               <div class="card-body">
                 <div>
@@ -122,16 +142,7 @@ const orderedCourses = [
 
     <section id="radovi" class="well-band">
       <div class="wrap">
-        <div class="proof-pair" data-reveal>
-          <img src={EMPIRE_DATA.signature.image} width="1400" height="1866" loading="lazy" alt={EMPIRE_DATA.signature.alt} />
-          <div class="sec-head" style="margin-bottom: 0;">
-            <h2>{EMPIRE_DATA.signature.title}</h2>
-            <p>{EMPIRE_DATA.signature.copy}</p>
-            <div style="margin-top: 12px;">
-              <button type="button" class="btn-primary" data-book data-course="Osnovna" data-payment="Na 4 rate">Prijavi se s 0 iskustva</button>
-            </div>
-          </div>
-        </div>
+        <SignatureCapsules ctaCourse="Osnovna" ctaLabel="Prijavi se s 0 iskustva" />
         <GalleryLightbox />
       </div>
     </section>
@@ -146,7 +157,7 @@ const orderedCourses = [
             <div class="stat-strip">
               {EMPIRE_DATA.founder.stats.map((s) => (
                 <div>
-                  <strong>{s.value}</strong>
+                  <strong data-count={s.num} data-suffix={s.suffix}>{s.value}</strong>
                   <span>{s.label}</span>
                 </div>
               ))}
@@ -156,7 +167,7 @@ const orderedCourses = [
 
         <div class="reviews">
           {EMPIRE_DATA.testimonials.map((t, idx) => (
-            <article class="rev-card" data-reveal style={`--stagger: ${idx};`}>
+            <article class="rev-card" data-reveal data-glow-card style={`--stagger: ${idx};`}>
               <img src={t.image} width="800" height="1067" loading="lazy" alt={`Polaznica ${t.name}`} />
               <blockquote>„{t.quote}“</blockquote>
               <cite>{t.name}</cite>
@@ -187,23 +198,10 @@ const orderedCourses = [
 
     <section id="faq">
       <div class="wrap">
-        <div class="sec-head" data-reveal>
-          <h2>Pitanja prije upisa</h2>
-        </div>
-        <div class="faq-list" data-reveal>
-          {EMPIRE_DATA.faq.map((f) => (
-            <details class="faq-item">
-              <summary>
-                <span>{f.q}</span>
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-              </summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </div>
+        <FaqSection />
       </div>
     </section>
   </main>
 
-  <Footer />
+  <Footer variant="rose" />
 </ConceptLayout>

@@ -12,6 +12,7 @@ export interface CourseItem {
   monthlyFrom: string;
   support: string;
   image: string;
+  imagePosition: string;
   summary: string;
   outcome: string;
   isFlagship?: boolean;
@@ -36,6 +37,20 @@ export interface FaqItem {
   a: string;
 }
 
+export interface SelectOption {
+  value: string;
+  label: string;
+  meta?: string;
+}
+
+export interface HotspotItem {
+  id: string;
+  x: number;
+  y: number;
+  title: string;
+  desc: string;
+}
+
 export const EMPIRE_DATA = {
   brand: "Empire Beauty",
   city: "Osijek",
@@ -57,6 +72,7 @@ export const EMPIRE_DATA = {
   founder: {
     name: "Olga Kovtunets",
     role: "Međunarodna majstorica i edukatorica za nadogradnju prirodne kose",
+    avatarImage: "/assets/web/avatar-olga.webp",
     quote: "„Ne poučavam samo, vodim svoje učenike do savršenstva.“",
     bioParagraphs: [
       "Međunarodna sam majstorica za nadogradnju prirodne kose s 9 godina iskustva. Usavršavala sam se kod tehnologa vodećih europskih tvrtki u Varšavi i Kijevu.",
@@ -64,9 +80,9 @@ export const EMPIRE_DATA = {
       "Danas mi u Osijek na nadogradnju dolaze klijentice iz cijele Hrvatske, Švedske, Njemačke i Švicarske. Razvila sam vlastiti sustav rada Empire Extension temeljen na preciznosti i očuvanju zdravlja prirodne kose."
     ],
     stats: [
-      { value: "9+", label: "godina iskustva u beauty industriji" },
-      { value: "200+", label: "zadovoljnih klijentica diljem Europe" },
-      { value: "3", label: "autorske metode edukacije" }
+      { value: "9+", num: 9, suffix: "+", label: "godina iskustva u beauty industriji" },
+      { value: "200+", num: 200, suffix: "+", label: "zadovoljnih klijentica diljem Europe" },
+      { value: "3", num: 3, suffix: "", label: "autorske metode edukacije" }
     ],
     mission: "Moja najveća vrijednost je očuvanje zdravlja i kvalitete kose klijentica. Zato osobno educiram svakog majstora i pokazujem sve nijanse struke koje izvedbu čine sigurnom i neprimjetnom."
   },
@@ -86,6 +102,7 @@ export const EMPIRE_DATA = {
       monthlyFrom: "od 175 €/mj.",
       support: "Certifikat po završetku",
       image: "/assets/web/course-01-osnovna.webp",
+      imagePosition: "50% 18%",
       summary: "Praktične osnove rada s ekstenzijama kose za buduće kvalificirane asistente, kapsulatore i početnike koji žele razumjeti pripremu kose.",
       outcome: "Temelj za samostalan rad kao kapsulator ili asistent u salonu.",
       syllabus: [
@@ -110,6 +127,7 @@ export const EMPIRE_DATA = {
       monthlyFrom: "od 250 €/mj.",
       support: "1 mjesec podrške i certifikat",
       image: "/assets/web/course-02-napredna.webp",
+      imagePosition: "50% 24%",
       summary: "Namijenjena iskusnim frizerima i majstorima koji već rade s ekstenzijama te žele usavršiti tehniku, korekciju, brzinu i preciznost spojeva.",
       outcome: "Podizanje kvalitete, brzine i sigurnosti rada s postojećim klijentima.",
       syllabus: [
@@ -137,6 +155,7 @@ export const EMPIRE_DATA = {
       monthlyFrom: "od 375 €/mj.",
       support: "3 mjeseca podrške i certifikat",
       image: "/assets/web/course-03-profesionalna.webp",
+      imagePosition: "50% 30%",
       summary: "Kompletna investicija u novu profesiju od prvih osnova rada s prirodnom kosom do potpuno samostalnog rada s klijentima u salonu.",
       outcome: "Samostalno pružanje usluga uz prihod veći od 1.000 € već s prvim klijentima.",
       isFlagship: true,
@@ -168,6 +187,7 @@ export const EMPIRE_DATA = {
       monthlyFrom: "od 250 €/mj.",
       support: "Materijali uključeni, 3 mj. podrške",
       image: "/assets/web/course-04-izrada.webp",
+      imagePosition: "50% 14%",
       summary: "Za frizere, stručnjake i tvrtke koje žele izrađivati personalizirane tresseve i repove od prirodne kose za klijente, kazalište, film i TV.",
       outcome: "Samostalna izrada, prodaja ili iznajmljivanje gotovih proizvoda od kose. Nova kosa kupuje se zasebno.",
       syllabus: [
@@ -187,8 +207,31 @@ export const EMPIRE_DATA = {
   signature: {
     image: "/assets/web/work-07.webp",
     alt: "Makro prikaz neprimjetnih keratinskih mikro-kapsula uz korijen plave kose",
-    title: "Neprimjetni mikro-spojevi kao potpis rada",
-    copy: "Svaka keratinska kapsula oblikuje se ručno prema gustoći prirodnog pramena. Nema zatezanja korijena, nema vidljivih prijelaza i kosa ostaje zdrava nakon skidanja."
+    title: "Neprimjetni mikro-spojevi pod povećalom",
+    copy: "Svaka keratinska kapsula oblikuje se ručno prema gustoći prirodnog pramena. Nema zatezanja korijena, nema vidljivih prijelaza i kosa ostaje zdrava.",
+    hotspots: [
+      {
+        id: "kapsula",
+        x: 34,
+        y: 52,
+        title: "Mikro-kapsula",
+        desc: "Ručno oblikovani talijanski keratin debljine zrna riže, neprimjetan pod prstima."
+      },
+      {
+        id: "korijen",
+        x: 62,
+        y: 38,
+        title: "Bez opterećenja korijena",
+        desc: "Pravilna raspodjela težine pramena čuva prirodni korijen i zdrav rast kose."
+      },
+      {
+        id: "prijelaz",
+        x: 50,
+        y: 74,
+        title: "Prirodan prijelaz",
+        desc: "Precizno usklađena nijansa spoja i teksture dlake bez vidljive granice."
+      }
+    ] as HotspotItem[]
   },
 
   /* Strictly 7 unique works; work-07.webp stays exclusively in Signature */
@@ -275,11 +318,11 @@ export const EMPIRE_DATA = {
   },
 
   bookingOptions: [
-    "Osnovna edukacija za kapsulatore i asistente (1 dan, 700 €)",
-    "Napredna obuka za stručnjake (1 dan, 1.000 €)",
-    "Profesionalna obuka od nule do stručnjaka (2 dana, 1.500 €)",
-    "Individualna izrada tresseva i repova (3 dana, 1.000 €)",
-    "Empire Franšiza za salone i majstore (od 5.000 €/god.)",
-    "Nadogradnja kose u salonu (konzultacija u Osijeku)"
-  ]
+    { value: "Osnovna edukacija za kapsulatore i asistente (1 dan, 700 €)", label: "Osnovna edukacija za kapsulatore", meta: "1 dan, 700 €" },
+    { value: "Napredna obuka za stručnjake (1 dan, 1.000 €)", label: "Napredna obuka za stručnjake", meta: "1 dan, 1.000 €" },
+    { value: "Profesionalna obuka od nule do stručnjaka (2 dana, 1.500 €)", label: "Profesionalna obuka od nule", meta: "2 dana, 1.500 €" },
+    { value: "Individualna izrada tresseva i repova (3 dana, 1.000 €)", label: "Individualna izrada tresseva i repova", meta: "3 dana, 1.000 €" },
+    { value: "Empire Franšiza za salone i majstore (od 5.000 €/god.)", label: "Empire Franšiza za salone", meta: "od 5.000 €/god." },
+    { value: "Nadogradnja kose u salonu (konzultacija u Osijeku)", label: "Nadogradnja kose u salonu", meta: "Konzultacija, Osijek" }
+  ] as SelectOption[]
 };

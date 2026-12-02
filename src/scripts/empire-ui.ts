@@ -3,23 +3,28 @@ import { EMPIRE_DATA } from "../data/empire";
 export function initEmpireUI(): void {
   initRevealObserver();
   initScrollChrome();
+  initScrollSpy();
   initMobileNav();
+  initSignatureScene();
+  initFaqAccordion();
   initGalleryAndLightbox();
+  initCustomSelects();
   initBookingModal();
   initCourseFilters();
   initPathSwitcher();
   initInstallmentCalc();
+  initCountUp();
+  initHeroParallax();
+  initAmbientGlow();
 }
 
 function initRevealObserver(): void {
   const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
   if (!nodes.length) return;
-
   if (!("IntersectionObserver" in window)) {
     nodes.forEach((n) => n.classList.add("is-visible"));
     return;
   }
-
   const io = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -29,9 +34,8 @@ function initRevealObserver(): void {
         }
       }
     },
-    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
   );
-
   nodes.forEach((el) => io.observe(el));
 }
 
@@ -41,9 +45,7 @@ function initScrollChrome(): void {
   const hero = document.querySelector<HTMLElement>("[data-hero]");
 
   if (header) {
-    const updateHeader = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 28);
-    };
+    const updateHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 28);
     updateHeader();
     window.addEventListener("scroll", updateHeader, { passive: true });
   }
@@ -58,6 +60,54 @@ function initScrollChrome(): void {
     );
     barObserver.observe(hero);
   }
+}
+
+function initScrollSpy(): void {
+  const nav = document.querySelector<HTMLElement>("[data-scrollspy-nav]");
+  if (!nav) return;
+  const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
+  const indicator = nav.querySelector<HTMLElement>("[data-nav-indicator]");
+  const sections = links
+    .map((l) => {
+      const id = l.getAttribute("href")?.slice(1) || "";
+      return { link: l, target: document.getElementById(id) };
+    })
+    .filter((item): item is { link: HTMLAnchorElement; target: HTMLElement } => Boolean(item.target));
+
+  if (!sections.length || !("IntersectionObserver" in window)) return;
+
+  const moveIndicator = (activeLink: HTMLAnchorElement) => {
+    if (!indicator) return;
+    const navRect = nav.getBoundingClientRect();
+    const linkRect = activeLink.getBoundingClientRect();
+    if (linkRect.width === 0) return;
+    const x = linkRect.left - navRect.left;
+    indicator.style.opacity = "1";
+    indicator.style.width = `${linkRect.width}px`;
+    indicator.style.transform = `translateX(${x}px)`;
+  };
+
+  const setActive = (link: HTMLAnchorElement) => {
+    links.forEach((l) => l.classList.toggle("is-active", l === link));
+    moveIndicator(link);
+  };
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible.length) {
+        const hit = sections.find((s) => s.target === visible[0].target);
+        if (hit) setActive(hit.link);
+      }
+    },
+    { rootMargin: "-30% 0px -55% 0px", threshold: [0.05, 0.25] }
+  );
+
+  sections.forEach((s) => io.observe(s.target));
+  window.addEventListener("resize", () => {
+    const active = nav.querySelector<HTMLAnchorElement>("a.is-active");
+    if (active) moveIndicator(active);
+  });
 }
 
 function initMobileNav(): void {
@@ -76,9 +126,7 @@ function initMobileNav(): void {
   });
 
   drawer.addEventListener("click", (e) => {
-    if ((e.target as HTMLElement).closest("a, [data-book]")) {
-      setOpen(false);
-    }
+    if ((e.target as HTMLElement).closest("a, [data-book]")) setOpen(false);
   });
 
   document.addEventListener("keydown", (e) => {
@@ -86,6 +134,72 @@ function initMobileNav(): void {
       setOpen(false);
       toggle.focus();
     }
+  });
+}
+
+function initSignatureScene(): void {
+  const scene = document.querySelector<HTMLElement>("[data-signature-scene]");
+  if (!scene) return;
+
+  const pins = Array.from(scene.querySelectorAll<HTMLButtonElement>("[data-hotspot-btn]"));
+  const specs = Array.from(scene.querySelectorAll<HTMLButtonElement>("[data-hotspot-spec]"));
+
+  const activate = (id: string) => {
+    pins.forEach((p) => {
+      const match = p.dataset.hotspotBtn === id;
+      p.classList.toggle("is-active", match);
+      p.setAttribute("aria-pressed", String(match));
+    });
+    specs.forEach((s) => {
+      const match = s.dataset.hotspotSpec === id;
+      s.classList.toggle("is-active", match);
+      s.setAttribute("aria-pressed", String(match));
+    });
+  };
+
+  pins.forEach((p) => p.addEventListener("click", () => activate(p.dataset.hotspotBtn || "")));
+  specs.forEach((s) => s.addEventListener("click", () => activate(s.dataset.hotspotSpec || "")));
+
+  const stage = scene.querySelector<HTMLElement>("[data-loupe-stage]");
+  const loupe = scene.querySelector<HTMLElement>("[data-macro-loupe]");
+  if (stage && loupe && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    stage.addEventListener("pointermove", (e) => {
+      if ((e.target as HTMLElement).closest("[data-hotspot-btn]")) {
+        stage.classList.remove("is-loupe-active");
+        return;
+      }
+      const rect = stage.getBoundingClientRect();
+      const px = ((e.clientX - rect.left) / rect.width) * 100;
+      const py = ((e.clientY - rect.top) / rect.height) * 100;
+      loupe.style.left = `${px}%`;
+      loupe.style.top = `${py}%`;
+      loupe.style.backgroundPosition = `${px}% ${py}%`;
+      stage.classList.add("is-loupe-active");
+    });
+    stage.addEventListener("pointerleave", () => stage.classList.remove("is-loupe-active"));
+  }
+}
+
+function initFaqAccordion(): void {
+  const items = Array.from(document.querySelectorAll<HTMLElement>("[data-faq-item]"));
+  if (!items.length) return;
+
+  items.forEach((item) => {
+    const trigger = item.querySelector<HTMLButtonElement>("[data-faq-trigger]");
+    if (!trigger) return;
+
+    trigger.addEventListener("click", () => {
+      const isOpen = trigger.getAttribute("aria-expanded") === "true";
+      items.forEach((other) => {
+        const otherBtn = other.querySelector<HTMLButtonElement>("[data-faq-trigger]");
+        other.classList.remove("is-open");
+        otherBtn?.setAttribute("aria-expanded", "false");
+      });
+      if (!isOpen) {
+        item.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+    });
   });
 }
 
@@ -104,19 +218,13 @@ function initGalleryAndLightbox(): void {
       const pct = Math.min(100, Math.max(18, 18 + ratio * 82));
       progress.style.width = `${pct}%`;
     };
-
     track.addEventListener("scroll", updateProgress, { passive: true });
     updateProgress();
 
     const stepSize = () => Math.max(260, Math.round(track.clientWidth * 0.72));
-    prevBtn?.addEventListener("click", () => {
-      track.scrollBy({ left: -stepSize(), behavior: "smooth" });
-    });
-    nextBtn?.addEventListener("click", () => {
-      track.scrollBy({ left: stepSize(), behavior: "smooth" });
-    });
+    prevBtn?.addEventListener("click", () => track.scrollBy({ left: -stepSize(), behavior: "smooth" }));
+    nextBtn?.addEventListener("click", () => track.scrollBy({ left: stepSize(), behavior: "smooth" }));
 
-    // Pointer drag-to-scroll without blocking card click
     let isDown = false;
     let moved = false;
     let startX = 0;
@@ -142,9 +250,7 @@ function initGalleryAndLightbox(): void {
       if (!isDown) return;
       isDown = false;
       track.classList.remove("is-dragging");
-      setTimeout(() => {
-        moved = false;
-      }, 40);
+      setTimeout(() => { moved = false; }, 40);
     });
 
     track.addEventListener("click", (e) => {
@@ -154,9 +260,7 @@ function initGalleryAndLightbox(): void {
         return;
       }
       const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-gallery-index]");
-      if (btn && dialog) {
-        openLightbox(Number(btn.dataset.galleryIndex || "0"));
-      }
+      if (btn && dialog) openLightbox(Number(btn.dataset.galleryIndex || "0"));
     });
   }
 
@@ -193,16 +297,136 @@ function initGalleryAndLightbox(): void {
     if (e.key === "ArrowRight") renderLightbox(currentIndex + 1);
   });
 
-  if (dialog) enableClosedByFallback(dialog);
+  // Touch swipe inside Lightbox
+  if (dialog) {
+    let touchStartX = 0;
+    dialog.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0]?.clientX ?? 0;
+    }, { passive: true });
+    dialog.addEventListener("touchend", (e) => {
+      const dx = (e.changedTouches[0]?.clientX ?? 0) - touchStartX;
+      if (Math.abs(dx) > 48) {
+        renderLightbox(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+      }
+    }, { passive: true });
+    enableClosedByFallback(dialog);
+  }
+}
+
+/* Custom Accessible Combobox Controller (Zero Native <select>) */
+function closeAllCustomSelects(except?: Element): void {
+  document.querySelectorAll<HTMLElement>("[data-custom-select]").forEach((root) => {
+    if (root === except) return;
+    const trig = root.querySelector<HTMLButtonElement>("[data-cs-trigger]");
+    const list = root.querySelector<HTMLElement>("[data-cs-list]");
+    trig?.setAttribute("aria-expanded", "false");
+    if (list) list.hidden = true;
+  });
+}
+
+function setCustomSelectByPredicate(id: string, matchFn: (value: string, label: string) => boolean): void {
+  const input = document.getElementById(id) as HTMLInputElement | null;
+  const root = input?.closest<HTMLElement>("[data-custom-select]");
+  if (!input || !root) return;
+
+  const opts = Array.from(root.querySelectorAll<HTMLElement>("[data-cs-option]"));
+  const target = opts.find((o) => matchFn(o.dataset.value || "", o.dataset.label || ""));
+  if (!target) return;
+
+  input.value = target.dataset.value || "";
+  opts.forEach((o) => o.setAttribute("aria-selected", String(o === target)));
+
+  const disp = root.querySelector<HTMLElement>("[data-cs-display]");
+  const meta = root.querySelector<HTMLElement>("[data-cs-meta]");
+  if (disp) disp.textContent = target.dataset.label || "";
+  if (meta) meta.textContent = target.dataset.meta || "";
+
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+function initCustomSelects(): void {
+  const roots = Array.from(document.querySelectorAll<HTMLElement>("[data-custom-select]"));
+  if (!roots.length) return;
+
+  roots.forEach((root) => {
+    const id = root.dataset.customSelect || "";
+    const trigger = root.querySelector<HTMLButtonElement>("[data-cs-trigger]");
+    const list = root.querySelector<HTMLElement>("[data-cs-list]");
+    const options = Array.from(root.querySelectorAll<HTMLElement>("[data-cs-option]"));
+    if (!trigger || !list || !options.length) return;
+
+    const openList = () => {
+      closeAllCustomSelects(root);
+      list.hidden = false;
+      list.classList.add("is-entering");
+      requestAnimationFrame(() => list.classList.remove("is-entering"));
+      trigger.setAttribute("aria-expanded", "true");
+    };
+
+    const closeList = (restoreFocus = false) => {
+      trigger.setAttribute("aria-expanded", "false");
+      list.hidden = true;
+      if (restoreFocus) trigger.focus();
+    };
+
+    const choose = (opt: HTMLElement) => {
+      setCustomSelectByPredicate(id, (v) => v === (opt.dataset.value || ""));
+      closeList(true);
+    };
+
+    trigger.addEventListener("click", () => {
+      if (trigger.getAttribute("aria-expanded") === "true") {
+        closeList();
+      } else {
+        openList();
+        const active = options.find((o) => o.getAttribute("aria-selected") === "true") || options[0];
+        active.focus();
+      }
+    });
+
+    options.forEach((opt, idx) => {
+      opt.addEventListener("click", () => choose(opt));
+      opt.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          options[(idx + 1) % options.length].focus();
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          options[(idx - 1 + options.length) % options.length].focus();
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          options[0].focus();
+        } else if (e.key === "End") {
+          e.preventDefault();
+          options[options.length - 1].focus();
+        } else if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          choose(opt);
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopPropagation();
+          closeList(true);
+        }
+      });
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!(e.target as HTMLElement).closest("[data-custom-select]")) {
+      closeAllCustomSelects();
+    }
+  });
 }
 
 function initBookingModal(): void {
   const dialog = document.getElementById("bookingModal") as HTMLDialogElement | null;
   if (!dialog) return;
 
-  const courseEl = dialog.querySelector<HTMLSelectElement>("#bmCourse");
-  const payEl = dialog.querySelector<HTMLSelectElement>("#bmPayment");
-  const chanEl = dialog.querySelector<HTMLSelectElement>("#bmChannel");
+  const courseInput = dialog.querySelector<HTMLInputElement>("#bmCourse");
+  const payInput = dialog.querySelector<HTMLInputElement>("#bmPayment");
+  const chanInput = dialog.querySelector<HTMLInputElement>("#bmChannel");
+  const payBtns = Array.from(dialog.querySelectorAll<HTMLButtonElement>("[data-bm-pay]"));
+  const chanBtns = Array.from(dialog.querySelectorAll<HTMLButtonElement>("[data-bm-channel]"));
   const nameEl = dialog.querySelector<HTMLInputElement>("#bmName");
   const phoneEl = dialog.querySelector<HTMLInputElement>("#bmPhone");
   const previewEl = dialog.querySelector<HTMLElement>("#bookingPreviewText");
@@ -210,22 +434,42 @@ function initBookingModal(): void {
   const sendLink = dialog.querySelector<HTMLAnchorElement>("#bmSendLink");
   const sendLabel = dialog.querySelector<HTMLElement>("#bmSendText");
   const copyBtn = dialog.querySelector<HTMLButtonElement>("#bmCopyBtn");
-  const copyStatus = dialog.querySelector<HTMLElement>("#bmCopyStatus");
+  const copyIcon = dialog.querySelector<SVGElement>("#bmCopyIcon");
+  const copiedIcon = dialog.querySelector<SVGElement>("#bmCopiedIcon");
+  const copyLabel = dialog.querySelector<HTMLElement>("#bmCopyLabel");
   const closeBtn = dialog.querySelector<HTMLButtonElement>("#ebCloseModal");
 
-  if (!courseEl || !payEl || !chanEl || !nameEl || !phoneEl || !previewEl || !sendLink || !sendLabel) return;
+  if (!courseInput || !payInput || !chanInput || !nameEl || !phoneEl || !previewEl || !sendLink || !sendLabel) return;
+
+  const setPayment = (val: string) => {
+    payInput.value = val;
+    payBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.bmPay === val)));
+  };
+
+  const setChannel = (val: string) => {
+    chanInput.value = val;
+    chanBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.bmChannel === val)));
+  };
+
+  const resetCopyBtn = () => {
+    if (!copyBtn) return;
+    copyBtn.removeAttribute("data-copied");
+    if (copyIcon) copyIcon.removeAttribute("hidden");
+    if (copiedIcon) copiedIcon.setAttribute("hidden", "");
+    if (copyLabel) copyLabel.textContent = "Kopiraj poruku";
+  };
 
   const buildMessage = () => {
     const ime = nameEl.value.trim() || "zainteresirana polaznica";
     const tel = phoneEl.value.trim();
     const contact = tel ? ` (${tel})` : "";
-    return `Pozdrav Olga! Zovem se ${ime}${contact}. Zanima me: ${courseEl.value}. Plan plaćanja: ${payEl.value}. Možete li mi poslati slobodne termine u Osijeku?`;
+    return `Pozdrav Olga! Zovem se ${ime}${contact}. Zanima me: ${courseInput.value}. Plan plaćanja: ${payInput.value}. Možete li mi poslati slobodne termine u Osijeku?`;
   };
 
   const updatePreview = () => {
     const msg = buildMessage();
     previewEl.textContent = msg;
-    const chan = chanEl.value;
+    const chan = chanInput.value;
     if (chan === "whatsapp") {
       if (chanLabelEl) chanLabelEl.textContent = "WhatsApp obavijest za Empire Beauty, Osijek";
       sendLink.href = `https://wa.me/${EMPIRE_DATA.whatsappNumber}?text=${encodeURIComponent(msg)}`;
@@ -244,24 +488,43 @@ function initBookingModal(): void {
     }
   };
 
-  [courseEl, payEl, chanEl, nameEl, phoneEl].forEach((el) => {
+  payBtns.forEach((b) =>
+    b.addEventListener("click", () => {
+      setPayment(b.dataset.bmPay || "Jednokratno");
+      updatePreview();
+    })
+  );
+  chanBtns.forEach((b) =>
+    b.addEventListener("click", () => {
+      setChannel(b.dataset.bmChannel || "whatsapp");
+      updatePreview();
+    })
+  );
+
+  [courseInput, nameEl, phoneEl].forEach((el) => {
     el.addEventListener("input", updatePreview);
     el.addEventListener("change", updatePreview);
   });
 
-  copyBtn?.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(buildMessage());
-      if (copyStatus) copyStatus.textContent = "Poruka je kopirana u međuspremnik.";
-    } catch {
-      if (copyStatus) copyStatus.textContent = "Kopirajte poruku iz pregleda iznad.";
+  let copyTimer: number | undefined;
+  copyBtn?.addEventListener("click", () => {
+    const msg = buildMessage();
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(msg).catch(() => {});
     }
+    copyBtn.setAttribute("data-copied", "true");
+    if (copyIcon) copyIcon.setAttribute("hidden", "");
+    if (copiedIcon) copiedIcon.removeAttribute("hidden");
+    if (copyLabel) copyLabel.textContent = "Poruka kopirana ✓";
+    window.clearTimeout(copyTimer);
+    copyTimer = window.setTimeout(resetCopyBtn, 2600);
   });
 
   closeBtn?.addEventListener("click", () => dialog.close("close"));
   dialog.addEventListener("close", () => {
     dialog.returnValue = "";
-    if (copyStatus) copyStatus.textContent = "";
+    closeAllCustomSelects();
+    resetCopyBtn();
   });
 
   enableClosedByFallback(dialog);
@@ -274,18 +537,16 @@ function initBookingModal(): void {
     const desiredPay = trigger.dataset.payment;
 
     if (desiredCourse) {
-      const match = Array.from(courseEl.options).find((o) =>
-        o.value.toLowerCase().includes(desiredCourse.toLowerCase())
+      setCustomSelectByPredicate("bmCourse", (v, l) =>
+        v.toLowerCase().includes(desiredCourse.toLowerCase()) ||
+        l.toLowerCase().includes(desiredCourse.toLowerCase())
       );
-      if (match) courseEl.value = match.value;
     }
     if (desiredPay) {
-      const matchPay = Array.from(payEl.options).find((o) =>
-        o.value.toLowerCase().includes(desiredPay.toLowerCase())
-      );
-      if (matchPay) payEl.value = matchPay.value;
+      const matchPay = payBtns.find((b) => (b.dataset.bmPay || "").toLowerCase() === desiredPay.toLowerCase());
+      if (matchPay) setPayment(matchPay.dataset.bmPay || "Jednokratno");
     }
-    if (copyStatus) copyStatus.textContent = "";
+    resetCopyBtn();
     updatePreview();
     dialog.showModal();
     nameEl.focus();
@@ -319,6 +580,7 @@ function initPathSwitcher(): void {
   const ctaEl = document.getElementById("pathCta");
   const jumpEl = document.getElementById("pathJump") as HTMLAnchorElement | null;
   const imgEl = document.getElementById("pathImg") as HTMLImageElement | null;
+  const heroTextWrap = document.getElementById("pathTextWrap");
 
   const PATHS: Record<string, { title: string; copy: string; ctaText: string; course: string; jumpText: string; jumpHref: string; img: string; alt: string }> = {
     edukacija: {
@@ -359,43 +621,83 @@ function initPathSwitcher(): void {
       const cfg = PATHS[key];
       if (!cfg) return;
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      if (titleEl) titleEl.textContent = cfg.title;
-      if (copyEl) copyEl.textContent = cfg.copy;
-      if (ctaEl) {
-        ctaEl.textContent = cfg.ctaText;
-        ctaEl.setAttribute("data-course", cfg.course);
-      }
-      if (jumpEl) {
-        jumpEl.textContent = cfg.jumpText;
-        jumpEl.href = cfg.jumpHref;
-      }
-      if (imgEl) {
-        imgEl.src = cfg.img;
-        imgEl.alt = cfg.alt;
-      }
+
+      heroTextWrap?.classList.add("is-switching");
+      imgEl?.classList.add("is-switching");
+
+      window.setTimeout(() => {
+        if (titleEl) titleEl.textContent = cfg.title;
+        if (copyEl) copyEl.textContent = cfg.copy;
+        if (ctaEl) {
+          ctaEl.textContent = cfg.ctaText;
+          ctaEl.setAttribute("data-course", cfg.course);
+        }
+        if (jumpEl) {
+          jumpEl.textContent = cfg.jumpText;
+          jumpEl.href = cfg.jumpHref;
+        }
+        if (imgEl) {
+          imgEl.src = cfg.img;
+          imgEl.alt = cfg.alt;
+        }
+        heroTextWrap?.classList.remove("is-switching");
+        imgEl?.classList.remove("is-switching");
+      }, 150);
     });
   });
 }
 
 function initInstallmentCalc(): void {
-  const select = document.getElementById("calcCourse") as HTMLSelectElement | null;
+  const input = document.getElementById("calcCourse") as HTMLInputElement | null;
   const pills = document.querySelectorAll<HTMLButtonElement>("[data-rate]");
   const labelEl = document.getElementById("calcSummaryLabel");
   const monthlyEl = document.getElementById("calcMonthly");
   const metaEl = document.getElementById("calcMeta");
   const bookBtn = document.getElementById("calcBookBtn");
-  if (!select || !pills.length || !monthlyEl || !bookBtn) return;
+  if (!input || !pills.length || !monthlyEl || !bookBtn) return;
 
   let activeRate = 4;
+  let currentAmount = 375;
+  let rafId = 0;
 
-  const update = () => {
-    const c = EMPIRE_DATA.courses[Number(select.value) || 0];
+  const animateAmount = (target: number, isSingle: boolean, formattedTotal: string) => {
+    cancelAnimationFrame(rafId);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || isSingle) {
+      currentAmount = target;
+      monthlyEl.textContent = isSingle ? formattedTotal : `${target} € / mj.`;
+      return;
+    }
+    const startVal = currentAmount;
+    const startTime = performance.now();
+    const duration = 260;
+
+    const step = (now: number) => {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(startVal + (target - startVal) * eased);
+      monthlyEl.textContent = `${val} € / mj.`;
+      if (t < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        currentAmount = target;
+      }
+    };
+    rafId = requestAnimationFrame(step);
+  };
+
+  const update = (immediate = false) => {
+    const c = EMPIRE_DATA.courses[Number(input.value) || 0];
     if (!c) return;
     const perMonth = Math.round(c.priceEur / activeRate);
     if (labelEl) {
       labelEl.textContent = activeRate === 1 ? "Jednokratno plaćanje" : `Mjesečni iznos (${activeRate} rate)`;
     }
-    monthlyEl.textContent = activeRate === 1 ? c.priceFormatted : `${perMonth} € / mj.`;
+    if (immediate) {
+      currentAmount = perMonth;
+      monthlyEl.textContent = activeRate === 1 ? c.priceFormatted : `${perMonth} € / mj.`;
+    } else {
+      animateAmount(perMonth, activeRate === 1, c.priceFormatted);
+    }
     if (metaEl) {
       metaEl.textContent = `Ukupno ${c.priceFormatted}, trajanje ${c.durationShort}, ${c.support}.`;
     }
@@ -403,15 +705,83 @@ function initInstallmentCalc(): void {
     bookBtn.setAttribute("data-payment", activeRate === 1 ? "Jednokratno" : `Na ${activeRate} rate`);
   };
 
-  select.addEventListener("change", update);
+  input.addEventListener("change", () => update(false));
   pills.forEach((btn) => {
     btn.addEventListener("click", () => {
       activeRate = Number(btn.dataset.rate || "4");
       pills.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      update();
+      update(false);
     });
   });
-  update();
+  update(true);
+}
+
+function initCountUp(): void {
+  const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-count]"));
+  if (!nodes.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target as HTMLElement;
+        io.unobserve(el);
+        const target = Number(el.dataset.count || "0");
+        const suffix = el.dataset.suffix || "";
+        const start = performance.now();
+        const dur = 760;
+
+        const tick = (now: number) => {
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = `${Math.max(1, Math.round(target * eased))}${suffix}`;
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = `${target}${suffix}`;
+        };
+        requestAnimationFrame(tick);
+      }
+    },
+    { threshold: 0.35 }
+  );
+
+  nodes.forEach((n) => io.observe(n));
+}
+
+function initHeroParallax(): void {
+  const target = document.querySelector<HTMLElement>("[data-parallax]");
+  if (!target) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(min-width: 900px)").matches) return;
+
+  let ticking = false;
+  const update = () => {
+    const shift = Math.min(18, Math.max(-18, window.scrollY * 0.045));
+    target.style.transform = `translate3d(0, ${shift}px, 0) scale(1.03)`;
+    ticking = false;
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
+}
+
+function initAmbientGlow(): void {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  document.querySelectorAll<HTMLElement>("[data-glow-card]").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
 }
 
 function enableClosedByFallback(dialog: HTMLDialogElement): void {

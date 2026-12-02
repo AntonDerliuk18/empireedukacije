@@ -1,0 +1,64 @@
+---
+import type { SelectOption } from "../data/empire";
+
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  options: SelectOption[];
+  initialIndex?: number;
+}
+
+const { id, name, label, options, initialIndex = 0 } = Astro.props;
+const safeIdx = Math.min(options.length - 1, Math.max(0, initialIndex));
+const selected = options[safeIdx];
+const listId = `${id}-listbox`;
+const labelId = `${id}-label`;
+---
+
+<div class="cs-root" data-custom-select={id}>
+  <span id={labelId} class="cs-label">{label}</span>
+  <input type="hidden" id={id} name={name} value={selected.value} />
+
+  <button
+    type="button"
+    class="cs-trigger"
+    role="combobox"
+    aria-haspopup="listbox"
+    aria-expanded="false"
+    aria-labelledby={`${labelId} ${id}-val`}
+    aria-controls={listId}
+    data-cs-trigger
+  >
+    <span class="cs-trigger-main" id={`${id}-val`}>
+      <span class="cs-trigger-text" data-cs-display>{selected.label}</span>
+      {selected.meta && <span class="cs-trigger-meta" data-cs-meta>{selected.meta}</span>}
+    </span>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="cs-chevron" aria-hidden="true">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </button>
+
+  <ul id={listId} class="cs-list" role="listbox" aria-labelledby={labelId} hidden data-cs-list>
+    {options.map((opt, idx) => (
+      <li
+        role="option"
+        tabindex="-1"
+        class="cs-option"
+        aria-selected={idx === safeIdx ? "true" : "false"}
+        data-cs-option
+        data-value={opt.value}
+        data-label={opt.label}
+        data-meta={opt.meta || ""}
+      >
+        <span class="cs-opt-copy">
+          <span class="cs-opt-label">{opt.label}</span>
+          {opt.meta && <span class="cs-opt-meta">{opt.meta}</span>}
+        </span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cs-check" aria-hidden="true">
+          <path d="M5 13l4 4L19 7" />
+        </svg>
+      </li>
+    ))}
+  </ul>
+</div>

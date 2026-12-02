@@ -1,5 +1,12 @@
 ---
 import { EMPIRE_DATA } from "../data/empire";
+import CustomSelect from "./CustomSelect.astro";
+
+const calcOptions = EMPIRE_DATA.courses.map((c, idx) => ({
+  value: String(idx),
+  label: c.shortTitle,
+  meta: `${c.priceFormatted}, ${c.durationShort}`
+}));
 ---
 
 <section id="kalkulator" class="calc-band">
@@ -8,18 +15,18 @@ import { EMPIRE_DATA } from "../data/empire";
       <h2>Kalkulator obročne otplate</h2>
       <p>Odaberi željeni program i broj mjeseci da odmah vidiš točan iznos rate.</p>
     </div>
-    <div class="calc-box" data-reveal style="--stagger: 1;">
+    <div class="calc-box" data-reveal data-glow-card style="--stagger: 1;">
       <div class="calc-controls">
+        <CustomSelect
+          id="calcCourse"
+          name="calcCourse"
+          label="Odaberi edukaciju"
+          options={calcOptions}
+          initialIndex={2}
+        />
+
         <div>
-          <label for="calcCourse" style="display: block; font-weight: 500; margin-bottom: 6px;">Odaberi edukaciju</label>
-          <select id="calcCourse">
-            {EMPIRE_DATA.courses.map((c, idx) => (
-              <option value={idx} selected={idx === 2}>{c.shortTitle} ({c.priceFormatted}, {c.durationShort})</option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <span style="display: block; font-weight: 500; margin-bottom: 6px;">Broj rata</span>
+          <span class="cs-label" style="display: block; margin-bottom: 6px;">Broj rata</span>
           <div class="rate-pills" role="group" aria-label="Odaberi broj rata">
             <button type="button" class="rate-pill" data-rate="1" aria-pressed="false">1x</button>
             <button type="button" class="rate-pill" data-rate="2" aria-pressed="false">2 rate</button>

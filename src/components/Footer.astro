@@ -1,10 +1,59 @@
 ---
 import { EMPIRE_DATA } from "../data/empire";
 import BrandLogo from "./BrandLogo.astro";
+
+interface Props {
+  variant: "editorial" | "obsidian" | "rose";
+}
+
+const { variant } = Astro.props;
 ---
 
-<footer id="kontakti" class="site-footer">
+<footer id="kontakti" class={`site-footer footer-${variant}`}>
   <div class="wrap">
+    {variant === "editorial" && (
+      <div class="ft-ed-mast" aria-hidden="true">
+        <span>Empire Beauty</span>
+      </div>
+    )}
+
+    {variant === "obsidian" && (
+      <div class="ft-ob-banner" data-reveal data-glow-card>
+        <div>
+          <h2>Spremna za novi početak u Osijeku?</h2>
+          <p>Odaberi svoj datum edukacije ili rezerviraj individualnu B2B konzultaciju.</p>
+        </div>
+        <button type="button" class="btn-primary ob-sheen" data-book>Prijavi se odmah</button>
+      </div>
+    )}
+
+    {variant === "rose" && (
+      <div class="ft-rq-quick" data-reveal data-glow-card>
+        <div class="ft-rq-head">
+          <h2>Brze veze i studio u Osijeku</h2>
+          <p>Jednim klikom do karte, poruke na WhatsAppu, Instagrama ili izračuna rata.</p>
+        </div>
+        <div class="ft-rq-tiles">
+          <a href={EMPIRE_DATA.mapsUrl} target="_blank" rel="noopener" class="ft-rq-tile">
+            <strong>Google Maps</strong>
+            <span>Strossmayerova 39</span>
+          </a>
+          <a href={EMPIRE_DATA.whatsappUrl} target="_blank" rel="noopener" class="ft-rq-tile">
+            <strong>WhatsApp</strong>
+            <span>Brzi odgovor studija</span>
+          </a>
+          <a href={EMPIRE_DATA.instagramUrl} target="_blank" rel="noopener" class="ft-rq-tile">
+            <strong>Instagram</strong>
+            <span>@empire_hair.hr</span>
+          </a>
+          <a href="#kalkulator" class="ft-rq-tile">
+            <strong>Kalkulator</strong>
+            <span>Otplata na 2–4 rate</span>
+          </a>
+        </div>
+      </div>
+    )}
+
     <div class="ft-grid">
       <div style="display: grid; gap: 14px; align-content: start;">
         <BrandLogo href="#vrh" />

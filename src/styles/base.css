@@ -11,6 +11,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html,
 body {
   margin: 0;
@@ -23,7 +27,7 @@ body {
   line-height: 1.58;
   font-synthesis: none;
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;
+  scroll-padding-top: 80px;
 }
 
 img {
@@ -100,6 +104,31 @@ p {
   }
 }
 
+/* Ambient Radial Glow (desktop hover only) */
+[data-glow-card] {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-glow-card]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklch, var(--accent) 12%, transparent),
+      transparent 72%
+    );
+    transition: opacity 240ms var(--ease-out);
+  }
+  [data-glow-card]:hover::before {
+    opacity: 1;
+  }
+}
+
 /* Tactile Buttons */
 .btn-primary,
 .btn-secondary {
@@ -136,7 +165,7 @@ p {
 
 .btn-primary:active,
 .btn-secondary:active {
-  transform: scale(0.985);
+  transform: scale(0.98);
 }
 
 .btn-secondary {
@@ -150,10 +179,320 @@ p {
   color: var(--accent);
 }
 
-/* Custom Gallery Slider (hidden native scrollbar + drag-to-scroll + progress) */
+/* Custom Accessible Combobox / Listbox (Zero Native <select>) */
+.cs-root {
+  position: relative;
+  display: grid;
+  gap: 6px;
+}
+
+.cs-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.cs-trigger {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn, 8px);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.cs-trigger:hover,
+.cs-trigger[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+
+.cs-trigger-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.cs-trigger-text {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-trigger-meta {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-chevron {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 200ms var(--ease-out);
+}
+
+.cs-trigger[aria-expanded="true"] .cs-chevron {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.cs-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline: 0;
+  z-index: 460;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card, 12px);
+  box-shadow: 0 18px 42px oklch(10% 0.02 30 / 0.24);
+  max-height: 270px;
+  overflow-y: auto;
+  transform-origin: top center;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.cs-list[hidden] {
+  display: none;
+}
+
+.cs-list.is-entering {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.985);
+}
+
+.cs-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.cs-option:hover,
+.cs-option:focus-visible {
+  background: var(--bg);
+  outline: none;
+}
+
+.cs-option[aria-selected="true"] {
+  background: color-mix(in oklch, var(--accent) 13%, var(--bg));
+  color: var(--ink);
+}
+
+.cs-opt-copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cs-opt-label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.cs-opt-meta {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-check {
+  flex-shrink: 0;
+  color: var(--accent);
+  opacity: 0;
+}
+
+.cs-option[aria-selected="true"] .cs-check {
+  opacity: 1;
+}
+
+/* Compact Interactive Signature Micro-Capsules */
+.sig-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+@media (min-width: 880px) {
+  .sig-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 40px;
+  }
+}
+
+.sig-stage {
+  position: relative;
+  border-radius: var(--radius-card, 12px);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  max-height: 380px;
+  width: 100%;
+  background: var(--surface);
+}
+
+.sig-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.sig-loupe {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sig-stage {
+    cursor: crosshair;
+  }
+  .sig-loupe {
+    display: block;
+    position: absolute;
+    width: 132px;
+    height: 132px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    box-shadow: 0 12px 30px oklch(10% 0.02 30 / 0.34);
+    background-repeat: no-repeat;
+    background-size: 220%;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.86);
+    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+    z-index: 4;
+  }
+  .sig-stage.is-loupe-active .sig-loupe {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.sig-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 6;
+  box-shadow: 0 4px 14px oklch(10% 0.02 30 / 0.36);
+  transition: transform 180ms var(--ease-out), background-color 180ms ease;
+}
+
+.sig-pin.is-active {
+  transform: translate(-50%, -50%) scale(1.14);
+}
+
+.sig-pin-dot {
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  opacity: 0.55;
+  animation: sigPulse 2.4s var(--ease-out) infinite;
+}
+
+.sig-pin:not(.is-active) .sig-pin-dot {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes sigPulse {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  75% { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.sig-specs {
+  display: grid;
+  gap: 8px;
+}
+
+.sig-spec-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: var(--radius-card, 10px);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.sig-spec-btn.is-active {
+  border-color: var(--accent);
+  background: color-mix(in oklch, var(--accent) 8%, var(--surface));
+}
+
+.sig-spec-idx {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+
+.sig-spec-body {
+  display: grid;
+  gap: 2px;
+}
+
+.sig-spec-body strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.sig-spec-body span {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Custom Gallery Slider (hidden scrollbar + drag-to-scroll + progress) */
 .gallery-shell {
   display: grid;
-  gap: 16px;
+  gap: 14px;
 }
 
 .gallery-controls-bar {
@@ -176,7 +515,6 @@ p {
   height: 100%;
   width: 24%;
   background: var(--accent);
-  transform-origin: left center;
   transition: width 140ms linear;
 }
 
@@ -280,6 +618,15 @@ dialog#galleryLightbox {
   overflow: auto;
 }
 
+dialog#galleryLightbox[open] {
+  animation: dialogPop 240ms var(--ease-out);
+}
+
+@keyframes dialogPop {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
 dialog#galleryLightbox:modal {
   overscroll-behavior: contain;
 }
@@ -345,10 +692,141 @@ dialog#galleryLightbox::backdrop {
   gap: 12px;
 }
 
-/* Native Booking <dialog> with WhatsApp Notification Preview */
+/* Rebuilt Asymmetric 40/60 FAQ Layout + Animated Accordion */
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .faq-layout {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: 48px;
+  }
+  .faq-aside {
+    position: sticky;
+    top: 92px;
+  }
+}
+
+.faq-help-card {
+  padding: 20px;
+  border-radius: var(--radius-card, 12px);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: grid;
+  gap: 16px;
+}
+
+.faq-help-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.faq-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.faq-help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.faq-accordion {
+  display: grid;
+  gap: 10px;
+}
+
+.faq-card {
+  border-radius: var(--radius-card, 10px);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+
+.faq-card.is-open {
+  border-color: var(--accent);
+}
+
+.faq-card h3 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.faq-trigger {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-plus {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--ink);
+  transition: transform 240ms var(--ease-out), border-color 200ms ease, color 200ms ease;
+}
+
+.faq-card.is-open .faq-plus {
+  transform: rotate(45deg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 280ms var(--ease-out), opacity 240ms var(--ease-out);
+}
+
+.faq-card.is-open .faq-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.faq-panel-inner p {
+  padding: 0 18px 18px;
+  color: var(--muted);
+  max-width: 65ch;
+}
+
+/* Native Booking <dialog> with Custom Controls & Notification Card */
 dialog#bookingModal {
-  width: min(100% - 24px, 530px);
-  max-height: 92svh;
+  width: min(100% - 24px, 540px);
+  max-height: 92dvh;
   margin: auto;
   padding: 0;
   border: 1px solid var(--border);
@@ -357,7 +835,13 @@ dialog#bookingModal {
   color: var(--ink);
   font-family: var(--font-body);
   box-shadow: 0 24px 64px oklch(10% 0.02 30 / 0.36);
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog#bookingModal[open] {
+  animation: dialogPop 240ms var(--ease-out);
 }
 
 dialog#bookingModal:modal {
@@ -376,7 +860,7 @@ dialog#bookingModal::backdrop {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px 22px 14px;
+  padding: 16px 20px 12px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -409,9 +893,9 @@ dialog#bookingModal::backdrop {
 }
 
 .bm-body {
-  padding: 18px 22px 22px;
+  padding: 14px 20px 18px;
   display: grid;
-  gap: 14px;
+  gap: 11px;
 }
 
 .bm-field {
@@ -425,8 +909,7 @@ dialog#bookingModal::backdrop {
   color: var(--ink);
 }
 
-.bm-field input,
-.bm-field select {
+.bm-field input {
   width: 100%;
   min-height: 46px;
   padding: 10px 12px;
@@ -436,11 +919,6 @@ dialog#bookingModal::backdrop {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-btn, 8px);
-}
-
-.bm-field select option {
-  background: var(--surface);
-  color: var(--ink);
 }
 
 .bm-row {
@@ -453,6 +931,62 @@ dialog#bookingModal::backdrop {
   .bm-row {
     grid-template-columns: 1fr;
   }
+}
+
+.bm-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bm-pill {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.bm-pill[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.bm-channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bm-chan-btn {
+  min-height: 44px;
+  padding: 8px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-btn, 8px);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.bm-chan-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 
 .bm-notif {
@@ -489,17 +1023,21 @@ dialog#bookingModal::backdrop {
 
 .bm-actions {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
-.bm-status {
-  min-height: 1.2em;
-  font-size: 0.875rem;
-  color: var(--muted);
-  text-align: center;
+@media (min-width: 480px) {
+  .bm-actions {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
 }
 
-/* Sticky Mobile Action Bar (appears only after Hero scroll on < 768px) */
+#bmCopyBtn[data-copied="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Sticky Mobile Action Bar */
 .sticky-bar {
   position: fixed;
   inset-inline: 12px;
@@ -531,7 +1069,40 @@ dialog#bookingModal::backdrop {
   }
 }
 
-/* Footer Shared Layout */
+/* Expandable Syllabus */
+.syllabus-details summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.syllabus-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.syllabus-details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.syllabus-details summary svg {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.syllabus-details ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* Bespoke Footers Shared & Variant Specific */
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 52px 0 96px;
@@ -541,6 +1112,104 @@ dialog#bookingModal::backdrop {
   .site-footer {
     padding-bottom: 52px;
   }
+}
+
+.ft-ed-mast {
+  margin-bottom: 36px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.ft-ed-mast span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 11vw, 8.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  color: color-mix(in oklch, var(--ink) 16%, transparent);
+  user-select: none;
+}
+
+.ft-ob-banner {
+  margin-bottom: 40px;
+  padding: clamp(22px, 4vw, 34px);
+  border-radius: var(--radius-card);
+  border: 1px solid oklch(80% 0.070 76 / 0.32);
+  background: var(--surface-alt);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ft-ob-banner h2 {
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+
+.ft-ob-banner p {
+  color: var(--muted);
+}
+
+.ft-rq-quick {
+  margin-bottom: 36px;
+  padding: clamp(20px, 3.5vw, 30px);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: grid;
+  gap: 20px;
+}
+
+.ft-rq-head h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.ft-rq-head p {
+  color: var(--muted);
+}
+
+.ft-rq-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 760px) {
+  .ft-rq-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ft-rq-tile {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  text-decoration: none;
+  display: grid;
+  gap: 2px;
+  transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.ft-rq-tile:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.ft-rq-tile strong {
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.ft-rq-tile span {
+  font-size: 0.8125rem;
+  color: var(--muted);
 }
 
 .ft-grid {
@@ -605,70 +1274,4 @@ dialog#bookingModal::backdrop {
   color: var(--muted);
   display: grid;
   gap: 6px;
-}
-
-/* Expandable Syllabus & FAQ */
-.syllabus-details summary,
-.faq-item summary {
-  list-style: none;
-  cursor: pointer;
-}
-
-.syllabus-details summary::-webkit-details-marker,
-.faq-item summary::-webkit-details-marker {
-  display: none;
-}
-
-.syllabus-details summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-weight: 500;
-  color: var(--accent);
-}
-
-.syllabus-details[open] summary svg,
-.faq-item[open] summary svg {
-  transform: rotate(180deg);
-}
-
-.syllabus-details summary svg,
-.faq-item summary svg {
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-
-.syllabus-details ul {
-  margin: 8px 0 0;
-  padding-left: 18px;
-  display: grid;
-  gap: 6px;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.faq-list {
-  border-top: 1px solid var(--border);
-  max-width: 78ch;
-}
-
-.faq-item {
-  border-bottom: 1px solid var(--border);
-}
-
-.faq-item summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 54px;
-  padding: 14px 0;
-  font-weight: 500;
-  font-size: 1.0625rem;
-}
-
-.faq-item p {
-  padding-bottom: 18px;
-  color: var(--muted);
-  max-width: 65ch;
 }

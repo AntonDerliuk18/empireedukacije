@@ -226,16 +226,19 @@
       border-radius: 0;
     }
 
-    @media (max-width: 640px) {
+      .c-tab .tab-short { display: none; }
+      @media (max-width: 640px) {
       .studio-mark,
       .vp-group,
       .direct-link {
         display: none;
       }
+      .c-tab .tab-full { display: none; }
+      .c-tab .tab-short { display: inline; }
       .lab-bar {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
-        gap: 8px;
+        gap: 6px;
         padding: 8px 10px;
         min-height: 50px;
       }
@@ -247,10 +250,9 @@
       }
       .c-tab {
         min-height: 36px;
-        padding: 4px 6px;
+        padding: 4px 4px;
         font-size: 0.75rem;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        white-space: nowrap;
       }
       .bar-btn {
         min-height: 36px;
@@ -288,9 +290,9 @@
         </div>
 
         <div class="concept-tabs" role="group" aria-label="Odaberi dizajn koncept">
-          <button type="button" class="c-tab" data-route="/editorial" data-idx="1" aria-pressed="true">1. Editorial Luxury</button>
-          <button type="button" class="c-tab" data-route="/obsidian" data-idx="2" aria-pressed="false">2. Obsidian Atelier</button>
-          <button type="button" class="c-tab" data-route="/rose-quartz" data-idx="3" aria-pressed="false">3. Soft Rose Quartz</button>
+          <button type="button" class="c-tab" data-route="/editorial" data-idx="1" aria-pressed="true"><span class="tab-full">1. Editorial Luxury</span><span class="tab-short">1. Editorial</span></button>
+          <button type="button" class="c-tab" data-route="/obsidian" data-idx="2" aria-pressed="false"><span class="tab-full">2. Obsidian Atelier</span><span class="tab-short">2. Obsidian</span></button>
+          <button type="button" class="c-tab" data-route="/rose-quartz" data-idx="3" aria-pressed="false"><span class="tab-full">3. Soft Rose Quartz</span><span class="tab-short">3. Rose Quartz</span></button>
         </div>
       </div>
 

@@ -1,0 +1,76 @@
+---
+import { EMPIRE_DATA } from "../data/empire";
+
+interface Props {
+  blendDark?: boolean;
+  ctaCourse?: string;
+  ctaLabel?: string;
+}
+
+const {
+  blendDark = false,
+  ctaCourse = "Profesionalna",
+  ctaLabel = "Rezerviraj termin ili tečaj"
+} = Astro.props;
+---
+
+<div class="sig-grid" data-reveal data-signature-scene>
+  <div class={`sig-stage ${blendDark ? "ob-photo-blend" : ""}`} data-loupe-stage>
+    <img
+      src={EMPIRE_DATA.signature.image}
+      width="1400"
+      height="1866"
+      loading="lazy"
+      alt={EMPIRE_DATA.signature.alt}
+      class="sig-photo"
+    />
+    <div
+      class="sig-loupe"
+      data-macro-loupe
+      style={`background-image: url('${EMPIRE_DATA.signature.image}');`}
+      aria-hidden="true"
+    ></div>
+
+    {EMPIRE_DATA.signature.hotspots.map((spot, idx) => (
+      <button
+        type="button"
+        class={`sig-pin ${idx === 0 ? "is-active" : ""}`}
+        style={`left: ${spot.x}%; top: ${spot.y}%;`}
+        data-hotspot-btn={spot.id}
+        aria-pressed={idx === 0 ? "true" : "false"}
+        aria-label={`Prikaži detalj: ${spot.title}`}
+      >
+        <span class="sig-pin-dot" aria-hidden="true"></span>
+        <span class="sig-pin-num" aria-hidden="true">{idx + 1}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="sig-content">
+    <div class="sec-head" style="margin-bottom: 14px;">
+      <h2>{EMPIRE_DATA.signature.title}</h2>
+      <p>{EMPIRE_DATA.signature.copy}</p>
+    </div>
+
+    <div class="sig-specs" role="tablist" aria-label="Tehnički detalji mikro-kapsula">
+      {EMPIRE_DATA.signature.hotspots.map((spot, idx) => (
+        <button
+          type="button"
+          class={`sig-spec-btn ${idx === 0 ? "is-active" : ""}`}
+          data-hotspot-spec={spot.id}
+          aria-pressed={idx === 0 ? "true" : "false"}
+        >
+          <span class="sig-spec-idx">0{idx + 1}</span>
+          <span class="sig-spec-body">
+            <strong>{spot.title}</strong>
+            <span>{spot.desc}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <div style="margin-top: 16px;">
+      <button type="button" class="btn-primary" data-book data-course={ctaCourse}>{ctaLabel}</button>
+    </div>
+  </div>
+</div>

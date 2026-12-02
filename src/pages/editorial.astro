@@ -1,7 +1,9 @@
 ---
 import ConceptLayout from "../layouts/ConceptLayout.astro";
 import BrandLogo from "../components/BrandLogo.astro";
+import SignatureCapsules from "../components/SignatureCapsules.astro";
 import GalleryLightbox from "../components/GalleryLightbox.astro";
+import FaqSection from "../components/FaqSection.astro";
 import Footer from "../components/Footer.astro";
 import { EMPIRE_DATA } from "../data/empire";
 import "../styles/theme-editorial.css";
@@ -20,9 +22,19 @@ const orderedCourses = [
   fontHref="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap"
 >
   <header class="ed-header" data-site-header>
+    <div class="ed-topbar">
+      <div class="ed-topbar-inner">
+        <div class="wrap ed-topbar-row">
+          <span>Osijek, Ul. J. J. Strossmayera 39</span>
+          <span class="ed-topbar-hide-mob">Akademija i salon za nadogradnju kose</span>
+          <span>{EMPIRE_DATA.phoneDisplay}</span>
+        </div>
+      </div>
+    </div>
+
     <div class="wrap ed-header-inner">
       <BrandLogo href="#vrh" />
-      <nav class="ed-nav" aria-label="Glavna navigacija">
+      <nav class="ed-nav" data-scrollspy-nav aria-label="Glavna navigacija">
         <a href="#edukacije">Edukacije</a>
         <a href="#radovi">Radovi</a>
         <a href="#o-meni">O meni</a>
@@ -65,7 +77,14 @@ const orderedCourses = [
           </div>
         </div>
         <div class="ed-hero-visual">
-          <img src="/assets/web/hero-editorial.webp" width="1200" height="1487" fetchpriority="high" alt="Olga Kovtunets, osnivačica Empire Beauty akademije u Osijeku" />
+          <img
+            src="/assets/web/hero-editorial.webp"
+            width="1200"
+            height="1487"
+            fetchpriority="high"
+            data-parallax
+            alt="Olga Kovtunets, osnivačica Empire Beauty akademije u Osijeku"
+          />
         </div>
       </div>
     </section>
@@ -79,9 +98,16 @@ const orderedCourses = [
 
         <div class="course-list">
           {orderedCourses.map((c, idx) => (
-            <article class={`course-item ${c.isFlagship ? "is-flagship" : ""}`} data-reveal style={`--stagger: ${idx};`}>
+            <article class={`course-item ${c.isFlagship ? "is-flagship" : ""}`} data-reveal data-glow-card style={`--stagger: ${idx};`}>
               <div class="course-thumb">
-                <img src={c.image} width="1400" height="2100" loading="lazy" alt={c.title} />
+                <img
+                  src={c.image}
+                  width="1400"
+                  height="2100"
+                  loading="lazy"
+                  alt={c.title}
+                  style={`object-position: ${c.imagePosition};`}
+                />
               </div>
               <div class="course-body">
                 {c.badge && <span class="course-badge">{c.badge}</span>}
@@ -115,18 +141,7 @@ const orderedCourses = [
 
     <section id="radovi" class="proof-band">
       <div class="wrap">
-        <div class="macro-split" data-reveal>
-          <div class="macro-frame">
-            <img src={EMPIRE_DATA.signature.image} width="1400" height="1866" loading="lazy" alt={EMPIRE_DATA.signature.alt} />
-          </div>
-          <div class="sec-head" style="margin-bottom: 0;">
-            <h2>{EMPIRE_DATA.signature.title}</h2>
-            <p>{EMPIRE_DATA.signature.copy}</p>
-            <div style="margin-top: 12px;">
-              <button type="button" class="btn-primary" data-book data-course="Profesionalna">Rezerviraj termin ili tečaj</button>
-            </div>
-          </div>
-        </div>
+        <SignatureCapsules />
         <GalleryLightbox />
       </div>
     </section>
@@ -145,7 +160,7 @@ const orderedCourses = [
           <div class="stats-row">
             {EMPIRE_DATA.founder.stats.map((s) => (
               <div>
-                <div class="stat-num">{s.value}</div>
+                <div class="stat-num" data-count={s.num} data-suffix={s.suffix}>{s.value}</div>
                 <div class="stat-label">{s.label}</div>
               </div>
             ))}
@@ -162,7 +177,7 @@ const orderedCourses = [
         </div>
         <div class="testi-grid">
           {EMPIRE_DATA.testimonials.map((t, idx) => (
-            <article class="testi-card" data-reveal style={`--stagger: ${idx};`}>
+            <article class="testi-card" data-reveal data-glow-card style={`--stagger: ${idx};`}>
               <img src={t.image} width="800" height="1067" loading="lazy" alt={`Polaznica ${t.name} s certifikatom`} />
               <blockquote>„{t.quote}“</blockquote>
               <cite>{t.name}</cite>
@@ -204,24 +219,10 @@ const orderedCourses = [
 
     <section id="faq">
       <div class="wrap">
-        <div class="sec-head" data-reveal>
-          <h2>Česta pitanja prije upisa</h2>
-          <p>Odgovori o alatima, nabavi 400 g start paketa kose, plaćanju na rate i samostalnom radu.</p>
-        </div>
-        <div class="faq-list" data-reveal>
-          {EMPIRE_DATA.faq.map((item) => (
-            <details class="faq-item">
-              <summary>
-                <span>{item.q}</span>
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-              </summary>
-              <p>{item.a}</p>
-            </details>
-          ))}
-        </div>
+        <FaqSection />
       </div>
     </section>
   </main>
 
-  <Footer />
+  <Footer variant="editorial" />
 </ConceptLayout>
