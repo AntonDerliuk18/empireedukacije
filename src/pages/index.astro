@@ -1,20 +1,23 @@
+---
+---
+
 <!doctype html>
 <html lang="hr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Design Lab — Empire Beauty / Empire Edukacije (Osijek)</title>
-  <meta name="description" content="Interaktivna usporedba 6 redizajn koncepata za Empire Edukacije / Empire Beauty Osijek.">
-  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Empire Beauty Osijek — Prezentacija redizajna | Derliuk Studio</title>
+  <meta name="description" content="Usporedba tri konceptualna smjera za Empire Beauty / Empire Edukacije u Osijeku." />
+  <meta name="robots" content="noindex, nofollow" />
   <style>
     :root {
-      --lab-bg: oklch(14% 0.010 250);
-      --lab-bar: oklch(18% 0.012 250);
-      --lab-surface: oklch(24% 0.014 250);
-      --lab-ink: oklch(95% 0.006 250);
-      --lab-muted: oklch(72% 0.010 250);
-      --lab-border: oklch(30% 0.014 250);
-      --lab-accent: oklch(78% 0.085 75);
+      --lab-bg: oklch(14% 0.010 40);
+      --lab-bar: oklch(18% 0.012 40);
+      --lab-surface: oklch(24% 0.014 40);
+      --lab-ink: oklch(95% 0.008 75);
+      --lab-muted: oklch(72% 0.012 65);
+      --lab-border: oklch(30% 0.014 45);
+      --lab-accent: oklch(80% 0.070 76);
       --lab-accent-ink: oklch(15% 0.015 45);
       --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
@@ -47,29 +50,33 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 8px 14px;
+      gap: 12px;
+      padding: 8px 16px;
       background: var(--lab-bar);
       border-bottom: 1px solid var(--lab-border);
-      min-height: 56px;
+      min-height: 58px;
       z-index: 50;
     }
-    .lab-shell.is-collapsed .lab-bar {
-      display: none;
-    }
+    .lab-shell.is-collapsed .lab-bar { display: none; }
 
     .lab-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       min-width: 0;
       flex: 1 1 auto;
     }
-    .lab-title {
+    .studio-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--lab-accent);
       font-weight: 600;
-      color: var(--lab-ink);
       white-space: nowrap;
       flex-shrink: 0;
+    }
+    .studio-mark span {
+      color: var(--lab-ink);
       font-size: 0.9375rem;
     }
 
@@ -77,16 +84,12 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      overflow-x: auto;
-      padding-block: 2px;
-      scrollbar-width: thin;
-      scrollbar-color: var(--lab-border) transparent;
       min-width: 0;
     }
     .c-tab {
       min-height: 40px;
-      padding: 6px 12px;
-      border-radius: 7px;
+      padding: 6px 14px;
+      border-radius: 8px;
       border: 1px solid var(--lab-border);
       background: var(--lab-surface);
       color: var(--lab-muted);
@@ -95,9 +98,6 @@
       font-weight: 500;
       white-space: nowrap;
       cursor: pointer;
-      flex-shrink: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .c-tab:hover { color: var(--lab-ink); border-color: var(--lab-muted); }
     .c-tab[aria-pressed="true"] {
@@ -134,15 +134,12 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .vp-btn[aria-pressed="true"] {
-      background: var(--lab-surface);
-      color: var(--lab-ink);
-    }
+    .vp-btn[aria-pressed="true"] { background: var(--lab-surface); color: var(--lab-ink); }
 
     .bar-btn {
       min-height: 40px;
       padding: 6px 12px;
-      border-radius: 7px;
+      border-radius: 8px;
       border: 1px solid var(--lab-border);
       background: transparent;
       color: var(--lab-ink);
@@ -167,14 +164,14 @@
       padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--lab-border);
-      background: oklch(18% 0.012 250 / 0.92);
+      background: oklch(18% 0.012 40 / 0.92);
       backdrop-filter: blur(8px);
       color: var(--lab-ink);
       font-family: inherit;
       font-size: 0.875rem;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 8px 24px oklch(5% 0.01 250 / 0.45);
+      box-shadow: 0 8px 24px oklch(5% 0.01 40 / 0.45);
     }
     .reopen-fab[hidden] { display: none; }
 
@@ -187,24 +184,22 @@
       overflow: hidden;
       min-height: 0;
     }
-    .lab-stage.mode-desktop {
-      padding: 0;
-    }
+    .lab-stage.mode-desktop { padding: 0; }
 
     .device-frame {
       width: 414px;
       height: min(868px, 100%);
       padding: 12px;
       border-radius: 42px;
-      background: oklch(22% 0.012 250);
-      border: 2px solid oklch(34% 0.015 250);
-      box-shadow: 0 28px 70px oklch(4% 0.01 250 / 0.65);
+      background: oklch(22% 0.012 40);
+      border: 2px solid oklch(34% 0.015 45);
+      box-shadow: 0 28px 70px oklch(4% 0.01 40 / 0.65);
       display: flex;
       align-items: stretch;
       justify-content: center;
     }
     .mode-desktop .device-frame {
-      width: min(100%, 1440px);
+      width: 100%;
       height: 100%;
       padding: 0;
       border-radius: 0;
@@ -213,22 +208,21 @@
       background: transparent;
     }
 
-    #labFrame {
+    #stageFrame {
       width: 390px;
       height: 100%;
       border: 0;
       border-radius: 30px;
-      background: oklch(96% 0.005 75);
+      background: oklch(96% 0.006 75);
       display: block;
     }
-    .mode-desktop #labFrame {
+    .mode-desktop #stageFrame {
       width: 100%;
       border-radius: 0;
     }
 
-    /* Real Mobile Viewport (< 640px): edge-to-edge 100% without phone frame, all 6 tabs visible */
     @media (max-width: 640px) {
-      .lab-title,
+      .studio-mark,
       .vp-group,
       .direct-link {
         display: none;
@@ -236,34 +230,29 @@
       .lab-bar {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
-        align-items: start;
         gap: 8px;
         padding: 8px 10px;
-      }
-      .lab-left {
-        width: 100%;
+        min-height: 50px;
       }
       .concept-tabs {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 5px;
         width: 100%;
-        overflow: visible;
       }
       .c-tab {
         min-height: 36px;
         padding: 4px 6px;
         font-size: 0.75rem;
-        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .bar-btn {
         min-height: 36px;
         padding: 4px 10px;
         font-size: 0.75rem;
       }
-      .lab-stage {
-        padding: 0;
-      }
+      .lab-stage { padding: 0; }
       .device-frame {
         width: 100%;
         height: 100%;
@@ -273,7 +262,7 @@
         box-shadow: none;
         background: transparent;
       }
-      #labFrame {
+      #stageFrame {
         width: 100%;
         height: 100%;
         border-radius: 0;
@@ -285,84 +274,87 @@
   <div id="labShell" class="lab-shell">
     <header id="labBar" class="lab-bar">
       <div class="lab-left">
-        <span class="lab-title">Empire Design Lab</span>
-        <div class="concept-tabs" role="group" aria-label="Odaberi koncept redizajna">
-          <button type="button" class="c-tab" data-concept="1" aria-pressed="true">1. Warm Limestone</button>
-          <button type="button" class="c-tab" data-concept="2" aria-pressed="false">2. Obsidian Atelier</button>
-          <button type="button" class="c-tab" data-concept="3" aria-pressed="false">3. Milanese Lookbook</button>
-          <button type="button" class="c-tab" data-concept="4" aria-pressed="false">4. Soft Rose Quartz</button>
-          <button type="button" class="c-tab" data-concept="5" aria-pressed="false">5. Swiss Academy</button>
-          <button type="button" class="c-tab" data-concept="6" aria-pressed="false">6. Conversion Studio</button>
+        <div class="studio-mark" aria-label="Derliuk Studio">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="1.6" />
+            <path d="M9 8.5H13.8C17.2 8.5 19.5 10.7 19.5 14C19.5 17.3 17.2 19.5 13.8 19.5H9V8.5Z" stroke="currentColor" stroke-width="1.7" />
+          </svg>
+          <span>Derliuk Studio</span>
+        </div>
+
+        <div class="concept-tabs" role="group" aria-label="Odaberi dizajn koncept">
+          <button type="button" class="c-tab" data-route="/editorial" data-idx="1" aria-pressed="true">1. Editorial Luxury</button>
+          <button type="button" class="c-tab" data-route="/obsidian" data-idx="2" aria-pressed="false">2. Obsidian Atelier</button>
+          <button type="button" class="c-tab" data-route="/rose-quartz" data-idx="3" aria-pressed="false">3. Soft Rose Quartz</button>
         </div>
       </div>
+
       <div class="lab-right">
-        <div class="vp-group" role="group" aria-label="Način prikaza">
+        <div class="vp-group" role="group" aria-label="Prikaz ekrana">
           <button type="button" class="vp-btn" data-mode="mobile" aria-pressed="true">Mobile 390px</button>
-          <button type="button" class="vp-btn" data-mode="desktop" aria-pressed="false">Desktop 1440px</button>
+          <button type="button" class="vp-btn" data-mode="desktop" aria-pressed="false">Desktop</button>
         </div>
-        <a id="directOpen" class="bar-btn direct-link" href="concepts/concept-1.html" target="_blank" rel="noopener">Otvori puni tab</a>
-        <button type="button" id="collapseBtn" class="bar-btn">Sakrij panel</button>
+        <a id="directOpen" class="bar-btn direct-link" href="/editorial" target="_blank" rel="noopener">Otvori puni tab</a>
+        <button type="button" id="collapseBtn" class="bar-btn">Sakrij traku</button>
       </div>
     </header>
 
     <main id="labStage" class="lab-stage mode-mobile">
       <div class="device-frame">
-        <iframe id="labFrame" src="concepts/concept-1.html" title="Pregled odabranog koncepta redizajna Empire Beauty"></iframe>
+        <iframe id="stageFrame" src="/editorial" title="Pregled odabranog dizajna Empire Beauty Osijek"></iframe>
       </div>
     </main>
   </div>
 
-  <button type="button" id="reopenFab" class="reopen-fab" hidden>Design Lab</button>
+  <button type="button" id="reopenFab" class="reopen-fab" hidden>Prikaži traku</button>
 
   <script>
     (function () {
-      const shell = document.getElementById("labShell");
-      const stage = document.getElementById("labStage");
-      const frame = document.getElementById("labFrame");
-      const directOpen = document.getElementById("directOpen");
-      const collapseBtn = document.getElementById("collapseBtn");
-      const reopenFab = document.getElementById("reopenFab");
-      const conceptBtns = Array.from(document.querySelectorAll(".c-tab"));
-      const modeBtns = Array.from(document.querySelectorAll(".vp-btn"));
+      const shell = document.getElementById("labShell")!;
+      const stage = document.getElementById("labStage")!;
+      const frame = document.getElementById("stageFrame") as HTMLIFrameElement;
+      const directOpen = document.getElementById("directOpen") as HTMLAnchorElement;
+      const collapseBtn = document.getElementById("collapseBtn")!;
+      const reopenFab = document.getElementById("reopenFab")!;
+      const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>(".c-tab"));
+      const modeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>(".vp-btn"));
 
-      function selectConcept(num) {
-        const idx = Math.min(6, Math.max(1, Number(num) || 1));
-        const target = `concepts/concept-${idx}.html`;
-        if (frame.getAttribute("src") !== target) {
-          frame.setAttribute("src", target);
+      function selectTab(idx: number) {
+        const clamped = Math.min(3, Math.max(1, Number(idx) || 1));
+        const active = tabs[clamped - 1];
+        const route = active?.dataset.route || "/editorial";
+        if (frame.getAttribute("src") !== route) {
+          frame.setAttribute("src", route);
         }
-        directOpen.setAttribute("href", target);
-        conceptBtns.forEach((b) => {
-          b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-concept")) === idx));
+        directOpen.setAttribute("href", route);
+        tabs.forEach((b) => {
+          b.setAttribute("aria-pressed", String(Number(b.dataset.idx) === clamped));
         });
-        if (window.location.hash !== `#${idx}`) {
-          history.replaceState(null, "", `#${idx}`);
+        if (window.location.hash !== `#${clamped}`) {
+          history.replaceState(null, "", `#${clamped}`);
         }
       }
 
-      function setMode(mode) {
+      function setMode(mode: string) {
         const isDesktop = mode === "desktop";
         stage.classList.toggle("mode-desktop", isDesktop);
         stage.classList.toggle("mode-mobile", !isDesktop);
         modeBtns.forEach((b) => {
-          b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === mode));
+          b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
         });
       }
 
-      conceptBtns.forEach((btn) => {
-        btn.addEventListener("click", () => selectConcept(btn.getAttribute("data-concept")));
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => selectTab(Number(btn.dataset.idx)));
       });
-
       modeBtns.forEach((btn) => {
-        btn.addEventListener("click", () => setMode(btn.getAttribute("data-mode")));
+        btn.addEventListener("click", () => setMode(btn.dataset.mode || "mobile"));
       });
-
       collapseBtn.addEventListener("click", () => {
         shell.classList.add("is-collapsed");
         reopenFab.hidden = false;
         reopenFab.focus();
       });
-
       reopenFab.addEventListener("click", () => {
         shell.classList.remove("is-collapsed");
         reopenFab.hidden = true;
@@ -370,12 +362,8 @@
       });
 
       const initialHash = parseInt(window.location.hash.replace("#", ""), 10);
-      if (initialHash >= 1 && initialHash <= 6) {
-        selectConcept(initialHash);
-      }
-      if (window.innerWidth >= 1024) {
-        // Default stays Mobile 390px per user preference, easily toggled to Desktop 1440px
-        setMode("mobile");
+      if (initialHash >= 1 && initialHash <= 3) {
+        selectTab(initialHash);
       }
     })();
   </script>

@@ -1,0 +1,535 @@
+:root {
+  --bg: oklch(14.5% 0.012 45);
+  --surface: oklch(19.5% 0.014 45);
+  --surface-alt: oklch(24% 0.015 48);
+  --ink: oklch(94% 0.010 75);
+  --muted: oklch(74% 0.012 72);
+  --border: oklch(31% 0.016 48);
+  --accent: oklch(80% 0.070 76);
+  --accent-ink: oklch(15% 0.015 45);
+  --font-display: "Gloock", Georgia, serif;
+  --font-body: "Albert Sans", system-ui, sans-serif;
+  --radius-card: 12px;
+  --radius-btn: 999px;
+  --container: 1320px;
+}
+
+html,
+body {
+  color-scheme: dark;
+}
+
+/* Dark Frosted Header with Thin Champagne Line */
+.ob-header {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  background: oklch(14.5% 0.012 45 / 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid oklch(80% 0.070 76 / 0.35);
+}
+
+.ob-header.is-scrolled {
+  background: oklch(13% 0.012 45 / 0.96);
+}
+
+.ob-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 58px;
+}
+
+@media (min-width: 920px) {
+  .ob-header-inner {
+    min-height: 66px;
+    transition: min-height 220ms var(--ease-out);
+  }
+  .ob-header.is-scrolled .ob-header-inner {
+    min-height: 56px;
+  }
+}
+
+.ob-nav {
+  display: none;
+  gap: 24px;
+}
+
+.ob-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  padding: 8px 0;
+  white-space: nowrap;
+}
+
+.ob-nav a:hover {
+  color: var(--accent);
+}
+
+.ob-menu-btn {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+@media (min-width: 920px) {
+  .ob-nav {
+    display: flex;
+  }
+  .ob-menu-btn {
+    display: none;
+  }
+}
+
+.mobile-drawer {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px 20px;
+}
+
+.mobile-drawer nav {
+  display: grid;
+  gap: 4px;
+}
+
+.mobile-drawer a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+}
+
+/* Clean 2-Column Cinematic Hero (Text Strictly Left, Framed Portrait Right) */
+.ob-hero {
+  padding: 24px 0 42px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ob-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .ob-hero {
+    padding: 44px 0 64px;
+  }
+  .ob-hero-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 52px;
+  }
+}
+
+.ob-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  margin-bottom: 10px;
+}
+
+.ob-hero h1 {
+  font-size: clamp(2.15rem, 5.6vw, 4.1rem);
+  font-weight: 400;
+  line-height: 1.04;
+  max-width: 15ch;
+  margin-bottom: 14px;
+}
+
+.ob-hero p {
+  color: var(--muted);
+  max-width: 44ch;
+  font-size: 1.0625rem;
+  margin-bottom: 22px;
+}
+
+.ob-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ob-hero-frame {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid oklch(80% 0.070 76 / 0.28);
+  background: var(--surface);
+  aspect-ratio: 4 / 3.6;
+}
+
+@media (min-width: 900px) {
+  .ob-hero-frame {
+    aspect-ratio: 4 / 4.8;
+    max-height: 610px;
+  }
+}
+
+.ob-hero-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 38px oklch(12% 0.012 45 / 0.55);
+}
+
+.ob-hero-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+  filter: contrast(1.03) brightness(0.95);
+}
+
+/* Harmonized dark framing for salon photos */
+.ob-photo-blend {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+.ob-photo-blend::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 28px oklch(14% 0.012 45 / 0.48);
+}
+
+.ob-photo-blend img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.03) brightness(0.94);
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+section {
+  padding: 56px 0;
+}
+
+@media (min-width: 900px) {
+  section {
+    padding: 84px 0;
+  }
+}
+
+.sec-head {
+  margin-bottom: 26px;
+  display: grid;
+  gap: 8px;
+  max-width: 54ch;
+}
+
+.sec-head h2 {
+  font-size: clamp(1.85rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.sec-head p {
+  color: var(--muted);
+}
+
+/* Filter Tabs + 2x2 Course Grid */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.filter-tab {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-tab[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.atelier-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+@media (min-width: 820px) {
+  .atelier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.atelier-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.atelier-card[hidden] {
+  display: none;
+}
+
+.atelier-card.is-flagship {
+  border-color: oklch(80% 0.070 76 / 0.58);
+}
+
+.atelier-media {
+  aspect-ratio: 16 / 10;
+}
+
+.atelier-card:hover .atelier-media img {
+  transform: scale(1.03);
+}
+
+.atelier-media img {
+  object-position: center 16%;
+}
+
+.atelier-body {
+  padding: 22px;
+  display: grid;
+  gap: 12px;
+  align-content: space-between;
+}
+
+.atelier-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.atelier-lvl {
+  font-size: 0.875rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.atelier-price {
+  font-family: var(--font-display);
+  font-size: 1.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.atelier-body h3 {
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.18;
+}
+
+.atelier-body p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.atelier-meta {
+  font-size: 0.875rem;
+  color: var(--muted);
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.flag-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: oklch(80% 0.070 76 / 0.16);
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Signature & Gallery Band */
+.ob-band {
+  background: var(--surface);
+  border-block: 1px solid var(--border);
+}
+
+.macro-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+  align-items: center;
+}
+
+@media (min-width: 840px) {
+  .macro-bar {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 44px;
+  }
+}
+
+.macro-bar .ob-photo-blend {
+  border-radius: var(--radius-card);
+  aspect-ratio: 4 / 3.5;
+}
+
+/* Dark Glass Testimonials */
+.testi-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+@media (min-width: 820px) {
+  .testi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.glass-card {
+  background: oklch(21% 0.014 45 / 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid oklch(80% 0.070 76 / 0.22);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.glass-card .ob-photo-blend {
+  border-radius: 8px;
+  aspect-ratio: 4 / 4.2;
+}
+
+.glass-card blockquote {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.glass-card cite {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 0.9375rem;
+}
+
+/* Founder Split */
+.founder-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .founder-wrap {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 48px;
+  }
+}
+
+.founder-img {
+  border-radius: var(--radius-card);
+  aspect-ratio: 4 / 4.8;
+}
+
+.founder-img img {
+  object-position: center 14%;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 18px;
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.stats strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  color: var(--accent);
+  display: block;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats span {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* B2B Franchise Specification Block */
+.fr-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 880px) {
+  .fr-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+}
+
+.fr-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  padding: 18px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.fr-kpis strong {
+  display: block;
+  color: var(--accent);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fr-kpis span {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.fr-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  display: grid;
+  gap: 8px;
+}
+
+.site-footer {
+  background: var(--surface);
+}

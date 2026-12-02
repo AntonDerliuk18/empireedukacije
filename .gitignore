@@ -2,6 +2,9 @@
 Thumbs.db
 *.tmp
 .wrangler/
+.astro/
+dist/
+node_modules/
 
 .dev.vars*
 !.dev.vars.example

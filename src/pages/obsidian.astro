@@ -1,0 +1,224 @@
+---
+import ConceptLayout from "../layouts/ConceptLayout.astro";
+import BrandLogo from "../components/BrandLogo.astro";
+import GalleryLightbox from "../components/GalleryLightbox.astro";
+import Footer from "../components/Footer.astro";
+import { EMPIRE_DATA } from "../data/empire";
+import "../styles/theme-obsidian.css";
+---
+
+<ConceptLayout
+  title="Empire Beauty Osijek — Obsidian & Champagne Atelier"
+  description="Certificirani treninzi nadogradnje kose i B2B franšiza u Osijeku pod vodstvom Olge Kovtunets."
+  fontHref="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Gloock&display=swap"
+>
+  <header class="ob-header" data-site-header>
+    <div class="wrap ob-header-inner">
+      <BrandLogo href="#vrh" />
+      <nav class="ob-nav" aria-label="Glavna navigacija">
+        <a href="#edukacije">Edukacije</a>
+        <a href="#radovi">Radovi</a>
+        <a href="#iskustva">Iskustva</a>
+        <a href="#o-meni">Olga Kovtunets</a>
+        <a href="#fransiza">Franšiza</a>
+        <a href="#kontakti">Kontakti</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <button type="button" class="btn-primary" data-book>Prijava</button>
+        <button type="button" class="ob-menu-btn" data-nav-toggle aria-expanded="false" aria-controls="mobileDrawer" aria-label="Otvori izbornik">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer" hidden>
+      <nav aria-label="Mobilna navigacija">
+        <a href="#edukacije">Edukacije i filteri</a>
+        <a href="#radovi">Galerija radova</a>
+        <a href="#iskustva">Iskustva polaznica</a>
+        <a href="#o-meni">Olga Kovtunets</a>
+        <a href="#fransiza">Empire Franšiza (B2B)</a>
+        <a href="#kontakti">Kontakti u Osijeku</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="vrh">
+    <section class="ob-hero" data-hero>
+      <div class="wrap ob-hero-grid">
+        <div>
+          <div class="ob-loc">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="2.8" /></svg>
+            <span>Osijek, Strossmayerova 39</span>
+          </div>
+          <h1>Akademija i franšiza za nadogradnju kose</h1>
+          <p>Certificirani treninzi Olge Kovtunets za majstorice i vlasnike salona. Od prvih kapsula do samostalnog prihoda iznad 1.000 €.</p>
+          <div class="ob-hero-cta">
+            <a href="#edukacije" class="btn-primary">Pogledaj programe</a>
+            <button type="button" class="btn-secondary" data-book data-course="Franšiza">Partnerska franšiza</button>
+          </div>
+        </div>
+        <div class="ob-hero-frame">
+          <img src="/assets/web/hero-obsidian.webp" width="817" height="1500" fetchpriority="high" alt="Olga Kovtunets u večernjem izdanju s prirodnom kosom u Empire Beauty studiju" />
+        </div>
+      </div>
+    </section>
+
+    <section id="edukacije">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2>Programi edukacije i cijene</h2>
+          <p>Filtriraj programe prema razini iskustva. Plaćanje moguće na 2 do 4 rate.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtriraj edukacije po razini">
+          <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">Svi programi (4)</button>
+          <button type="button" class="filter-tab" data-filter="pocetnici" aria-pressed="false">Za početnike</button>
+          <button type="button" class="filter-tab" data-filter="frizeri" aria-pressed="false">Za frizere i majstore</button>
+        </div>
+
+        <div class="atelier-grid">
+          {EMPIRE_DATA.courses.map((c, idx) => (
+            <article class={`atelier-card ${c.isFlagship ? "is-flagship" : ""}`} data-course-group={c.levelGroup} data-reveal style={`--stagger: ${idx % 2};`}>
+              <div class="atelier-media ob-photo-blend">
+                <img src={c.image} width="1400" height="2100" loading="lazy" alt={c.title} />
+              </div>
+              <div class="atelier-body">
+                <div>
+                  {c.badge && <span class="flag-pill">{c.badge}</span>}
+                  <div class="atelier-top">
+                    <span class="atelier-lvl">{c.levelLabel}</span>
+                    <span class="atelier-price">{c.priceFormatted}</span>
+                  </div>
+                  <h3 style="margin-top: 6px;">{c.title}</h3>
+                  <p style="margin-top: 8px;">{c.summary}</p>
+                </div>
+                <div style="display: grid; gap: 10px;">
+                  <div class="atelier-meta">{c.duration} | {c.installmentNote} ({c.monthlyFrom})</div>
+                  <details class="syllabus-details">
+                    <summary>
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                      <span>Pogledaj program ({c.syllabus.length} cjelina)</span>
+                    </summary>
+                    <ul>
+                      {c.syllabus.map((s) => <li>{s}</li>)}
+                    </ul>
+                  </details>
+                  <button type="button" class="btn-primary" data-book data-course={c.shortTitle}>Prijavi se</button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="radovi" class="ob-band">
+      <div class="wrap">
+        <div class="macro-bar" data-reveal>
+          <div class="ob-photo-blend">
+            <img src={EMPIRE_DATA.signature.image} width="1400" height="1866" loading="lazy" alt={EMPIRE_DATA.signature.alt} />
+          </div>
+          <div class="sec-head" style="margin-bottom: 0;">
+            <h2>{EMPIRE_DATA.signature.title}</h2>
+            <p>{EMPIRE_DATA.signature.copy}</p>
+          </div>
+        </div>
+        <GalleryLightbox blendDark={true} />
+      </div>
+    </section>
+
+    <section id="iskustva">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2>Glas naših polaznica</h2>
+          <p>Stvarni rezultati i povjerenje nakon praktične nastave u Osijeku.</p>
+        </div>
+        <div class="testi-grid">
+          {EMPIRE_DATA.testimonials.map((t, idx) => (
+            <article class="glass-card" data-reveal style={`--stagger: ${idx};`}>
+              <div class="ob-photo-blend">
+                <img src={t.image} width="800" height="1067" loading="lazy" alt={`Učenica ${t.name}`} />
+              </div>
+              <blockquote>„{t.quote}“</blockquote>
+              <cite>{t.name}</cite>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="o-meni" class="ob-band">
+      <div class="wrap founder-wrap">
+        <div style="display: grid; gap: 14px;" data-reveal>
+          <div class="sec-head" style="margin-bottom: 4px;">
+            <h2>{EMPIRE_DATA.founder.name}, 9 godina međunarodne prakse</h2>
+          </div>
+          {EMPIRE_DATA.founder.bioParagraphs.map((p) => <p style="color: var(--muted);">{p}</p>)}
+          <div class="stats">
+            {EMPIRE_DATA.founder.stats.map((s) => (
+              <div>
+                <strong>{s.value}</strong>
+                <span>{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="founder-img ob-photo-blend" data-reveal style="--stagger: 1;">
+          <img src="/assets/web/founder-olga.webp" width="1400" height="2100" loading="lazy" alt="Olga Kovtunets ispred međunarodnih diploma" />
+        </div>
+      </div>
+    </section>
+
+    <section id="fransiza">
+      <div class="wrap fr-grid">
+        <div style="display: grid; gap: 16px;" data-reveal>
+          <div class="sec-head" style="margin-bottom: 0;">
+            <h2>{EMPIRE_DATA.franchise.title}</h2>
+            <p>{EMPIRE_DATA.franchise.subtitle}</p>
+          </div>
+          <div class="fr-kpis">
+            <div>
+              <strong>{EMPIRE_DATA.franchise.minCommitment}</strong>
+              <span>Minimalni godišnji ugovor</span>
+            </div>
+            {EMPIRE_DATA.franchise.discounts.map((d) => (
+              <div>
+                <strong>{d.value}</strong>
+                <span>{d.term}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div style="display: grid; gap: 18px; align-content: start;" data-reveal style="--stagger: 1;">
+          <ul class="fr-list">
+            {EMPIRE_DATA.franchise.benefits.map((b) => <li>{b}</li>)}
+          </ul>
+          <div>
+            <button type="button" class="btn-primary" data-book data-course="Franšiza">Zatraži B2B ugovor</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="ob-band">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2>Najčešća pitanja polaznica</h2>
+        </div>
+        <div class="faq-list" data-reveal>
+          {EMPIRE_DATA.faq.map((f) => (
+            <details class="faq-item">
+              <summary>
+                <span>{f.q}</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</ConceptLayout>

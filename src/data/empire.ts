@@ -1,0 +1,285 @@
+export interface CourseItem {
+  id: string;
+  levelGroup: "pocetnici" | "frizeri";
+  levelLabel: string;
+  title: string;
+  shortTitle: string;
+  duration: string;
+  durationShort: string;
+  priceEur: number;
+  priceFormatted: string;
+  installmentNote: string;
+  monthlyFrom: string;
+  support: string;
+  image: string;
+  summary: string;
+  outcome: string;
+  isFlagship?: boolean;
+  badge?: string;
+  syllabus: string[];
+}
+
+export interface GalleryItem {
+  src: string;
+  alt: string;
+  label: string;
+}
+
+export interface TestimonialItem {
+  name: string;
+  image: string;
+  quote: string;
+}
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export const EMPIRE_DATA = {
+  brand: "Empire Beauty",
+  city: "Osijek",
+  address: "Ul. Josipa Jurja Strossmayera 39, 31000 Osijek",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Ul.+Josipa+Jurja+Strossmayera+39%2C+31000+Osijek",
+  phoneDisplay: "+385 99 5467 466",
+  phoneHref: "tel:+385995467466",
+  email: "empire.beauty.hr@gmail.com",
+  emailHref: "mailto:empire.beauty.hr@gmail.com",
+  whatsappNumber: "385995467466",
+  whatsappUrl: "https://wa.me/385995467466",
+  telegramUrl: "https://t.me/empire_hair",
+  instagramUrl: "https://www.instagram.com/empire_hair.hr?igsh=c3B2ODQzemc3cGh2&utm_source=qr",
+  facebookUrl: "https://www.facebook.com/share/1AAq3sX8Wa/",
+  tiktokUrl: "https://www.tiktok.com/@empire_beauty_?_t=ZN-90oqhRQlE5W&_r=1",
+  viberUrl: "viber://chat?number=%2B385995467466",
+  csvUrl: "/cjenik.csv",
+
+  founder: {
+    name: "Olga Kovtunets",
+    role: "Međunarodna majstorica i edukatorica za nadogradnju prirodne kose",
+    quote: "„Ne poučavam samo, vodim svoje učenike do savršenstva.“",
+    bioParagraphs: [
+      "Međunarodna sam majstorica za nadogradnju prirodne kose s 9 godina iskustva. Usavršavala sam se kod tehnologa vodećih europskih tvrtki u Varšavi i Kijevu.",
+      "Nakon edukacije u Varšavi započela sam kao asistentica u jednom od najboljih salona te prošla sve faze od kapsuliranja kose do izrade premium proizvoda. U Kijevu sam savladala proizvodnju tresseva, clip-in nastavaka i koloristiku za svaku teksturu kose.",
+      "Danas mi u Osijek na nadogradnju dolaze klijentice iz cijele Hrvatske, Švedske, Njemačke i Švicarske. Razvila sam vlastiti sustav rada Empire Extension temeljen na preciznosti i očuvanju zdravlja prirodne kose."
+    ],
+    stats: [
+      { value: "9+", label: "godina iskustva u beauty industriji" },
+      { value: "200+", label: "zadovoljnih klijentica diljem Europe" },
+      { value: "3", label: "autorske metode edukacije" }
+    ],
+    mission: "Moja najveća vrijednost je očuvanje zdravlja i kvalitete kose klijentica. Zato osobno educiram svakog majstora i pokazujem sve nijanse struke koje izvedbu čine sigurnom i neprimjetnom."
+  },
+
+  courses: [
+    {
+      id: "osnovna",
+      levelGroup: "pocetnici",
+      levelLabel: "Za početnike i asistente",
+      title: "Osnovna edukacija za kapsulatore i asistente",
+      shortTitle: "Osnovna edukacija",
+      duration: "1 dan (teorija i praksa)",
+      durationShort: "1 dan",
+      priceEur: 700,
+      priceFormatted: "700 €",
+      installmentNote: "2 do 4 rate",
+      monthlyFrom: "od 175 €/mj.",
+      support: "Certifikat po završetku",
+      image: "/assets/web/course-01-osnovna.webp",
+      summary: "Praktične osnove rada s ekstenzijama kose za buduće kvalificirane asistente, kapsulatore i početnike koji žele razumjeti pripremu kose.",
+      outcome: "Temelj za samostalan rad kao kapsulator ili asistent u salonu.",
+      syllabus: [
+        "Učenje različitih metoda kapsuliranja kose",
+        "Priprema i kapsuliranje kose (keratinski spojevi)",
+        "Rad s kartom boja i odabir idealnih nijansi za klijenta",
+        "Asistiranje majstoru pri nadogradnji kose",
+        "Potvrda (certifikat) po završetku"
+      ]
+    },
+    {
+      id: "napredna",
+      levelGroup: "frizeri",
+      levelLabel: "Za frizere i majstore",
+      title: "Napredna obuka za stručnjake u nadogradnji kose",
+      shortTitle: "Napredna obuka",
+      duration: "1 dan (teorija i praksa)",
+      durationShort: "1 dan",
+      priceEur: 1000,
+      priceFormatted: "1.000 €",
+      installmentNote: "2 do 4 rate",
+      monthlyFrom: "od 250 €/mj.",
+      support: "1 mjesec podrške i certifikat",
+      image: "/assets/web/course-02-napredna.webp",
+      summary: "Namijenjena iskusnim frizerima i majstorima koji već rade s ekstenzijama te žele usavršiti tehniku, korekciju, brzinu i preciznost spojeva.",
+      outcome: "Podizanje kvalitete, brzine i sigurnosti rada s postojećim klijentima.",
+      syllabus: [
+        "Analiza i korekcija tvoje trenutne tehnike",
+        "Vježbe pravilne postave ruku",
+        "Povećanje brzine i preciznosti rada",
+        "Odabir tekstura, boja i dužina po mjeri klijenta",
+        "Uvod u koloristiku pri nadogradnji",
+        "Tajne idealnih spojeva za dugotrajnost",
+        "Podrška nakon obuke (1 mjesec)",
+        "Certifikat po završetku"
+      ]
+    },
+    {
+      id: "profesionalna",
+      levelGroup: "pocetnici",
+      levelLabel: "Kompletna obuka od nule",
+      title: "Profesionalna obuka od nule do stručnjaka",
+      shortTitle: "Profesionalna obuka",
+      duration: "2 dana (1. dan teorija, 2. dan praksa)",
+      durationShort: "2 dana",
+      priceEur: 1500,
+      priceFormatted: "1.500 €",
+      installmentNote: "2 do 4 rate",
+      monthlyFrom: "od 375 €/mj.",
+      support: "3 mjeseca podrške i certifikat",
+      image: "/assets/web/course-03-profesionalna.webp",
+      summary: "Kompletna investicija u novu profesiju od prvih osnova rada s prirodnom kosom do potpuno samostalnog rada s klijentima u salonu.",
+      outcome: "Samostalno pružanje usluga uz prihod veći od 1.000 € već s prvim klijentima.",
+      isFlagship: true,
+      badge: "Najtraženiji program",
+      syllabus: [
+        "Osnove rada s prirodnom kosom",
+        "Priprema i kapsuliranje (keratinski spojevi)",
+        "Različite tehnike kapsuliranja",
+        "Korekcija nadogradnji",
+        "Pravilna postava ruku",
+        "Individualni odabir tekstura, boja i dužine za svakog klijenta",
+        "Osnove koloristike za nadogradnju",
+        "Tajne neprimjetnih i čvrstih spojeva za dugotrajnost",
+        "Podrška 3 mjeseca nakon obuke",
+        "Certifikat po završetku"
+      ]
+    },
+    {
+      id: "izrada",
+      levelGroup: "frizeri",
+      levelLabel: "Individualni radionica program",
+      title: "Individualna edukacija za izradu proizvoda od kose",
+      shortTitle: "Izrada tresseva i repova",
+      duration: "3 dana (1 dan teorija, 2 dana praksa)",
+      durationShort: "3 dana",
+      priceEur: 1000,
+      priceFormatted: "1.000 €",
+      installmentNote: "2 do 4 rate",
+      monthlyFrom: "od 250 €/mj.",
+      support: "Materijali uključeni, 3 mj. podrške",
+      image: "/assets/web/course-04-izrada.webp",
+      summary: "Za frizere, stručnjake i tvrtke koje žele izrađivati personalizirane tresseve i repove od prirodne kose za klijente, kazalište, film i TV.",
+      outcome: "Samostalna izrada, prodaja ili iznajmljivanje gotovih proizvoda od kose. Nova kosa kupuje se zasebno.",
+      syllabus: [
+        "Odabir kose prema boji i duljini",
+        "Individualni odabir veličine i konstrukcije proizvoda prema potrebama klijenta",
+        "Priprema kose za rad",
+        "Rad sa strojem za izradu tresseva",
+        "Upoznavanje sa shemama pletenja",
+        "Izrada tresseva i šivanje repova",
+        "Praktična primjena naučenih vještina",
+        "Podrška nakon edukacije tijekom 3 mjeseca",
+        "Certifikat nakon završetka edukacije"
+      ]
+    }
+  ] as CourseItem[],
+
+  signature: {
+    image: "/assets/web/work-07.webp",
+    alt: "Makro prikaz neprimjetnih keratinskih mikro-kapsula uz korijen plave kose",
+    title: "Neprimjetni mikro-spojevi kao potpis rada",
+    copy: "Svaka keratinska kapsula oblikuje se ručno prema gustoći prirodnog pramena. Nema zatezanja korijena, nema vidljivih prijelaza i kosa ostaje zdrava nakon skidanja."
+  },
+
+  /* Strictly 7 unique works; work-07.webp stays exclusively in Signature */
+  gallery: [
+    { src: "/assets/web/work-08.webp", alt: "Dugotrajna plava nadogradnja kose oblikovana u valove", label: "Plavi valovi i punoća" },
+    { src: "/assets/web/work-01.webp", alt: "Prirodan prijelaz i sjaj nadograđene svijetle kose", label: "Prirodni prijelaz" },
+    { src: "/assets/web/work-02.webp", alt: "Ujednačena tekstura i duljina toplo smeđe kose", label: "Korekcija i volumen" },
+    { src: "/assets/web/work-03.webp", alt: "Koloristički usklađena bakrena nijansa ekstenzija", label: "Bakrena koloristika" },
+    { src: "/assets/web/work-04.webp", alt: "Svilenkasta završnica i zdrav vrh kose nakon tretmana", label: "Gustoća do vrhova" },
+    { src: "/assets/web/work-05.webp", alt: "Rad na strukturi tamnije kose uz čiste spojeve", label: "Precizni spojevi" },
+    { src: "/assets/web/work-06.webp", alt: "Gotov izgled klijentice nakon pune nadogradnje", label: "Salonski rezultat" }
+  ] as GalleryItem[],
+
+  testimonials: [
+    {
+      name: "Natalija Tuškan",
+      image: "/assets/web/testimonial-01-natalija.webp",
+      quote: "Nakon obuke osjećam se puno sigurnije u svom radu i imam više samopouzdanja kada pristupam klijentici i njezinoj kosi. Naučila sam stvari koje su mi prije bile potpuno nove i shvatila koliko znanja, preciznosti i ljubavi stoji iza lijepo napravljene nadogradnje."
+    },
+    {
+      name: "Anastasia Zhovtalyuk",
+      image: "/assets/web/testimonial-02-anastasia.webp",
+      quote: "Edukacija je prošla odlično. Sve je bilo detaljno i jasno objašnjeno, svaki korak je bio prikazan, a bilo je puno praktičnog rada i korisnih savjeta. Mogla sam pokušavati, pogriješiti i ponovno pokušati. Uz takvu podršku bilo je lako i ugodno učiti."
+    },
+    {
+      name: "Svetlana Simonenko",
+      image: "/assets/web/testimonial-03-svetlana.webp",
+      quote: "Zahvaljujem Olgi Kovtunets na izvrsnoj edukaciji kapsuliranja kose te izrade tresseva i repova. Odlična je edukatorica, sve objašnjava jasno i razumljivo. Hvala od srca."
+    }
+  ] as TestimonialItem[],
+
+  franchise: {
+    title: "Empire Franšiza za salone i majstore",
+    subtitle: "Partnerski B2B program za salone i privatne majstore koji žele razvijati profesionalnu nadogradnju kose uz europske standarde, veleprodajne uvjete i promociju brenda.",
+    minCommitment: "Od 5.000 € godišnje",
+    contractNote: "Ugovor na najmanje 1 godinu uz nabavu kose i alata od najmanje 5.000 € godišnje.",
+    discounts: [
+      { term: "Ugovor na 1 godinu", value: "10% veleprodajnog popusta" },
+      { term: "Ugovor na 2 godine", value: "20% veleprodajnog popusta" }
+    ],
+    image: "/assets/web/course-02-napredna.webp",
+    benefits: [
+      "Besplatna edukacija jedne od metoda (talijanska metoda, hladna metoda ili izrada dodataka)",
+      "Konzultacije za odabir kose, tehnička i cjelogodišnja mentorska podrška",
+      "Mogućnost zamjene nijansi kose koje nisu tražene u salonu",
+      "Promocija partnera na društvenim mrežama brenda (objave, preporuke, spominjanja)",
+      "Diploma Ambassador Empire kao potvrda statusa i razine partnera",
+      "Dodatni bonusi i privilegije pri produženju ugovora"
+    ]
+  },
+
+  faq: [
+    {
+      q: "Hoću li nakon 2 dana edukacije moći raditi samostalno?",
+      a: "Da, moguće je. Ako bude potrebna dodatna praksa, možete pohađati dodatne sate u salonu u Osijeku."
+    },
+    {
+      q: "Koji alati su potrebni za početak edukacije i gdje ih mogu nabaviti?",
+      a: "Za tečaj su potrebni: lemilica za keratin, kliješta za nadogradnju kose, kliješta za skidanje kose, kliješta za izradu kapsula, zaštitni prstenovi, keratin, špangice za kosu i češalj s jednom linijom. Sve alate možete kupiti kod nas ili doći sa svojima."
+    },
+    {
+      q: "Mogu li kod vas kupiti kosu za edukaciju i rad?",
+      a: "Da. Dostupan je start paket od 400 g prirodne kose po veleprodajnoj cijeni, a nakon toga je moguće zamijeniti grame za bilo koje boje i dužine po potrebi."
+    },
+    {
+      q: "Mogu li platiti tečaj na rate?",
+      a: "Da, dostupno je plaćanje na rate od 2 do 4 mjeseca."
+    },
+    {
+      q: "Koliko brzo se tečaj isplati i koliko se može zaraditi nadogradnjom kose?",
+      a: "Mnogi majstori već s prvim klijentima ostvaruju prihod od 1.000 € mjesečno i više, ovisno o aktivnosti i regiji."
+    },
+    {
+      q: "Pomažete li u promociji i marketinškoj podršci?",
+      a: "Svaka edukacija uključuje marketinški teorijski dio. Aktivna promocija i reklamna podrška na društvenim mrežama pruža se partnerima koji sklope Empire franšizu."
+    }
+  ] as FaqItem[],
+
+  legal: {
+    company: "EMPIRE BEAUTY j.d.o.o. za usluge i trgovinu",
+    details: "OIB: 32289196525, MBS: 030298718, Trgovački sud u Osijeku, Temeljni kapital: 10,00 EUR (uplaćen u cijelosti), Uprava: Olha Kovtunets.",
+    vatNote: "Nismo u sustavu PDV-a (PDV nije obračunat temeljem čl. 90. st. 2. Zakona o PDV-u).",
+    priceNotice: "Objava cjenika (NN 101/2026): cjenik usluga u strojno čitljivom obliku; prethodne verzije dostupne su 30 dana."
+  },
+
+  bookingOptions: [
+    "Osnovna edukacija za kapsulatore i asistente (1 dan, 700 €)",
+    "Napredna obuka za stručnjake (1 dan, 1.000 €)",
+    "Profesionalna obuka od nule do stručnjaka (2 dana, 1.500 €)",
+    "Individualna izrada tresseva i repova (3 dana, 1.000 €)",
+    "Empire Franšiza za salone i majstore (od 5.000 €/god.)",
+    "Nadogradnja kose u salonu (konzultacija u Osijeku)"
+  ]
+};

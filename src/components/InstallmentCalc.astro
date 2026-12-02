@@ -1,0 +1,40 @@
+---
+import { EMPIRE_DATA } from "../data/empire";
+---
+
+<section id="kalkulator" class="calc-band">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2>Kalkulator obročne otplate</h2>
+      <p>Odaberi željeni program i broj mjeseci da odmah vidiš točan iznos rate.</p>
+    </div>
+    <div class="calc-box" data-reveal style="--stagger: 1;">
+      <div class="calc-controls">
+        <div>
+          <label for="calcCourse" style="display: block; font-weight: 500; margin-bottom: 6px;">Odaberi edukaciju</label>
+          <select id="calcCourse">
+            {EMPIRE_DATA.courses.map((c, idx) => (
+              <option value={idx} selected={idx === 2}>{c.shortTitle} ({c.priceFormatted}, {c.durationShort})</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <span style="display: block; font-weight: 500; margin-bottom: 6px;">Broj rata</span>
+          <div class="rate-pills" role="group" aria-label="Odaberi broj rata">
+            <button type="button" class="rate-pill" data-rate="1" aria-pressed="false">1x</button>
+            <button type="button" class="rate-pill" data-rate="2" aria-pressed="false">2 rate</button>
+            <button type="button" class="rate-pill" data-rate="3" aria-pressed="false">3 rate</button>
+            <button type="button" class="rate-pill" data-rate="4" aria-pressed="true">4 rate</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-output">
+        <span id="calcSummaryLabel" style="color: var(--muted); font-size: 0.9375rem;">Mjesečni iznos (4 rate)</span>
+        <div id="calcMonthly" class="calc-monthly">375 € / mj.</div>
+        <div id="calcMeta" style="font-size: 0.875rem; color: var(--muted);">Ukupno 1.500 €, trajanje 2 dana, 3 mjeseca podrške.</div>
+        <button id="calcBookBtn" type="button" class="btn-primary" data-book data-course="Profesionalna" data-payment="Na 4 rate">Prijavi se za ovaj plan</button>
+      </div>
+    </div>
+  </div>
+</section>

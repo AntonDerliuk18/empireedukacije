@@ -1,0 +1,38 @@
+---
+import "../styles/base.css";
+import BookingModal from "../components/BookingModal.astro";
+import StickyMobileBar from "../components/StickyMobileBar.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  fontHref: string;
+}
+
+const { title, description, fontHref } = Astro.props;
+---
+
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href={fontHref} rel="stylesheet" />
+  <script is:inline>
+    document.documentElement.classList.add("js");
+  </script>
+</head>
+<body>
+  <slot />
+  <BookingModal />
+  <StickyMobileBar />
+  <script>
+    import { initEmpireUI } from "../scripts/empire-ui";
+    initEmpireUI();
+  </script>
+</body>
+</html>
