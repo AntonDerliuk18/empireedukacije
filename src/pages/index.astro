@@ -157,14 +157,14 @@
 
     .reopen-fab {
       position: fixed;
-      top: 12px;
-      right: 12px;
+      bottom: 74px;
+      right: 14px;
       z-index: 100;
       min-height: 44px;
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
       border: 1px solid var(--lab-border);
-      background: oklch(18% 0.012 40 / 0.92);
+      background: oklch(18% 0.012 40 / 0.94);
       backdrop-filter: blur(8px);
       color: var(--lab-ink);
       font-family: inherit;
@@ -172,6 +172,11 @@
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 8px 24px oklch(5% 0.01 40 / 0.45);
+    }
+    @media (min-width: 768px) {
+      .reopen-fab {
+        bottom: 16px;
+      }
     }
     .reopen-fab[hidden] { display: none; }
 
