@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empire Beauty Osijek — Warm Limestone Editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: oklch(96.5% 0.009 78);
+      --bg-warm: oklch(93.5% 0.012 75);
+      --surface: oklch(98.5% 0.005 78);
+      --ink: oklch(19% 0.016 42);
+      --muted: oklch(44% 0.014 48);
+      --border: oklch(84% 0.014 72);
+      --accent: oklch(34% 0.095 8);
+      --accent-ink: oklch(97% 0.006 75);
+      --dark-band: oklch(20% 0.022 25);
+      --dark-ink: oklch(95% 0.008 75);
+      --dark-muted: oklch(76% 0.012 70);
+      --font-display: "EB Garamond", Georgia, serif;
+      --font-body: "Hanken Grotesk", system-ui, sans-serif;
+      --radius-card: 10px;
+      --radius-btn: 6px;
+      --container: 1320px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.58;
+      font-synthesis: none;
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 500;
+      color: var(--ink);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+    p { margin: 0; text-wrap: pretty; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
+    .wrap { width: min(100% - 32px, var(--container)); margin-inline: auto; }
+    @media (min-width: 900px) { .wrap { width: min(100% - 64px, var(--container)); } }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      background: oklch(96.5% 0.009 78 / 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 58px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-height: 44px;
+    }
+    .brand-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; line-height: 1; }
+    .brand-city { font-size: 0.875rem; color: var(--muted); }
+    .desktop-nav { display: none; gap: 22px; align-items: center; }
+    .desktop-nav a {
+      text-decoration: none;
+      font-size: 0.9375rem;
+      color: var(--muted);
+      padding: 8px 2px;
+      white-space: nowrap;
+    }
+    .desktop-nav a:hover { color: var(--ink); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-btn);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { background: oklch(28% 0.095 8); }
+    .btn-secondary { background: transparent; color: var(--ink); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--ink); }
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    @media (min-width: 920px) {
+      .desktop-nav { display: flex; }
+      .nav-toggle { display: none; }
+    }
+    .mobile-drawer {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px 20px;
+    }
+    .mobile-drawer nav { display: grid; gap: 4px; }
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 8px 4px;
+      text-decoration: none;
+      font-size: 1.0625rem;
+      border-bottom: 1px solid var(--bg-warm);
+    }
+
+    /* Hero Stage */
+    .hero {
+      padding: 20px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .hero { padding: 44px 0 56px; }
+      .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 48px; }
+    }
+    .hero-place {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9375rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: clamp(2.15rem, 6.2vw, 4.1rem);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      max-width: 16ch;
+      margin-bottom: 14px;
+    }
+    .hero-lead {
+      font-size: clamp(1rem, 2.2vw, 1.1875rem);
+      color: var(--muted);
+      max-width: 44ch;
+      margin-bottom: 20px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-visual {
+      position: relative;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background: var(--bg-warm);
+      aspect-ratio: 4 / 3;
+    }
+    @media (min-width: 900px) { .hero-visual { aspect-ratio: 4 / 4.6; max-height: 620px; } }
+    .hero-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+
+    section { padding: 56px 0; }
+    @media (min-width: 900px) { section { padding: 88px 0; } }
+    .sec-head {
+      display: grid;
+      gap: 10px;
+      max-width: 54ch;
+      margin-bottom: 32px;
+    }
+    .sec-head h2 { font-size: clamp(1.85rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -0.015em; }
+    .sec-head p { color: var(--muted); font-size: 1.0625rem; }
+
+    /* Courses Hairline List */
+    .course-list { display: grid; border-top: 1px solid var(--border); }
+    .course-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    @media (min-width: 820px) {
+      .course-item { grid-template-columns: 220px minmax(0, 1fr) 230px; gap: 32px; padding: 36px 0; }
+    }
+    .course-thumb {
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background: var(--bg-warm);
+      aspect-ratio: 4 / 5;
+      max-height: 300px;
+      width: 100%;
+    }
+    .course-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+    .course-meta { font-size: 0.875rem; color: var(--accent); font-weight: 500; margin-bottom: 6px; }
+    .course-body h3 { font-size: clamp(1.45rem, 2.8vw, 1.95rem); line-height: 1.15; margin-bottom: 10px; }
+    .course-body p { color: var(--muted); max-width: 56ch; margin-bottom: 14px; }
+    .course-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9375rem;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .course-details summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+    }
+    .course-details summary::-webkit-details-marker { display: none; }
+    .course-details ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+    .course-aside {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+    .price-figure {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .price-sub { font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    /* Macro & Gallery Proof */
+    .proof-band { background: var(--bg-warm); border-block: 1px solid var(--border); }
+    .macro-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+    @media (min-width: 860px) {
+      .macro-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+    }
+    .macro-frame {
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      aspect-ratio: 4 / 4.2;
+    }
+    .macro-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .rail {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 12px;
+      scrollbar-color: var(--border) transparent;
+    }
+    .rail-card {
+      flex: 0 0 74%;
+      scroll-snap-align: start;
+      display: grid;
+      gap: 8px;
+    }
+    @media (min-width: 720px) { .rail-card { flex: 0 0 28%; } }
+    .rail-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: var(--radius-card);
+    }
+    .rail-card figcaption { font-size: 0.875rem; color: var(--muted); }
+
+    /* Founder & Stats */
+    .founder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    @media (min-width: 860px) {
+      .founder-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 56px; }
+    }
+    .founder-photo { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 4 / 5; }
+    .founder-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+    .founder-copy { display: grid; gap: 16px; }
+    .founder-copy p { color: var(--muted); max-width: 60ch; }
+    .founder-quote {
+      padding-left: 16px;
+      border-left: 2px solid var(--accent);
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .stat-label { font-size: 0.875rem; color: var(--muted); margin-top: 6px; }
+
+    /* Testimonials */
+    .testi-rail {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    @media (min-width: 820px) { .testi-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .testi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+    .testi-card img { width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; border-radius: 6px; }
+    .testi-card blockquote { margin: 0; font-size: 0.9375rem; color: var(--muted); line-height: 1.55; }
+    .testi-card cite { font-style: normal; font-weight: 600; font-size: 0.9375rem; color: var(--ink); }
+
+    /* B2B Franchise Dark Band */
+    .franchise-band {
+      background: var(--dark-band);
+      color: var(--dark-ink);
+    }
+    .franchise-band h2, .franchise-band h3 { color: var(--dark-ink); }
+    .franchise-band p, .franchise-band li { color: var(--dark-muted); }
+    .franchise-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 880px) {
+      .franchise-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; }
+    }
+    .franchise-terms {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      padding: 18px 0;
+      border-block: 1px solid oklch(34% 0.015 30);
+      margin: 18px 0;
+    }
+    .franchise-terms strong { display: block; font-size: 1.125rem; color: var(--dark-ink); font-variant-numeric: tabular-nums; }
+    .franchise-terms span { font-size: 0.875rem; color: var(--dark-muted); }
+    .franchise-list { margin: 0 0 22px; padding-left: 18px; display: grid; gap: 8px; }
+    .franchise-photo { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 4 / 5; }
+    .franchise-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: var(--radius-btn);
+      background: var(--dark-ink);
+      color: var(--dark-band);
+      font-weight: 600;
+      font-size: 1rem;
+      border: 0;
+      cursor: pointer;
+    }
+
+    /* FAQ */
+    .faq-list { border-top: 1px solid var(--border); max-width: 78ch; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 54px;
+      padding: 14px 0;
+      font-weight: 500;
+      font-size: 1.0625rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item[open] summary svg { transform: rotate(180deg); }
+    .faq-item p { padding: 0 0 18px; color: var(--muted); max-width: 65ch; }
+
+    /* Footer */
+    footer {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+      padding: 56px 0 92px;
+    }
+    @media (min-width: 768px) { footer { padding-bottom: 56px; } }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+    @media (min-width: 820px) {
+      .footer-grid { grid-template-columns: 1.2fr 1fr 1fr; }
+    }
+    .contact-links { display: grid; gap: 10px; }
+    .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .contact-links a:hover { color: var(--accent); }
+    .social-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .social-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .legal-tail {
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--muted);
+      display: grid;
+      gap: 6px;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 250;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px 16px;
+      background: oklch(98% 0.006 78 / 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+    }
+    @media (min-width: 768px) { .sticky-bar { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#vrh" class="brand-link" aria-label="Empire Beauty Osijek početna">
+        <span data-brand-mark></span>
+        <span>
+          <span class="brand-name">Empire Beauty</span>
+          <span class="brand-city">Osijek</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Glavna navigacija">
+        <a href="#edukacije">Edukacije</a>
+        <a href="#radovi">Radovi</a>
+        <a href="#o-meni">O meni</a>
+        <a href="#fransiza">Franšiza</a>
+        <a href="#faq">Pitanja</a>
+        <a href="#kontakti">Kontakti</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-primary" data-book>Prijava</button>
+        <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobileDrawer" aria-label="Otvori izbornik">
+          <span data-icon="menu"></span>
+        </button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer" data-nav-drawer hidden>
+      <nav aria-label="Mobilna navigacija">
+        <a href="#edukacije">Edukacije i cijene</a>
+        <a href="#radovi">Moji radovi</a>
+        <a href="#o-meni">Olga Kovtunets</a>
+        <a href="#fransiza">Empire Franšiza</a>
+        <a href="#faq">Česta pitanja</a>
+        <a href="#kontakti">Lokacija i kontakti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="vrh">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-place">
+            <span data-icon="mapPin"></span>
+            <span>Akademija i salon, Osijek</span>
+          </div>
+          <h1>Edukacije za nadogradnju kose u Osijeku</h1>
+          <p class="hero-lead">Usvoji suvremene tehnike kapsuliranja i u 1 do 3 dana stekni certifikat koji donosi prihod veći od 1.000 € već s prvim klijentima.</p>
+          <div class="hero-actions">
+            <a href="#edukacije" class="btn-primary">Odaberi edukaciju</a>
+            <button type="button" class="btn-secondary" data-book data-course="Nadogradnja">Brzi upit</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="../assets/web/founder-olga.webp" width="1400" height="2100" fetchpriority="high" alt="Olga Kovtunets, osnivačica Empire Beauty akademije u Osijeku">
+        </div>
+      </div>
+    </section>
+
+    <section id="edukacije">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Četiri programa edukacije</h2>
+          <p>Jasne cijene, trajanje i mogućnost obročnog plaćanja na 2 do 4 rate, bez skrivenih koraka.</p>
+        </div>
+        <div id="coursesList" class="course-list"></div>
+      </div>
+    </section>
+
+    <section id="radovi" class="proof-band">
+      <div class="wrap">
+        <div class="macro-split">
+          <div class="macro-frame">
+            <img src="../assets/web/work-07.webp" width="1400" height="1866" loading="lazy" alt="Makro prikaz neprimjetnih keratinskih mikro-kapsula na plavoj kosi">
+          </div>
+          <div class="sec-head" style="margin-bottom: 0;">
+            <h2>Neprimjetni spojevi kao potpis rada</h2>
+            <p>Precizna priprema kapsula i pažljiv odabir teksture čuvaju zdravlje prirodne kose. Pogledajte rezultate iz salona u Osijeku.</p>
+            <div style="margin-top: 12px;">
+              <button type="button" class="btn-primary" data-book data-course="Profesionalna">Rezerviraj termin ili tečaj</button>
+            </div>
+          </div>
+        </div>
+        <div id="galleryRail" class="rail" aria-label="Galerija radova"></div>
+      </div>
+    </section>
+
+    <section id="o-meni">
+      <div class="wrap founder-grid">
+        <div class="founder-photo">
+          <img src="../assets/web/course-03-profesionalna.webp" width="1400" height="2100" loading="lazy" alt="Olga Kovtunets u studiju u Osijeku">
+        </div>
+        <div class="founder-copy">
+          <div class="sec-head" style="margin-bottom: 4px;">
+            <h2>Olga Kovtunets</h2>
+          </div>
+          <div id="founderBio"></div>
+          <blockquote class="founder-quote">„Ne poučavam samo, vodim svoje učenike do savršenstva.“</blockquote>
+          <div id="founderStats" class="stats-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-band">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Iskustva polaznica</h2>
+          <p>Dojmovi majstorica koje su završile edukaciju i danas samostalno rade s klijenticama.</p>
+        </div>
+        <div id="testimonialsGrid" class="testi-rail"></div>
+      </div>
+    </section>
+
+    <section id="fransiza" class="franchise-band">
+      <div class="wrap franchise-grid">
+        <div>
+          <div class="sec-head" style="margin-bottom: 12px;">
+            <h2>Empire Franšiza za salone</h2>
+            <p>Partnerski model za salone i privatne majstore koji žele vrhunsku kosu, besplatnu obuku i status Ambassador Empire.</p>
+          </div>
+          <div id="franchiseTerms" class="franchise-terms"></div>
+          <ul id="franchiseBenefits" class="franchise-list"></ul>
+          <button type="button" class="btn-light" data-book data-course="Franšiza">Zatraži B2B ponudu</button>
+        </div>
+        <div class="franchise-photo">
+          <img src="../assets/web/course-02-napredna.webp" width="1400" height="2100" loading="lazy" alt="Olga Kovtunets predstavlja prirodnu kosu za partnere Empire Franšize">
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Česta pitanja prije upisa</h2>
+          <p>Odgovori o alatima, nabavi 400 g start paketa kose, plaćanju na rate i samostalnom radu.</p>
+        </div>
+        <div id="faqList" class="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakti">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2 style="font-size: 2rem; margin-bottom: 12px;">Posjetite studio u Osijeku</h2>
+          <p style="color: var(--muted); max-width: 38ch; margin-bottom: 16px;">Odaberite datum edukacije ili dogovorite konzultaciju za nadogradnju kose.</p>
+          <button type="button" class="btn-primary" data-book>Pošalji brzu prijavu</button>
+        </div>
+        <div id="contactLinks" class="contact-links"></div>
+        <div>
+          <p style="font-weight: 500; margin-bottom: 12px;">Društvene mreže i poruke</p>
+          <div id="socialRow" class="social-row"></div>
+        </div>
+      </div>
+      <div id="legalTail" class="legal-tail"></div>
+    </div>
+  </footer>
+
+  <div class="sticky-bar" aria-label="Brze akcije">
+    <button type="button" class="btn-primary" data-book>Prijavi se</button>
+    <a class="btn-secondary" href="https://wa.me/385995467466" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script src="shared-data.js"></script>
+  <script>
+    (function () {
+      const { DATA, ICONS, init } = window.EMPIRE_LAB;
+
+      document.getElementById("coursesList").innerHTML = DATA.courses.map((c) => `
+        <article class="course-item">
+          <div class="course-thumb">
+            <img src="${c.image}" width="1400" height="2100" loading="lazy" alt="${c.title}">
+          </div>
+          <div class="course-body">
+            <div class="course-meta">${c.levelLabel}</div>
+            <h3>${c.title}</h3>
+            <p>${c.summary}</p>
+            <div class="course-specs">
+              <span>Trajanje: <strong>${c.duration}</strong></span>
+              <span>Podrška: <strong>${c.support}</strong></span>
+            </div>
+            <details class="course-details">
+              <summary>${ICONS.chevron}<span>Program edukacije</span></summary>
+              <ul>${c.syllabus.map((s) => `<li>${s}</li>`).join("")}</ul>
+            </details>
+          </div>
+          <div class="course-aside">
+            <div class="price-figure">${c.priceFormatted}</div>
+            <div class="price-sub">${c.installmentNote}</div>
+            <button type="button" class="btn-primary" data-book data-course="${c.shortTitle}">Prijavi se na tečaj</button>
+          </div>
+        </article>
+      `).join("");
+
+      document.getElementById("galleryRail").innerHTML = DATA.gallery.map((g) => `
+        <figure class="rail-card" style="margin: 0;">
+          <img src="${g.src}" width="800" height="1067" alt="${g.alt}">
+          <figcaption>${g.label}</figcaption>
+        </figure>
+      `).join("");
+
+      document.getElementById("founderBio").innerHTML = DATA.founder.bioParagraphs.map((p) => `<p>${p}</p>`).join("");
+      document.getElementById("founderStats").innerHTML = DATA.founder.stats.map((s) => `
+        <div>
+          <div class="stat-num">${s.value}</div>
+          <div class="stat-label">${s.label}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("testimonialsGrid").innerHTML = DATA.testimonials.map((t) => `
+        <article class="testi-card">
+          <img src="${t.image}" width="800" height="1067" loading="lazy" alt="Polaznica ${t.name} s certifikatom">
+          <blockquote>„${t.quote}“</blockquote>
+          <cite>${t.name}</cite>
+        </article>
+      `).join("");
+
+      document.getElementById("franchiseTerms").innerHTML = `
+        <div><strong>${DATA.franchise.minCommitment}</strong><span>Minimalna godišnja nabava kose i alata</span></div>
+        ${DATA.franchise.discounts.map((d) => `<div><strong>${d.value}</strong><span>${d.term}</span></div>`).join("")}
+      `;
+      document.getElementById("franchiseBenefits").innerHTML = DATA.franchise.benefits.map((b) => `<li>${b}</li>`).join("");
+
+      document.getElementById("faqList").innerHTML = DATA.faq.map((item) => `
+        <details class="faq-item">
+          <summary><span>${item.q}</span>${ICONS.chevron}</summary>
+          <p>${item.a}</p>
+        </details>
+      `).join("");
+
+      document.getElementById("contactLinks").innerHTML = `
+        <a href="${DATA.mapsUrl}" target="_blank" rel="noopener">${ICONS.mapPin}<span>${DATA.address}</span></a>
+        <a href="${DATA.phoneHref}">${ICONS.phone}<span>${DATA.phoneDisplay}</span></a>
+        <a href="${DATA.emailHref}">${ICONS.mail}<span>${DATA.email}</span></a>
+      `;
+
+      document.getElementById("socialRow").innerHTML = `
+        <a class="social-btn" href="${DATA.instagramUrl}" target="_blank" rel="noopener" aria-label="Instagram">${ICONS.instagram}</a>
+        <a class="social-btn" href="${DATA.facebookUrl}" target="_blank" rel="noopener" aria-label="Facebook">${ICONS.facebook}</a>
+        <a class="social-btn" href="${DATA.tiktokUrl}" target="_blank" rel="noopener" aria-label="TikTok">${ICONS.tiktok}</a>
+        <a class="social-btn" href="${DATA.whatsappUrl}" target="_blank" rel="noopener" aria-label="WhatsApp">${ICONS.whatsapp}</a>
+        <a class="social-btn" href="${DATA.telegramUrl}" target="_blank" rel="noopener" aria-label="Telegram">${ICONS.telegram}</a>
+        <a class="social-btn" href="${DATA.viberUrl}" target="_blank" rel="noopener" aria-label="Viber">${ICONS.viber}</a>
+      `;
+
+      document.getElementById("legalTail").innerHTML = `
+        <span>${DATA.legal.company}, ${DATA.legal.details} ${DATA.legal.vatNote}</span>
+        <span>${DATA.legal.priceNotice} <a href="${DATA.csvUrl}" download style="text-decoration: underline;">Preuzmi aktualni cjenik (CSV)</a></span>
+      `;
+
+      init();
+    })();
+  </script>
+</body>
+</html>
