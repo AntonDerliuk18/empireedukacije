@@ -1,33 +1,18 @@
 ---
 import { EMPIRE_DATA } from "../data/empire";
 
-interface Props {
-  variant: "editorial" | "obsidian" | "rose";
-}
-
-const { variant } = Astro.props;
-const defaultTier = EMPIRE_DATA.franchise.tiers[1]; // Default 2y Ambassador (20%)
+const defaultTier = EMPIRE_DATA.franchise.tiers[1]; // 2y Ambassador Empire default
 ---
 
-<div class={`fr-showcase fr-${variant}`} data-franchise-box>
+<div class="ob-fr-showcase" data-franchise-box>
   <div class="fr-top">
     <div class="sec-head" style="margin-bottom: 0;">
-      <span class="fr-eyebrow">B2B partnerstvo za salone</span>
-      {variant === "editorial" ? (
-        <h2 data-editorial-reveal>{EMPIRE_DATA.franchise.title}</h2>
-      ) : (
-        <h2>{EMPIRE_DATA.franchise.title}</h2>
-      )}
+      <span class="fr-eyebrow">Ekskluzivno B2B partnerstvo</span>
+      <h2>{EMPIRE_DATA.franchise.title}</h2>
       <p>{EMPIRE_DATA.franchise.subtitle}</p>
     </div>
 
-    <div
-      class="fr-switch"
-      role="group"
-      aria-label="Odaberi trajanje franšiznog ugovora"
-      {...(variant === "rose" ? { "data-pill-group": "" } : {})}
-    >
-      {variant === "rose" && <span class="rq-pill-thumb" data-pill-thumb aria-hidden="true"></span>}
+    <div class="fr-switch" role="group" aria-label="Odaberi trajanje franšiznog ugovora">
       {EMPIRE_DATA.franchise.tiers.map((tier) => (
         <button
           type="button"
@@ -41,29 +26,26 @@ const defaultTier = EMPIRE_DATA.franchise.tiers[1]; // Default 2y Ambassador (20
     </div>
   </div>
 
-  <div class="fr-main-grid">
-    <div
-      class={`fr-card ${variant === "obsidian" ? "ob-specular" : ""}`}
-      {...(variant === "obsidian" ? { "data-tilt-card": "", "data-glow-card": "" } : {})}
-      data-reveal
-    >
-      <div class="fr-card-top">
-        <span class="fr-crest" aria-hidden="true">EB</span>
-        <div class="fr-card-id">
-          <span class="fr-card-label">Službena partnerska razina</span>
-          <strong class="fr-card-status" data-fr-status>{defaultTier.statusTitle}</strong>
+  <div class="ob-fr-grid">
+    <div class="ob-vip-card ob-specular" data-tilt-card data-glow-card data-reveal>
+      <div class="ob-vip-rim" aria-hidden="true"></div>
+      <div class="ob-vip-head">
+        <span class="ob-vip-crest" aria-hidden="true">EB</span>
+        <div class="ob-vip-id">
+          <span class="ob-vip-kicker">Službena partnerska razina</span>
+          <strong class="ob-vip-title" data-fr-status>{defaultTier.statusTitle}</strong>
         </div>
-        <span class="fr-card-code">Osijek · HR-2026</span>
+        <span class="ob-vip-code">Osijek · HR-2026</span>
       </div>
 
-      <div class="fr-card-metrics">
-        <div class="fr-metric-big">
-          <span class="fr-metric-caption">Veleprodajni rabat</span>
+      <div class="ob-vip-body">
+        <div class="ob-vip-hero-num">
+          <span class="ob-vip-caption">Veleprodajni rabat</span>
           <strong data-fr-discount>{defaultTier.discountPct}%</strong>
-          <span class="fr-metric-sub" data-fr-badge>{defaultTier.badge}</span>
+          <span class="ob-vip-badge" data-fr-badge>{defaultTier.badge}</span>
         </div>
 
-        <div class="fr-metric-calc">
+        <div class="ob-vip-ledger">
           <div>
             <span>Minimalna nabava</span>
             <strong>5.000 € / god.</strong>
@@ -79,31 +61,30 @@ const defaultTier = EMPIRE_DATA.franchise.tiers[1]; // Default 2y Ambassador (20
         </div>
       </div>
 
-      <div class="fr-progress-wrap" aria-hidden="true">
-        <div class="fr-progress-track">
-          <div class="fr-progress-fill" data-fr-bar style="width: 100%;"></div>
-        </div>
+      <div class="fr-progress-track" aria-hidden="true">
+        <div class="fr-progress-fill" data-fr-bar style="width: 100%;"></div>
       </div>
 
-      <div class="fr-card-foot">
-        <p class="fr-card-note">Ugovor obuhvaća nabavu kose i alata uz zajamčene cijene i podršku.</p>
+      <div class="ob-vip-foot">
+        <p>Ugovor obuhvaća nabavu kose i alata uz zajamčene veleprodajne uvjete i podršku.</p>
         <button
           type="button"
-          class={variant === "editorial" ? "btn-light" : variant === "obsidian" ? "btn-primary ob-sheen" : "btn-primary"}
+          class="btn-primary ob-sheen"
           data-fr-cta
           data-book
           data-course="Franšiza"
           data-note={defaultTier.bookingNote}
         >
-          Zatraži B2B ponudu
+          <span>Zatraži B2B ponudu</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
         </button>
       </div>
     </div>
 
-    <div class="fr-benefits-grid" data-reveal style="--stagger: 1;">
+    <div class="ob-bento-benefits" data-reveal style="--stagger: 1;">
       {EMPIRE_DATA.franchise.benefitCards.map((item) => (
-        <article class={`fr-benefit-tile ${variant === "obsidian" ? "ob-specular" : ""}`} data-glow-card>
-          <span class="fr-benefit-icon" aria-hidden="true">
+        <article class="ob-bento-tile ob-specular" data-glow-card>
+          <span class="ob-bento-icon" aria-hidden="true">
             {item.icon === "edu" && (
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
             )}

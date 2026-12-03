@@ -954,65 +954,211 @@ section { padding: 56px 0; }
 .testi-card blockquote { margin: 0; font-size: 0.9375rem; color: var(--muted); }
 .testi-card cite { font-style: normal; font-weight: 600; font-size: 0.9375rem; }
 
-/* Editorial Warm Espresso Franchise Showcase */
-.franchise-band { background: var(--dark-band); color: var(--dark-ink); }
-.fr-editorial .fr-eyebrow { color: oklch(84% 0.03 55); }
-.fr-editorial h2, .fr-editorial h3 { color: var(--dark-ink); }
-.fr-editorial p { color: var(--dark-muted); }
-
-.fr-editorial .fr-switch {
-  background: oklch(26% 0.022 28);
-  border: 1px solid oklch(36% 0.02 30);
-}
-.fr-editorial .fr-term-btn { color: var(--dark-muted); }
-.fr-editorial .fr-term-btn[aria-pressed="true"] {
-  background: var(--dark-ink);
-  color: var(--dark-band);
+/* Opcija 1 Editorial Buttons & Warm Limestone Booking Modal */
+.btn-primary,
+.ed-cta-btn {
+  background: linear-gradient(135deg, oklch(37% 0.102 8), oklch(31% 0.095 8));
+  border: 1px solid oklch(31% 0.095 8);
+  color: var(--accent-ink);
+  box-shadow: 0 8px 20px oklch(34% 0.098 8 / 0.18);
 }
 
-.fr-editorial .fr-card {
-  background:
-    radial-gradient(ellipse 70% 70% at 88% 12%, oklch(34% 0.098 8 / 0.28), transparent 72%),
-    oklch(24.5% 0.024 25);
-  border: 1px solid oklch(40% 0.03 28);
-  box-shadow: inset 0 0 0 1px oklch(84% 0.03 55 / 0.10);
-}
-.fr-editorial .fr-crest {
-  border: 1px solid oklch(84% 0.03 55 / 0.45);
-  color: var(--dark-ink);
-  background: oklch(34% 0.098 8 / 0.42);
-}
-.fr-editorial .fr-metric-big strong,
-.fr-editorial .fr-metric-sub { color: oklch(88% 0.032 55); }
-.fr-editorial .fr-metric-calc {
-  background: oklch(18% 0.018 25 / 0.72);
-  border: 1px solid oklch(34% 0.018 28);
-}
-.fr-editorial .fr-progress-track { background: oklch(30% 0.02 26); }
-.fr-editorial .fr-progress-fill { background: oklch(84% 0.04 55); }
-
-.fr-editorial .fr-benefit-tile {
-  background: oklch(24% 0.022 25 / 0.85);
-  border: 1px solid oklch(34% 0.018 28);
-}
-.fr-editorial .fr-benefit-icon {
-  background: oklch(34% 0.098 8 / 0.35);
-  color: oklch(88% 0.03 55);
+.ed-cta-lg {
+  min-height: 48px;
+  padding: 11px 22px;
 }
 
-.btn-light {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
-  padding: 10px 20px;
-  border-radius: var(--radius-btn);
-  background: var(--dark-ink);
-  color: var(--dark-band);
+dialog#bookingModal {
+  background: oklch(98.2% 0.006 78);
+  border-color: var(--border);
+  border-radius: 14px;
+}
+
+/* Vogue / Harper's Bazaar Magazine Spread Franchise Section */
+.ed-fr-band {
+  background: var(--bg-warm);
+  border-block: 1px solid var(--border);
+}
+
+.ed-fr-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 920px) {
+  .ed-fr-spread {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    gap: 58px;
+    align-items: center;
+  }
+}
+
+.ed-fr-media {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.ed-fr-img-frame {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 4 / 5;
+  background: var(--surface);
+  box-shadow: 0 20px 44px oklch(22% 0.018 40 / 0.10);
+}
+
+.ed-fr-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  filter: sepia(0.06) contrast(1.03) brightness(0.98);
+}
+
+.ed-fr-tag {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: oklch(98% 0.006 78 / 0.90);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 0.8125rem;
   font-weight: 600;
-  font-size: 0.9375rem;
-  border: 0;
-  cursor: pointer;
 }
 
-.site-footer { background: var(--bg-warm); }
+.ed-fr-caption {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.ed-fr-copy {
+  display: grid;
+  gap: 22px;
+}
+
+.fr-eyebrow {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* Interactive Editorial Contract Comparison Table */
+.ed-fr-table {
+  display: grid;
+  border-top: 1px solid var(--ink);
+}
+
+.ed-fr-trow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 14px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-left-color 180ms ease;
+}
+
+.ed-fr-trow:hover {
+  background: oklch(98.5% 0.005 78 / 0.65);
+}
+
+.ed-fr-trow[aria-pressed="true"] {
+  background: var(--surface);
+  border-left-color: var(--accent);
+}
+
+.ed-fr-trow-main,
+.ed-fr-trow-vals {
+  display: grid;
+  gap: 2px;
+}
+
+.ed-fr-trow-vals {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-fr-trow-main strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.ed-fr-trow-vals strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--accent);
+}
+
+.ed-fr-trow-main span,
+.ed-fr-trow-vals span {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* Numbered Editorial Hairline Ledger (01 - 06) */
+.ed-fr-ledger {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.ed-fr-ledger li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.ed-fr-num {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-fr-ledger strong {
+  display: inline;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.ed-fr-ledger li > div > span {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.ed-fr-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.ed-fr-foot-note {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.site-footer { background: var(--surface); }

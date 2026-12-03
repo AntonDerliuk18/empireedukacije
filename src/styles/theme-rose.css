@@ -744,49 +744,242 @@ section { padding: 52px 0; }
 .rev-card blockquote { margin: 0; color: var(--muted); font-size: 0.9375rem; }
 .rev-card cite { font-style: normal; font-weight: 600; font-size: 0.9375rem; }
 
-/* Soft Plum-Silk Franchise Showcase + Frosted Glass Partner Card */
-.fr-rose .fr-eyebrow { color: var(--accent); }
-.fr-rose .fr-switch {
-  background: var(--well);
-  border: 1px solid var(--border);
+/* Rose Quartz Silky Buttons & Sculpted Blush Booking Modal */
+.btn-primary {
+  background: linear-gradient(135deg, oklch(46% 0.108 10), oklch(39% 0.102 6));
+  color: var(--accent-ink);
+  box-shadow: 0 10px 24px oklch(42% 0.105 8 / 0.22);
 }
-.fr-rose .fr-term-btn { color: var(--muted); }
-.fr-rose .fr-term-btn[aria-pressed="true"] { color: var(--accent-ink); }
 
-.fr-rose .fr-card {
-  background:
-    radial-gradient(ellipse 75% 75% at 88% 12%, oklch(42% 0.105 8 / 0.35), transparent 70%),
-    oklch(22% 0.038 12);
-  color: var(--surface);
-  border-radius: 22px;
-  border: 1px solid oklch(42% 0.06 14 / 0.45);
-  box-shadow: 0 22px 48px oklch(22% 0.04 14 / 0.16);
+.btn-primary:hover {
+  box-shadow: 0 14px 30px oklch(42% 0.105 8 / 0.30);
 }
-.fr-rose .fr-crest {
-  background: oklch(98% 0.008 22 / 0.14);
-  border: 1px solid oklch(98% 0.008 22 / 0.35);
-  color: var(--surface);
-}
-.fr-rose .fr-card-status { color: var(--surface); }
-.fr-rose .fr-metric-big strong,
-.fr-rose .fr-metric-sub { color: oklch(88% 0.05 22); }
-.fr-rose .fr-metric-calc {
-  background: oklch(16% 0.028 12 / 0.56);
-  border: 1px solid oklch(98% 0.008 22 / 0.12);
-}
-.fr-rose .fr-progress-track { background: oklch(34% 0.04 14); }
-.fr-rose .fr-progress-fill { background: linear-gradient(90deg, var(--rose-gold), oklch(88% 0.05 22)); }
 
-.fr-rose .fr-benefit-tile {
+dialog#bookingModal {
+  background: oklch(99% 0.007 20 / 0.98);
+  border-radius: 24px;
+  border-color: var(--border);
+  box-shadow: 0 28px 72px oklch(24% 0.04 16 / 0.24);
+}
+
+dialog#bookingModal .bm-field input {
+  border-radius: 14px;
+}
+
+/* Light Airy Salon Logic: Interactive B2B Calculator + 3-Step Roadmap */
+.rq-b2b-shell { display: grid; gap: 26px; }
+.fr-eyebrow { display: inline-block; font-size: 0.875rem; font-weight: 600; color: var(--accent); }
+
+.rq-b2b-calc {
   background: oklch(99% 0.005 18 / 0.88);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 24px;
+  padding: clamp(22px, 3.8vw, 38px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
+  box-shadow: 0 18px 42px oklch(24% 0.03 18 / 0.06);
 }
-.fr-rose .fr-benefit-icon {
+
+@media (min-width: 900px) {
+  .rq-b2b-calc {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 40px;
+  }
+}
+
+.rq-b2b-controls { display: grid; gap: 18px; }
+.rq-b2b-field { display: grid; gap: 8px; }
+
+.rq-b2b-pills,
+.rq-b2b-terms {
+  display: grid;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
   background: var(--well);
+}
+
+.rq-b2b-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rq-b2b-terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.rq-b2b-pill {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  padding: 8px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+@media (min-width: 480px) {
+  .rq-b2b-pill { font-size: 0.875rem; padding: 8px 12px; }
+}
+
+.rq-b2b-pill[aria-pressed="true"] {
+  color: var(--accent-ink);
+}
+
+.rq-b2b-pills[data-pill-group] .rq-pill-thumb,
+.rq-b2b-terms[data-pill-group] .rq-pill-thumb {
+  background: var(--accent);
+}
+
+.rq-b2b-bonus {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: oklch(94.5% 0.022 18 / 0.72);
+  border: 1px solid oklch(42% 0.105 8 / 0.22);
   color: var(--accent);
 }
-.fr-rose .fr-benefit-tile p { color: var(--muted); }
+
+.rq-b2b-bonus svg { flex-shrink: 0; margin-top: 2px; }
+.rq-b2b-bonus strong { display: block; font-size: 0.9375rem; color: var(--ink); }
+.rq-b2b-bonus span { display: block; font-size: 0.8125rem; color: var(--muted); margin-top: 2px; }
+
+.rq-b2b-result {
+  padding: 24px;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 80% 70% at 88% 12%, oklch(91% 0.042 14 / 0.55), transparent 72%),
+    var(--well);
+  border: 1px solid oklch(84% 0.022 20);
+  display: grid;
+  gap: 12px;
+}
+
+.rq-b2b-res-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rq-b2b-kicker { font-size: 0.875rem; color: var(--muted); font-weight: 500; }
+.rq-b2b-rate {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.rq-b2b-savings {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.4rem);
+  line-height: 0.98;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.rq-b2b-sub {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.rq-b2b-sub strong {
+  font-size: 1rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Horizontal 3-Step Launch Roadmap on Desktop, Clean Vertical on Mobile */
+.rq-b2b-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 860px) {
+  .rq-b2b-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+.rq-b2b-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .rq-b2b-step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+.rq-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--well);
+  color: var(--accent);
+  border: 1px solid oklch(42% 0.105 8 / 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.rq-b2b-step h3 { font-size: 1.15rem; font-weight: 500; line-height: 1.22; margin-bottom: 5px; }
+.rq-b2b-step p { margin: 0; font-size: 0.875rem; color: var(--muted); }
+
+.rq-b2b-perks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rq-b2b-perks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--well);
+  border: 1px solid var(--border);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.rq-b2b-perks svg { color: var(--accent); flex-shrink: 0; }
 
 .site-footer { background: var(--well); }

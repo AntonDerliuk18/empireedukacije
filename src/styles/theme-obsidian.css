@@ -898,68 +898,223 @@ section { padding: 56px 0; }
 }
 .stats span { font-size: 0.875rem; color: var(--muted); }
 
-/* Obsidian Franchise Showcase + 3D Metallic Foil Tilt Partner Card */
-.fr-obsidian .fr-eyebrow { color: var(--accent); }
-.fr-obsidian p { color: var(--muted); }
-
-.fr-obsidian .fr-switch {
-  background: var(--surface);
-  border: 1px solid oklch(80% 0.070 76 / 0.28);
+/* Obsidian Luxury Champagne Buttons & True Dark Frosted Obsidian Modal */
+.btn-primary {
+  background: linear-gradient(135deg, oklch(85% 0.072 78), oklch(75% 0.068 74));
+  color: var(--accent-ink);
+  box-shadow: 0 8px 24px oklch(80% 0.070 76 / 0.22);
 }
-.fr-obsidian .fr-term-btn { color: var(--muted); }
-.fr-obsidian .fr-term-btn[aria-pressed="true"] {
+
+.btn-primary:hover {
+  box-shadow: 0 12px 30px oklch(80% 0.070 76 / 0.32);
+}
+
+dialog#bookingModal {
+  background: oklch(15.5% 0.013 45 / 0.96);
+  backdrop-filter: blur(22px);
+  border: 1px solid oklch(80% 0.070 76 / 0.34);
+  color: var(--ink);
+  box-shadow: 0 28px 72px oklch(5% 0.01 45 / 0.72), 0 0 0 1px oklch(80% 0.070 76 / 0.10);
+}
+
+dialog#bookingModal .bm-head {
+  border-bottom-color: oklch(80% 0.070 76 / 0.18);
+}
+
+dialog#bookingModal .bm-field input {
+  background: oklch(12% 0.012 45);
+  border-color: oklch(80% 0.070 76 / 0.22);
+  color: var(--ink);
+}
+
+dialog#bookingModal .bm-field input:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px oklch(80% 0.070 76 / 0.20);
+}
+
+dialog#bookingModal .bm-chan-card,
+dialog#bookingModal .bm-msg-card,
+dialog#bookingModal .bm-pill {
+  background: oklch(13.5% 0.012 45);
+  border-color: oklch(80% 0.070 76 / 0.20);
+}
+
+dialog#bookingModal .bm-msg-bubble {
+  background: oklch(19% 0.014 45);
+  border-color: oklch(80% 0.070 76 / 0.22);
+}
+
+dialog#bookingModal .bm-chan-card[aria-pressed="true"] {
+  background: oklch(22% 0.018 52);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 8px 20px oklch(80% 0.070 76 / 0.16);
+}
+
+dialog#bookingModal .bm-pill[aria-pressed="true"] {
   background: var(--accent);
   color: var(--accent-ink);
+  border-color: var(--accent);
 }
 
-.fr-obsidian .fr-card {
-  background:
-    linear-gradient(135deg, oklch(23% 0.020 55), oklch(17% 0.014 45) 55%, oklch(22% 0.022 65));
-  border: 1px solid oklch(80% 0.070 76 / 0.56);
-  box-shadow: 0 24px 56px oklch(6% 0.01 45 / 0.58);
-  transition: transform 180ms var(--ease-out), box-shadow 240ms var(--ease-out);
+dialog#bookingModal .bm-msg-status {
+  background: oklch(80% 0.070 76 / 0.14);
+}
+
+/* Exclusive Obsidian Ambassador VIP Franchise + Dark Bento */
+.ob-fr-showcase { display: grid; gap: 28px; }
+.fr-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; }
+.fr-eyebrow { display: inline-block; font-size: 0.875rem; font-weight: 500; color: var(--accent); }
+
+.fr-switch {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid oklch(80% 0.070 76 / 0.28);
+  max-width: 100%;
+}
+
+.fr-term-btn {
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+.fr-term-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+.ob-fr-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+@media (min-width: 960px) {
+  .ob-fr-grid { grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr); gap: 28px; }
+}
+
+.ob-vip-card {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  align-content: space-between;
+  padding: clamp(24px, 3.2vw, 34px);
+  border-radius: 16px;
+  background: linear-gradient(135deg, oklch(23.5% 0.022 56), oklch(16.5% 0.014 45) 54%, oklch(21.5% 0.024 68));
+  border: 1px solid oklch(80% 0.070 76 / 0.58);
+  box-shadow: 0 26px 60px oklch(5% 0.01 45 / 0.65);
+  overflow: hidden;
   transform-style: preserve-3d;
+  transition: transform 180ms var(--ease-out);
 }
 
-.fr-obsidian .fr-card::after {
-  content: "";
+.ob-vip-rim {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  border-radius: 16px;
   background: radial-gradient(
     280px circle at var(--foil-x, 80%) var(--foil-y, 20%),
-    oklch(90% 0.065 76 / 0.22),
+    oklch(90% 0.068 76 / 0.24),
     transparent 68%
   );
-  opacity: 0.75;
-  transition: opacity 220ms ease;
+  box-shadow: inset 0 1px 0 oklch(92% 0.06 76 / 0.35);
 }
 
-.fr-obsidian .fr-crest {
-  border: 1px solid oklch(80% 0.070 76 / 0.65);
+.ob-vip-head { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
+.ob-vip-crest {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid oklch(80% 0.070 76 / 0.68);
+  background: oklch(15% 0.012 45);
   color: var(--accent);
-  background: oklch(16% 0.012 45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
 }
+.ob-vip-id { display: grid; gap: 2px; min-width: 0; }
+.ob-vip-kicker { font-size: 0.75rem; color: var(--muted); }
+.ob-vip-title { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.15; }
+.ob-vip-code { margin-left: auto; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-.fr-obsidian .fr-metric-big strong,
-.fr-obsidian .fr-metric-sub { color: var(--accent); }
-
-.fr-obsidian .fr-metric-calc {
-  background: oklch(14% 0.012 45 / 0.72);
-  border: 1px solid oklch(80% 0.070 76 / 0.18);
+.ob-vip-body { display: grid; gap: 16px; position: relative; z-index: 1; }
+.ob-vip-hero-num { display: grid; gap: 4px; }
+.ob-vip-caption { font-size: 0.8125rem; color: var(--muted); }
+.ob-vip-hero-num strong {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 3.8rem);
+  line-height: 0.95;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
+.ob-vip-badge { font-size: 0.875rem; font-weight: 500; color: var(--accent); }
 
-.fr-obsidian .fr-progress-track { background: var(--border); }
-.fr-obsidian .fr-progress-fill { background: var(--accent); }
+.ob-vip-ledger {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 11px;
+  background: oklch(13% 0.012 45 / 0.78);
+  border: 1px solid oklch(80% 0.070 76 / 0.22);
+}
+.ob-vip-ledger span { display: block; font-size: 0.75rem; color: var(--muted); }
+.ob-vip-ledger strong { display: block; font-size: 0.9375rem; font-variant-numeric: tabular-nums; margin-top: 2px; }
 
-.fr-obsidian .fr-benefit-tile {
+.fr-progress-track { height: 4px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.fr-progress-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 320ms var(--ease-out); }
+
+.ob-vip-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+.ob-vip-foot p { margin: 0; font-size: 0.8125rem; max-width: 30ch; color: var(--muted); }
+
+.ob-bento-benefits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@media (min-width: 580px) {
+  .ob-bento-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.ob-bento-tile {
+  padding: 18px;
+  border-radius: var(--radius-card);
   background: var(--surface);
-  border: 1px solid oklch(80% 0.070 76 / 0.20);
+  border: 1px solid oklch(80% 0.070 76 / 0.22);
+  display: grid;
+  gap: 8px;
+  align-content: start;
 }
-
-.fr-obsidian .fr-benefit-icon {
+.ob-bento-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
   background: oklch(80% 0.070 76 / 0.14);
   color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
+.ob-bento-tile h3 { font-size: 1.0625rem; font-weight: 600; font-family: var(--font-body); }
+.ob-bento-tile p { margin: 0; font-size: 0.875rem; color: var(--muted); line-height: 1.45; }
 
 .site-footer { background: var(--surface); }

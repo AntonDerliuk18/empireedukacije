@@ -1,0 +1,80 @@
+---
+import { EMPIRE_DATA } from "../data/empire";
+
+const tiers = EMPIRE_DATA.franchise.tiers;
+---
+
+<div class="ed-fr-spread" data-editorial-franchise>
+  <figure class="ed-fr-media" data-curtain>
+    <div class="ed-fr-img-frame">
+      <img
+        src="/assets/web/course-02-napredna.webp"
+        width="1400"
+        height="2100"
+        loading="lazy"
+        alt="Olga Kovtunets predstavlja prirodnu slavensku kosu za partnere Empire Franšize"
+      />
+      <span class="ed-fr-tag">B2B · Osijek & EU</span>
+    </div>
+    <figcaption class="ed-fr-caption">
+      Prirodna slavenska kosa, europski standardi rada i partnerski program Empire Extension.
+    </figcaption>
+  </figure>
+
+  <div class="ed-fr-copy">
+    <div class="sec-head" style="margin-bottom: 18px;">
+      <span class="fr-eyebrow">Partnerski program za salone</span>
+      <h2 data-editorial-reveal>{EMPIRE_DATA.franchise.title}</h2>
+      <p>{EMPIRE_DATA.franchise.subtitle}</p>
+    </div>
+
+    <div class="ed-fr-table" role="group" aria-label="Usporedba franšiznih ugovora">
+      {tiers.map((tier) => (
+        <button
+          type="button"
+          class="ed-fr-trow"
+          data-ed-term={tier.id}
+          aria-pressed={tier.id === "2y" ? "true" : "false"}
+        >
+          <span class="ed-fr-trow-main">
+            <strong>{tier.id === "1y" ? "Ugovor 1 godina" : "Ugovor 2 godine"}</strong>
+            <span>Minimalna nabava 5.000 €/god. · {tier.statusTitle}</span>
+          </span>
+          <span class="ed-fr-trow-vals">
+            <strong>{tier.discountPct}% rabata</strong>
+            <span>Ušteda {tier.savingsFormatted}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <ol class="ed-fr-ledger">
+      {EMPIRE_DATA.franchise.benefitCards.map((item, idx) => (
+        <li>
+          <span class="ed-fr-num">0{idx + 1}</span>
+          <div>
+            <strong>{item.title}</strong>
+            <span>{item.desc}</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="ed-fr-foot">
+      <button
+        type="button"
+        class="ed-cta-btn ed-cta-lg"
+        data-ed-fr-cta
+        data-book
+        data-course="Franšiza"
+        data-note={tiers[1].bookingNote}
+      >
+        <span>Zatraži B2B ponudu</span>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14m-6-6 6 6-6 6" />
+        </svg>
+      </button>
+      <span class="ed-fr-foot-note">Odabrani uvjeti automatski se unose u upit.</span>
+    </div>
+  </div>
+</div>

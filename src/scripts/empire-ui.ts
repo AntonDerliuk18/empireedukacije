@@ -10,6 +10,8 @@ export function initEmpireUI(): void {
   initObsidianSpotlight();
   initRoseGalleryFilter();
   initFranchiseToggle();
+  initEditorialFranchise();
+  initBoutiqueB2BCalc();
   initFoilTilt();
   initSpringPills();
   initSignatureScene();
@@ -664,17 +666,17 @@ function initBookingModal(): void {
     previewEl.textContent = msg;
     const chan = chanInput.value;
     if (chan === "whatsapp") {
-      if (chanLabelEl) chanLabelEl.textContent = "WhatsApp obavijest za Empire Beauty, Osijek";
+      if (chanLabelEl) chanLabelEl.textContent = "WhatsApp · Najbrži odgovor";
       sendLink.href = `https://wa.me/${EMPIRE_DATA.whatsappNumber}?text=${encodeURIComponent(msg)}`;
       sendLink.target = "_blank";
       sendLabel.textContent = "Pošalji putem WhatsAppa";
     } else if (chan === "telegram") {
-      if (chanLabelEl) chanLabelEl.textContent = "Telegram upit za @empire_hair";
+      if (chanLabelEl) chanLabelEl.textContent = "Telegram · @empire_hair";
       sendLink.href = EMPIRE_DATA.telegramUrl;
       sendLink.target = "_blank";
-      sendLabel.textContent = "Otvori Telegram (@empire_hair)";
+      sendLabel.textContent = "Otvori Telegram";
     } else {
-      if (chanLabelEl) chanLabelEl.textContent = "Telefonski poziv u studio Osijek";
+      if (chanLabelEl) chanLabelEl.textContent = "Poziv · Direktan razgovor";
       sendLink.href = EMPIRE_DATA.phoneHref;
       sendLink.removeAttribute("target");
       sendLabel.textContent = `Nazovi ${EMPIRE_DATA.phoneDisplay}`;
@@ -708,7 +710,7 @@ function initBookingModal(): void {
     copyBtn.setAttribute("data-copied", "true");
     if (copyIcon) copyIcon.setAttribute("hidden", "");
     if (copiedIcon) copiedIcon.removeAttribute("hidden");
-    if (copyLabel) copyLabel.textContent = "Poruka kopirana ✓";
+    if (copyLabel) copyLabel.textContent = "Kopirano";
     window.clearTimeout(copyTimer);
     copyTimer = window.setTimeout(resetCopyBtn, 2600);
   });
@@ -1059,6 +1061,105 @@ function initFranchiseToggle(): void {
   btns.forEach((btn) => {
     btn.addEventListener("click", () => applyTier(btn.dataset.frTerm || "2y"));
   });
+}
+
+function initEditorialFranchise(): void {
+  const root = document.querySelector<HTMLElement>("[data-editorial-franchise]");
+  if (!root) return;
+
+  const rows = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-ed-term]"));
+  const cta = root.querySelector<HTMLElement>("[data-ed-fr-cta]");
+  if (!rows.length) return;
+
+  rows.forEach((row) => {
+    row.addEventListener("click", () => {
+      const id = row.dataset.edTerm || "2y";
+      const tier = EMPIRE_DATA.franchise.tiers.find((t) => t.id === id);
+      rows.forEach((r) => r.setAttribute("aria-pressed", String(r === row)));
+      if (tier && cta) {
+        cta.setAttribute("data-note", tier.bookingNote);
+      }
+    });
+  });
+}
+
+function initBoutiqueB2BCalc(): void {
+  const root = document.querySelector<HTMLElement>("[data-b2b-calc]");
+  if (!root) return;
+
+  const volBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-b2b-vol]"));
+  const termBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-b2b-term]"));
+  const savingsEl = document.getElementById("b2bSavings");
+  const netEl = document.getElementById("b2bNet");
+  const rateLabelEl = document.getElementById("b2bRateLabel");
+  const bookBtn = document.getElementById("b2bBookBtn");
+  if (!volBtns.length || !termBtns.length || !savingsEl) return;
+
+  let volume = 5000;
+  let pct = 20;
+  let currentSavings = 1000;
+  let rafId = 0;
+
+  const formatEur = (n: number) =>
+    n >= 1000
+      ? `${Math.floor(n / 1000)}.${String(n % 1000).padStart(3, "0")} €`
+      : `${n} €`;
+
+  const render = (immediate = false) => {
+    const savings = Math.round((volume * pct) / 100);
+    const net = volume - savings;
+    const years = pct === 20 ? "2 godine" : "1 godina";
+
+    if (rateLabelEl) rateLabelEl.textContent = `${pct}% veleprodajnog rabata`;
+    if (netEl) netEl.textContent = `${formatEur(net)} / god.`;
+    if (bookBtn) {
+      bookBtn.setAttribute(
+        "data-note",
+        `Odabrani B2B paket: nabava ${formatEur(volume)}/god., ugovor ${years} (${pct}% rabata, ušteda ${formatEur(savings)})`
+      );
+    }
+
+    cancelAnimationFrame(rafId);
+    if (immediate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      currentSavings = savings;
+      savingsEl.textContent = formatEur(savings);
+      return;
+    }
+
+    const startVal = currentSavings;
+    const startTime = performance.now();
+    const dur = 240;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - startTime) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(startVal + (savings - startVal) * eased);
+      savingsEl.textContent = formatEur(val);
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        currentSavings = savings;
+      }
+    };
+    rafId = requestAnimationFrame(tick);
+  };
+
+  volBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      volume = Number(btn.dataset.b2bVol || "5000");
+      volBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      render(false);
+    });
+  });
+
+  termBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      pct = Number(btn.dataset.b2bTerm || "20");
+      termBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      render(false);
+    });
+  });
+
+  render(true);
 }
 
 function initFoilTilt(): void {
