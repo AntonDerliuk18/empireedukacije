@@ -1,0 +1,35 @@
+---
+import { EMPIRE_DATA } from "../data/empire";
+---
+
+<dialog id="galleryLightbox" closedby="any" aria-labelledby="lbCaption">
+  <div class="lb-head">
+    <div>
+      <h2 id="lbCaption" class="lb-title">Rad iz salona</h2>
+      <p id="lbDetail" class="lb-detail"></p>
+    </div>
+    <button type="button" id="lbClose" class="lb-close" aria-label="Zatvori pregled slike">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6l-12 12" />
+      </svg>
+    </button>
+  </div>
+  <div class="lb-stage">
+    <div class="lb-img-wrap">
+      <img id="lbImage" src={EMPIRE_DATA.gallery[0].src} alt={EMPIRE_DATA.gallery[0].alt} />
+    </div>
+    <div class="lb-foot">
+      <button type="button" id="lbPrev" class="lb-nav-btn" aria-label="Prethodna slika">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <button type="button" class="btn-primary" data-book data-course="Nadogradnja">Zakaži konzultaciju</button>
+      <button type="button" id="lbNext" class="lb-nav-btn" aria-label="Sljedeća slika">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</dialog>

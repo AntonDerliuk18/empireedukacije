@@ -17,14 +17,29 @@ export interface CourseItem {
   outcome: string;
   isFlagship?: boolean;
   badge?: string;
+  steps: string[];
+  highlights: string[];
   syllabus: string[];
 }
+
+export type GalleryCategory = "plavi" | "prijelaz" | "volumen";
 
 export interface GalleryItem {
   src: string;
   alt: string;
   label: string;
+  category: GalleryCategory;
+  technique: string;
+  detail: string;
+  objectPosition?: string;
 }
+
+export const galleryCategories: { id: "all" | GalleryCategory; label: string }[] = [
+  { id: "all", label: "Svi radovi" },
+  { id: "plavi", label: "Plavi tonovi" },
+  { id: "prijelaz", label: "Prirodni prijelaz" },
+  { id: "volumen", label: "Volumen" }
+];
 
 export interface TestimonialItem {
   name: string;
@@ -105,6 +120,12 @@ export const EMPIRE_DATA = {
       imagePosition: "50% 18%",
       summary: "Praktične osnove rada s ekstenzijama kose za buduće kvalificirane asistente, kapsulatore i početnike koji žele razumjeti pripremu kose.",
       outcome: "Temelj za samostalan rad kao kapsulator ili asistent u salonu.",
+      steps: ["Teorija i boje", "Praksa kapsuliranja", "Certifikat"],
+      highlights: [
+        "Priprema i ručno kapsuliranje talijanskim keratinom",
+        "Usklađivanje nijansi s kartom boja za neprimjetan spoj",
+        "Praktična asistencija majstoru u stvarnom radu"
+      ],
       syllabus: [
         "Učenje različitih metoda kapsuliranja kose",
         "Priprema i kapsuliranje kose (keratinski spojevi)",
@@ -130,6 +151,12 @@ export const EMPIRE_DATA = {
       imagePosition: "50% 24%",
       summary: "Namijenjena iskusnim frizerima i majstorima koji već rade s ekstenzijama te žele usavršiti tehniku, korekciju, brzinu i preciznost spojeva.",
       outcome: "Podizanje kvalitete, brzine i sigurnosti rada s postojećim klijentima.",
+      steps: ["Analiza tehnike", "Brzina i koloristika", "Certifikat i 1 mj. podrške"],
+      highlights: [
+        "Korekcija postave ruku i ubrzanje rada bez gubitka preciznosti",
+        "Napredno kombiniranje tekstura, duljina i prijelaza boja",
+        "Mentorska podrška mjesec dana nakon završene radionice"
+      ],
       syllabus: [
         "Analiza i korekcija tvoje trenutne tehnike",
         "Vježbe pravilne postave ruku",
@@ -160,6 +187,12 @@ export const EMPIRE_DATA = {
       outcome: "Samostalno pružanje usluga uz prihod veći od 1.000 € već s prvim klijentima.",
       isFlagship: true,
       badge: "Najtraženiji program",
+      steps: ["1. dan Teorija", "2. dan Praksa", "Certifikat i 3 mj. podrške"],
+      highlights: [
+        "Potpuno savladavanje tehnike od nule do samostalnog rada",
+        "Tajne neprimjetnih i čvrstih mikro-kapsula za dugotrajnost",
+        "3 mjeseca izravne mentorske podrške Olge Kovtunets"
+      ],
       syllabus: [
         "Osnove rada s prirodnom kosom",
         "Priprema i kapsuliranje (keratinski spojevi)",
@@ -190,6 +223,12 @@ export const EMPIRE_DATA = {
       imagePosition: "50% 14%",
       summary: "Za frizere, stručnjake i tvrtke koje žele izrađivati personalizirane tresseve i repove od prirodne kose za klijente, kazalište, film i TV.",
       outcome: "Samostalna izrada, prodaja ili iznajmljivanje gotovih proizvoda od kose. Nova kosa kupuje se zasebno.",
+      steps: ["1. dan Teorija", "2–3. dan Izrada", "Certifikat i 3 mj. podrške"],
+      highlights: [
+        "Rad sa strojem za tresseve i sheme profesionalnog pletenja",
+        "Izrada personaliziranih repova i umetaka po mjeri klijenta",
+        "Svi radni materijali i 3 mjeseca podrške uključeni u cijenu"
+      ],
       syllabus: [
         "Odabir kose prema boji i duljini",
         "Individualni odabir veličine i konstrukcije proizvoda prema potrebama klijenta",
@@ -236,13 +275,69 @@ export const EMPIRE_DATA = {
 
   /* Strictly 7 unique works; work-07.webp stays exclusively in Signature */
   gallery: [
-    { src: "/assets/web/work-08.webp", alt: "Dugotrajna plava nadogradnja kose oblikovana u valove", label: "Plavi valovi i punoća" },
-    { src: "/assets/web/work-01.webp", alt: "Prirodan prijelaz i sjaj nadograđene svijetle kose", label: "Prirodni prijelaz" },
-    { src: "/assets/web/work-02.webp", alt: "Ujednačena tekstura i duljina toplo smeđe kose", label: "Korekcija i volumen" },
-    { src: "/assets/web/work-03.webp", alt: "Koloristički usklađena bakrena nijansa ekstenzija", label: "Bakrena koloristika" },
-    { src: "/assets/web/work-04.webp", alt: "Svilenkasta završnica i zdrav vrh kose nakon tretmana", label: "Gustoća do vrhova" },
-    { src: "/assets/web/work-05.webp", alt: "Rad na strukturi tamnije kose uz čiste spojeve", label: "Precizni spojevi" },
-    { src: "/assets/web/work-06.webp", alt: "Gotov izgled klijentice nakon pune nadogradnje", label: "Salonski rezultat" }
+    {
+      src: "/assets/web/work-08.webp",
+      alt: "Dugotrajna plava nadogradnja kose oblikovana u valove",
+      label: "Plavi valovi i punoća",
+      category: "plavi",
+      technique: "Mikro-kapsule",
+      detail: "Topla biserno-plava nijansa raspoređena u mikro-kapsulama za prirodno kretanje valova.",
+      objectPosition: "50% 20%"
+    },
+    {
+      src: "/assets/web/work-01.webp",
+      alt: "Prirodan prijelaz i sjaj nadograđene svijetle kose",
+      label: "Prirodni prijelaz",
+      category: "prijelaz",
+      technique: "Prirodni prijelaz",
+      detail: "Glatko stapanje prirodne duljine i ekstenzija bez vidljive granice pod prstima.",
+      objectPosition: "50% 22%"
+    },
+    {
+      src: "/assets/web/work-02.webp",
+      alt: "Ujednačena duljina i hladna plava nijansa kose",
+      label: "Korekcija i sjaj",
+      category: "plavi",
+      technique: "Koloristika",
+      detail: "Precizno miješanje dvaju hladnih tonova za besprijekorno ujednačen izgled.",
+      objectPosition: "50% 22%"
+    },
+    {
+      src: "/assets/web/work-03.webp",
+      alt: "Koloristički usklađena bakrena nijansa ekstenzija",
+      label: "Bakrena koloristika",
+      category: "prijelaz",
+      technique: "Koloristika",
+      detail: "Ručno nijansirani pramenovi tople bakrene boje uz očuvanje strukture dlake.",
+      objectPosition: "50% 22%"
+    },
+    {
+      src: "/assets/web/work-04.webp",
+      alt: "Svilenkasta završnica i zdrav vrh kose nakon tretmana",
+      label: "Gustoća do vrhova",
+      category: "volumen",
+      technique: "Volumen",
+      detail: "Dodana punoća po cijeloj dužini za tanku kosu s prirodno laganim korijenom.",
+      objectPosition: "50% 24%"
+    },
+    {
+      src: "/assets/web/work-05.webp",
+      alt: "Rad na strukturi tamnije kose uz čiste spojeve",
+      label: "Precizni spojevi",
+      category: "prijelaz",
+      technique: "Mikro-kapsule",
+      detail: "Kombinacija tamnosmeđih pramenova oblikovanih prema gustoći prirodnog tjemena.",
+      objectPosition: "50% 24%"
+    },
+    {
+      src: "/assets/web/work-06.webp",
+      alt: "Gotov izgled klijentice nakon pune nadogradnje",
+      label: "Salonski volumen",
+      category: "volumen",
+      technique: "Volumen",
+      detail: "Potpuna transformacija gustoće i duljine s dugotrajnom udobnošću pri nošenju.",
+      objectPosition: "50% 22%"
+    }
   ] as GalleryItem[],
 
   testimonials: [

@@ -1,0 +1,119 @@
+---
+import { EMPIRE_DATA } from "../data/empire";
+
+const heroWork = EMPIRE_DATA.gallery[0];
+const gridWorks = EMPIRE_DATA.gallery.slice(1, 5);
+const bottomWorks = EMPIRE_DATA.gallery.slice(5, 7);
+---
+
+<div class="ed-gal-shell" data-reveal>
+  <div class="ed-gal-head">
+    <div class="sec-head" style="margin-bottom: 0;">
+      <span class="ed-gal-eyebrow">Portfelj iz studija</span>
+      <h2>Moji radovi u Osijeku</h2>
+      <p>Stvarni rezultati nadogradnje prirodne kose — bez filtera, s fokusom na neprimjetne prijelaze i zdravlje dlake.</p>
+    </div>
+    <button type="button" class="btn-secondary" data-gallery-index="0">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+      </svg>
+      <span>Otvori galeriju ({EMPIRE_DATA.gallery.length})</span>
+    </button>
+  </div>
+
+  <div class="ed-bento-top">
+    <button
+      type="button"
+      class="ed-bento-tile ed-bento-hero"
+      data-gallery-index="0"
+      aria-label={`Povećaj fotografiju: ${heroWork.label}`}
+    >
+      <img
+        src={heroWork.src}
+        width="800"
+        height="1067"
+        loading="lazy"
+        alt={heroWork.alt}
+        style={`object-position: ${heroWork.objectPosition || "50% 22%"};`}
+      />
+      <span class="ed-bento-overlay">
+        <span class="ed-bento-tech">{heroWork.technique}</span>
+        <strong class="ed-bento-title">{heroWork.label}</strong>
+        <span class="ed-bento-sub">{heroWork.detail}</span>
+      </span>
+      <span class="ed-bento-zoom" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+      </span>
+    </button>
+
+    {gridWorks.map((item, offset) => {
+      const idx = offset + 1;
+      return (
+        <button
+          type="button"
+          class="ed-bento-tile"
+          data-gallery-index={idx}
+          aria-label={`Povećaj fotografiju: ${item.label}`}
+        >
+          <img
+            src={item.src}
+            width="800"
+            height="1067"
+            loading="lazy"
+            alt={item.alt}
+            style={`object-position: ${item.objectPosition || "50% 22%"};`}
+          />
+          <span class="ed-bento-overlay">
+            <span class="ed-bento-tech">{item.technique}</span>
+            <strong class="ed-bento-title">{item.label}</strong>
+          </span>
+          <span class="ed-bento-zoom" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+          </span>
+        </button>
+      );
+    })}
+  </div>
+
+  <div class="ed-bento-bottom">
+    {bottomWorks.map((item, offset) => {
+      const idx = offset + 5;
+      return (
+        <button
+          type="button"
+          class="ed-bento-tile"
+          data-gallery-index={idx}
+          aria-label={`Povećaj fotografiju: ${item.label}`}
+        >
+          <img
+            src={item.src}
+            width="800"
+            height="1067"
+            loading="lazy"
+            alt={item.alt}
+            style={`object-position: ${item.objectPosition || "50% 22%"};`}
+          />
+          <span class="ed-bento-overlay">
+            <span class="ed-bento-tech">{item.technique}</span>
+            <strong class="ed-bento-title">{item.label}</strong>
+          </span>
+          <span class="ed-bento-zoom" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+          </span>
+        </button>
+      );
+    })}
+
+    <div class="ed-bento-cta" data-glow-card>
+      <div>
+        <span class="ed-bento-cta-kicker">Studio Strossmayerova 39</span>
+        <h3>Svaki prijelaz prilagođen teksturi tvoje kose</h3>
+        <p>Kombiniramo odabranu prirodnu slavensku kosu i ručno oblikovane mikro-kapsule za dugotrajan salonski rezultat.</p>
+      </div>
+      <div class="ed-bento-cta-actions">
+        <button type="button" class="btn-primary" data-gallery-index="0">Pregledaj svih 7</button>
+        <button type="button" class="btn-secondary" data-book data-course="Nadogradnja">Zakaži termin</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,81 @@
+---
+import { EMPIRE_DATA, galleryCategories } from "../data/empire";
+---
+
+<div class="rq-gal-shell" data-reveal>
+  <div class="rq-gal-top">
+    <div class="sec-head" style="margin-bottom: 0;">
+      <span class="rq-gal-eyebrow">Rezultati iz salona</span>
+      <h2>Moji radovi po stilu i rezultatu</h2>
+      <p>Filtriraj stvarne transformacije prema nijansi i volumenu ili dodirni fotografiju za prikaz preko cijelog zaslona.</p>
+    </div>
+
+    <div class="rq-work-filters" role="group" aria-label="Filtriraj radove prema rezultatu">
+      {galleryCategories.map((cat, idx) => {
+        const count = cat.id === "all"
+          ? EMPIRE_DATA.gallery.length
+          : EMPIRE_DATA.gallery.filter((g) => g.category === cat.id).length;
+        return (
+          <button
+            type="button"
+            class="rq-filter-pill"
+            data-work-filter={cat.id}
+            aria-pressed={idx === 0 ? "true" : "false"}
+          >
+            {cat.id === "all" ? `${cat.label} (${count})` : cat.label}
+          </button>
+        );
+      })}
+    </div>
+  </div>
+
+  <div class="rq-work-grid" data-rq-work-grid>
+    {EMPIRE_DATA.gallery.map((item, idx) => (
+      <article class="rq-work-card" data-work-cat={item.category} data-glow-card>
+        <button
+          type="button"
+          class="rq-work-trigger"
+          data-gallery-index={idx}
+          aria-label={`Povećaj rad: ${item.label}`}
+        >
+          <div class="rq-work-media">
+            <img
+              src={item.src}
+              width="800"
+              height="1067"
+              loading="lazy"
+              alt={item.alt}
+              style={`object-position: ${item.objectPosition || "50% 22%"};`}
+            />
+            <span class="rq-work-glass">
+              <span class="rq-work-tech">{item.technique}</span>
+              <strong class="rq-work-title">{item.label}</strong>
+            </span>
+          </div>
+        </button>
+      </article>
+    ))}
+
+    <aside class="rq-work-card rq-work-promo" data-work-promo data-glow-card>
+      <div class="rq-promo-inner">
+        <div class="rq-promo-head">
+          <img src={EMPIRE_DATA.founder.avatarImage} width="120" height="120" loading="lazy" alt="Olga Kovtunets" />
+          <div>
+            <span class="rq-promo-kicker">Besplatna procjena kose</span>
+            <h3>Želiš ovakvu duljinu i gustoću u Osijeku?</h3>
+          </div>
+        </div>
+        <p>Pošalji nam fotografiju svoje kose putem WhatsAppa ili rezerviraj konzultaciju uživo na adresi Strossmayerova 39 — odabrat ćemo idealnu duljinu i nijansu.</p>
+        <div class="rq-promo-actions">
+          <button type="button" class="btn-primary" data-book data-course="Nadogradnja">Zakaži konzultaciju</button>
+          <a href={EMPIRE_DATA.instagramUrl} target="_blank" rel="noopener" class="btn-secondary">Više radova na Instagramu</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="rq-swipe-hint" aria-hidden="true">
+    <span>Povuci kartice vodoravno za više radova</span>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+  </div>
+</div>

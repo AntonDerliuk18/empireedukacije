@@ -652,6 +652,13 @@ dialog#galleryLightbox::backdrop {
   font-size: 1.25rem;
 }
 
+.lb-detail {
+  margin: 3px 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
 .lb-close,
 .lb-nav-btn {
   display: inline-flex;

@@ -5,6 +5,9 @@ export function initEmpireUI(): void {
   initScrollChrome();
   initScrollSpy();
   initMobileNav();
+  initEditorialLookbook();
+  initObsidianSpotlight();
+  initRoseGalleryFilter();
   initSignatureScene();
   initFaqAccordion();
   initGalleryAndLightbox();
@@ -203,73 +206,190 @@ function initFaqAccordion(): void {
   });
 }
 
-function initGalleryAndLightbox(): void {
-  const track = document.querySelector<HTMLElement>("[data-gallery-track]");
-  const progress = document.querySelector<HTMLElement>("[data-gallery-progress]");
-  const prevBtn = document.querySelector<HTMLButtonElement>("[data-gallery-prev]");
-  const nextBtn = document.querySelector<HTMLButtonElement>("[data-gallery-next]");
-  const dialog = document.getElementById("galleryLightbox") as HTMLDialogElement | null;
+function initEditorialLookbook(): void {
+  const root = document.querySelector<HTMLElement>("[data-editorial-lookbook]");
+  if (!root) return;
 
-  if (track) {
-    const updateProgress = () => {
-      if (!progress) return;
-      const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
-      const ratio = track.scrollLeft / maxScroll;
-      const pct = Math.min(100, Math.max(18, 18 + ratio * 82));
-      progress.style.width = `${pct}%`;
-    };
-    track.addEventListener("scroll", updateProgress, { passive: true });
-    updateProgress();
+  const rows = Array.from(root.querySelectorAll<HTMLElement>("[data-lb-row]"));
+  const triggers = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-lookbook-trigger]"));
+  const imgEl = document.getElementById("edLbImg") as HTMLImageElement | null;
+  const captionEl = document.getElementById("edLbCaption");
+  const levelEl = document.getElementById("edLbLevel");
+  const priceEl = document.getElementById("edLbPrice");
+  const titleEl = document.getElementById("edLbTitle");
+  const summaryEl = document.getElementById("edLbSummary");
+  const highlightsEl = document.getElementById("edLbHighlights");
+  const syllabusCountEl = document.getElementById("edLbSyllabusCount");
+  const syllabusListEl = document.getElementById("edLbSyllabusList");
+  const installEl = document.getElementById("edLbInstallments");
+  const supportEl = document.getElementById("edLbSupport");
+  const ctaEl = document.getElementById("edLbCta");
 
-    const stepSize = () => Math.max(260, Math.round(track.clientWidth * 0.72));
-    prevBtn?.addEventListener("click", () => track.scrollBy({ left: -stepSize(), behavior: "smooth" }));
-    nextBtn?.addEventListener("click", () => track.scrollBy({ left: stepSize(), behavior: "smooth" }));
+  if (!rows.length || !triggers.length) return;
 
-    let isDown = false;
-    let moved = false;
-    let startX = 0;
-    let startLeft = 0;
+  let activeIdx = 0;
+  let fadeTimer = 0;
 
-    track.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "touch") return;
-      isDown = true;
-      moved = false;
-      startX = e.clientX;
-      startLeft = track.scrollLeft;
-      track.classList.add("is-dragging");
-    });
+  const syncStage = (idx: number, courseId: string) => {
+    const course = EMPIRE_DATA.courses.find((c) => c.id === courseId);
+    if (!course) return;
 
-    window.addEventListener("pointermove", (e) => {
-      if (!isDown) return;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 6) moved = true;
-      track.scrollLeft = startLeft - dx;
-    });
+    if (captionEl) captionEl.textContent = `0${idx + 1} / 0${rows.length} · ${course.duration}`;
+    if (levelEl) levelEl.textContent = course.levelLabel;
+    if (priceEl) priceEl.textContent = course.priceFormatted;
+    if (titleEl) titleEl.textContent = course.title;
+    if (summaryEl) summaryEl.textContent = course.summary;
+    if (installEl) installEl.textContent = `${course.installmentNote} (${course.monthlyFrom})`;
+    if (supportEl) supportEl.textContent = course.support;
+    if (ctaEl) ctaEl.setAttribute("data-course", course.shortTitle);
 
-    window.addEventListener("pointerup", () => {
-      if (!isDown) return;
-      isDown = false;
-      track.classList.remove("is-dragging");
-      setTimeout(() => { moved = false; }, 40);
-    });
+    if (highlightsEl) {
+      highlightsEl.innerHTML = course.highlights.map((h) => `<li>${h}</li>`).join("");
+    }
+    if (syllabusCountEl) {
+      syllabusCountEl.textContent = `Cijeli program (${course.syllabus.length} cjelina)`;
+    }
+    if (syllabusListEl) {
+      syllabusListEl.innerHTML = course.syllabus.map((s) => `<li>${s}</li>`).join("");
+    }
 
-    track.addEventListener("click", (e) => {
-      if (moved) {
-        e.preventDefault();
-        e.stopPropagation();
-        return;
+    if (imgEl && imgEl.getAttribute("src") !== course.image) {
+      window.clearTimeout(fadeTimer);
+      imgEl.classList.add("is-fading");
+      fadeTimer = window.setTimeout(() => {
+        imgEl.src = course.image;
+        imgEl.alt = course.title;
+        imgEl.style.objectPosition = course.imagePosition;
+        imgEl.classList.remove("is-fading");
+      }, 140);
+    }
+  };
+
+  const setActiveRow = (idx: number, toggleMobile = false) => {
+    const targetRow = rows[idx];
+    const trigger = triggers[idx];
+    if (!targetRow || !trigger) return;
+
+    const isDesktop = window.matchMedia("(min-width: 960px)").matches;
+    if (!isDesktop && toggleMobile && targetRow.classList.contains("is-active")) {
+      targetRow.classList.remove("is-active");
+      trigger.setAttribute("aria-expanded", "false");
+      return;
+    }
+
+    activeIdx = idx;
+    rows.forEach((r, i) => r.classList.toggle("is-active", i === idx));
+    triggers.forEach((t, i) => t.setAttribute("aria-expanded", String(i === idx)));
+    syncStage(idx, trigger.dataset.courseId || "");
+  };
+
+  const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  triggers.forEach((btn, idx) => {
+    btn.addEventListener("click", () => setActiveRow(idx, true));
+    if (isFinePointer) {
+      btn.addEventListener("pointerenter", () => {
+        if (window.matchMedia("(min-width: 960px)").matches && activeIdx !== idx) {
+          setActiveRow(idx, false);
+        }
+      });
+    }
+  });
+}
+
+function initObsidianSpotlight(): void {
+  const stage = document.querySelector<HTMLElement>("[data-obsidian-stage]");
+  if (!stage) return;
+
+  const thumbs = Array.from(stage.querySelectorAll<HTMLButtonElement>("[data-stage-thumb]"));
+  const prevBtn = stage.querySelector<HTMLButtonElement>("[data-stage-prev]");
+  const nextBtn = stage.querySelector<HTMLButtonElement>("[data-stage-next]");
+  const openBtn = document.getElementById("obStageOpenBtn");
+  const expandBtn = document.getElementById("obStageExpandBtn");
+  const imgEl = document.getElementById("obStageImg") as HTMLImageElement | null;
+  const counterEl = document.getElementById("obStageCounter");
+  const indexEl = document.getElementById("obStageIndex");
+  const techEl = document.getElementById("obStageTech");
+  const titleEl = document.getElementById("obStageTitle");
+  const detailEl = document.getElementById("obStageDetail");
+
+  const items = EMPIRE_DATA.gallery;
+  if (!items.length) return;
+
+  let active = 0;
+  let swapTimer = 0;
+
+  const render = (idx: number) => {
+    active = (idx + items.length) % items.length;
+    const item = items[active];
+    const num = `0${active + 1}`;
+
+    if (counterEl) counterEl.textContent = `${num} / 0${items.length}`;
+    if (indexEl) indexEl.textContent = num;
+    if (techEl) techEl.textContent = item.technique;
+    if (titleEl) titleEl.textContent = item.label;
+    if (detailEl) detailEl.textContent = item.detail;
+    openBtn?.setAttribute("data-gallery-index", String(active));
+    openBtn?.setAttribute("aria-label", `Povećaj fotografiju: ${item.label}`);
+    expandBtn?.setAttribute("data-gallery-index", String(active));
+
+    thumbs.forEach((t, i) => t.setAttribute("aria-pressed", String(i === active)));
+
+    if (imgEl && imgEl.getAttribute("src") !== item.src) {
+      window.clearTimeout(swapTimer);
+      imgEl.classList.add("is-fading");
+      swapTimer = window.setTimeout(() => {
+        imgEl.src = item.src;
+        imgEl.alt = item.alt;
+        imgEl.style.objectPosition = item.objectPosition || "50% 22%";
+        imgEl.classList.remove("is-fading");
+      }, 130);
+    }
+  };
+
+  thumbs.forEach((t, idx) => t.addEventListener("click", () => render(idx)));
+  prevBtn?.addEventListener("click", () => render(active - 1));
+  nextBtn?.addEventListener("click", () => render(active + 1));
+}
+
+function initRoseGalleryFilter(): void {
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-work-filter]"));
+  const grid = document.querySelector<HTMLElement>("[data-rq-work-grid]");
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-work-cat]"));
+  const promo = document.querySelector<HTMLElement>("[data-work-promo]");
+  if (!buttons.length || !cards.length) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cat = btn.dataset.workFilter || "all";
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      cards.forEach((card) => {
+        const show = cat === "all" || card.dataset.workCat === cat;
+        card.hidden = !show;
+        card.classList.remove("is-entering");
+        if (show) {
+          void card.offsetWidth;
+          card.classList.add("is-entering");
+        }
+      });
+      if (promo) promo.hidden = cat !== "all";
+      if (grid && grid.scrollWidth > grid.clientWidth) {
+        grid.scrollTo({ left: 0, behavior: "smooth" });
       }
-      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-gallery-index]");
-      if (btn && dialog) openLightbox(Number(btn.dataset.galleryIndex || "0"));
     });
-  }
+  });
+}
+
+function initGalleryAndLightbox(): void {
+  const dialog = document.getElementById("galleryLightbox") as HTMLDialogElement | null;
+  if (!dialog) return;
 
   let currentIndex = 0;
-  const lbImg = dialog?.querySelector<HTMLImageElement>("#lbImage");
-  const lbCap = dialog?.querySelector<HTMLElement>("#lbCaption");
-  const lbPrev = dialog?.querySelector<HTMLButtonElement>("#lbPrev");
-  const lbNext = dialog?.querySelector<HTMLButtonElement>("#lbNext");
-  const lbClose = dialog?.querySelector<HTMLButtonElement>("#lbClose");
+  const lbImg = dialog.querySelector<HTMLImageElement>("#lbImage");
+  const lbCap = dialog.querySelector<HTMLElement>("#lbCaption");
+  const lbDetail = dialog.querySelector<HTMLElement>("#lbDetail");
+  const lbPrev = dialog.querySelector<HTMLButtonElement>("#lbPrev");
+  const lbNext = dialog.querySelector<HTMLButtonElement>("#lbNext");
+  const lbClose = dialog.querySelector<HTMLButtonElement>("#lbClose");
 
   function renderLightbox(idx: number) {
     const items = EMPIRE_DATA.gallery;
@@ -280,37 +400,42 @@ function initGalleryAndLightbox(): void {
       lbImg.alt = item.alt;
     }
     if (lbCap) lbCap.textContent = `${item.label} (${currentIndex + 1} / ${items.length})`;
+    if (lbDetail) lbDetail.textContent = `${item.technique} — ${item.detail}`;
   }
 
   function openLightbox(idx: number) {
-    if (!dialog) return;
     renderLightbox(idx);
     dialog.showModal();
   }
 
+  document.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-gallery-index]");
+    if (!btn) return;
+    e.preventDefault();
+    openLightbox(Number(btn.dataset.galleryIndex || "0"));
+  });
+
   lbPrev?.addEventListener("click", () => renderLightbox(currentIndex - 1));
   lbNext?.addEventListener("click", () => renderLightbox(currentIndex + 1));
-  lbClose?.addEventListener("click", () => dialog?.close("close"));
+  lbClose?.addEventListener("click", () => dialog.close("close"));
 
-  dialog?.addEventListener("keydown", (e) => {
+  dialog.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") renderLightbox(currentIndex - 1);
     if (e.key === "ArrowRight") renderLightbox(currentIndex + 1);
   });
 
   // Touch swipe inside Lightbox
-  if (dialog) {
-    let touchStartX = 0;
-    dialog.addEventListener("touchstart", (e) => {
-      touchStartX = e.changedTouches[0]?.clientX ?? 0;
-    }, { passive: true });
-    dialog.addEventListener("touchend", (e) => {
-      const dx = (e.changedTouches[0]?.clientX ?? 0) - touchStartX;
-      if (Math.abs(dx) > 48) {
-        renderLightbox(dx < 0 ? currentIndex + 1 : currentIndex - 1);
-      }
-    }, { passive: true });
-    enableClosedByFallback(dialog);
-  }
+  let touchStartX = 0;
+  dialog.addEventListener("touchstart", (e) => {
+    touchStartX = e.changedTouches[0]?.clientX ?? 0;
+  }, { passive: true });
+  dialog.addEventListener("touchend", (e) => {
+    const dx = (e.changedTouches[0]?.clientX ?? 0) - touchStartX;
+    if (Math.abs(dx) > 48) {
+      renderLightbox(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+    }
+  }, { passive: true });
+  enableClosedByFallback(dialog);
 }
 
 /* Custom Accessible Combobox Controller (Zero Native <select>) */
@@ -685,6 +810,29 @@ function initInstallmentCalc(): void {
     rafId = requestAnimationFrame(step);
   };
 
+  const livePrices = Array.from(document.querySelectorAll<HTMLElement>("[data-rq-live-price]"));
+  const rqBookBtns = Array.from(document.querySelectorAll<HTMLElement>("[data-rq-book-btn]"));
+  const syncCalcBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-sync-calc]"));
+  const calcSection = document.getElementById("kalkulator");
+  const calcBox = calcSection?.querySelector<HTMLElement>(".calc-box");
+
+  const syncCourseCards = () => {
+    const payAttr = activeRate === 1 ? "Jednokratno" : `Na ${activeRate} rate`;
+    livePrices.forEach((node) => {
+      const priceEur = Number(node.dataset.priceEur || "0");
+      if (!priceEur) return;
+      if (activeRate === 1) {
+        const formatted = priceEur >= 1000
+          ? `${Math.floor(priceEur / 1000)}.${String(priceEur % 1000).padStart(3, "0")} €`
+          : `${priceEur} €`;
+        node.textContent = formatted;
+      } else {
+        node.textContent = `${Math.round(priceEur / activeRate)} € / mj.`;
+      }
+    });
+    rqBookBtns.forEach((btn) => btn.setAttribute("data-payment", payAttr));
+  };
+
   const update = (immediate = false) => {
     const c = EMPIRE_DATA.courses[Number(input.value) || 0];
     if (!c) return;
@@ -703,6 +851,7 @@ function initInstallmentCalc(): void {
     }
     bookBtn.setAttribute("data-course", c.shortTitle);
     bookBtn.setAttribute("data-payment", activeRate === 1 ? "Jednokratno" : `Na ${activeRate} rate`);
+    syncCourseCards();
   };
 
   input.addEventListener("change", () => update(false));
@@ -713,6 +862,21 @@ function initInstallmentCalc(): void {
       update(false);
     });
   });
+
+  syncCalcBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = btn.dataset.syncCalc || "0";
+      setCustomSelectByPredicate("calcCourse", (v) => v === idx);
+      calcSection?.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (calcBox) {
+        calcBox.classList.remove("is-synced");
+        void calcBox.offsetWidth;
+        calcBox.classList.add("is-synced");
+        window.setTimeout(() => calcBox.classList.remove("is-synced"), 1100);
+      }
+    });
+  });
+
   update(true);
 }
 

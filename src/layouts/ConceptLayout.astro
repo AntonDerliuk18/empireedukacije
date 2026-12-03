@@ -1,6 +1,7 @@
 ---
 import "../styles/base.css";
 import BookingModal from "../components/BookingModal.astro";
+import LightboxModal from "../components/LightboxModal.astro";
 import StickyMobileBar from "../components/StickyMobileBar.astro";
 
 interface Props {
@@ -29,6 +30,7 @@ const { title, description, fontHref } = Astro.props;
 <body>
   <slot />
   <BookingModal />
+  <LightboxModal />
   <StickyMobileBar />
   <script>
     import { initEmpireUI } from "../scripts/empire-ui";

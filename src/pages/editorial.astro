@@ -2,18 +2,19 @@
 import ConceptLayout from "../layouts/ConceptLayout.astro";
 import BrandLogo from "../components/BrandLogo.astro";
 import SignatureCapsules from "../components/SignatureCapsules.astro";
-import GalleryLightbox from "../components/GalleryLightbox.astro";
+import GalleryEditorial from "../components/GalleryEditorial.astro";
 import FaqSection from "../components/FaqSection.astro";
 import Footer from "../components/Footer.astro";
 import { EMPIRE_DATA } from "../data/empire";
 import "../styles/theme-editorial.css";
 
 const orderedCourses = [
-  EMPIRE_DATA.courses[2], // Flagship Profesionalna first (zero overlap with Hero)
-  EMPIRE_DATA.courses[0], // Osnovna
-  EMPIRE_DATA.courses[1], // Napredna
-  EMPIRE_DATA.courses[3]  // Izrada
+  EMPIRE_DATA.courses[2], // 01 Flagship Profesionalna
+  EMPIRE_DATA.courses[0], // 02 Osnovna
+  EMPIRE_DATA.courses[1], // 03 Napredna
+  EMPIRE_DATA.courses[3]  // 04 Izrada
 ];
+const initialCourse = orderedCourses[0];
 ---
 
 <ConceptLayout
@@ -92,49 +93,128 @@ const orderedCourses = [
     <section id="edukacije">
       <div class="wrap">
         <div class="sec-head" data-reveal>
+          <span class="ed-sec-eyebrow">Akademija i programi</span>
           <h2>Četiri programa edukacije</h2>
-          <p>Jasne cijene, trajanje i mogućnost obročnog plaćanja na 2 do 4 rate, bez skrivenih koraka.</p>
+          <p>Odaberi redak u indeksu za pregled programa uživo, trajanja, cijene i mogućnosti plaćanja na 2 do 4 rate.</p>
         </div>
 
-        <div class="course-list">
-          {orderedCourses.map((c, idx) => (
-            <article class={`course-item ${c.isFlagship ? "is-flagship" : ""}`} data-reveal data-glow-card style={`--stagger: ${idx};`}>
-              <div class="course-thumb">
+        <div class="ed-lookbook" data-editorial-lookbook data-reveal>
+          <div class="ed-lb-list" role="list">
+            {orderedCourses.map((c, idx) => {
+              const num = `0${idx + 1}`;
+              return (
+                <article
+                  class={`ed-lb-row ${c.isFlagship ? "is-flagship" : ""} ${idx === 0 ? "is-active" : ""}`}
+                  data-lb-row={idx}
+                  data-course-id={c.id}
+                  data-glow-card
+                >
+                  <button
+                    type="button"
+                    class="ed-lb-trigger"
+                    data-lookbook-trigger={idx}
+                    data-course-id={c.id}
+                    aria-expanded={idx === 0 ? "true" : "false"}
+                  >
+                    <span class="ed-lb-num">{num}</span>
+                    <span class="ed-lb-main">
+                      <span class="ed-lb-kicker-row">
+                        <span class="ed-lb-level">{c.levelLabel}</span>
+                        {c.badge && <span class="ed-lb-badge">{c.badge}</span>}
+                      </span>
+                      <strong class="ed-lb-name">{c.title}</strong>
+                      <span class="ed-lb-meta">{c.duration} · {c.support}</span>
+                    </span>
+                    <span class="ed-lb-price-col">
+                      <strong class="ed-lb-price">{c.priceFormatted}</strong>
+                      <span class="ed-lb-install">{c.installmentNote} ({c.monthlyFrom})</span>
+                    </span>
+                    <span class="ed-lb-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                    </span>
+                  </button>
+
+                  <div class="ed-lb-mobile-panel">
+                    <div class="ed-lb-mobile-inner">
+                      <div class="ed-lb-mob-thumb">
+                        <img
+                          src={c.image}
+                          width="1400"
+                          height="2100"
+                          loading="lazy"
+                          alt={c.title}
+                          style={`object-position: ${c.imagePosition};`}
+                        />
+                      </div>
+                      <p class="ed-lb-mob-summary">{c.summary}</p>
+                      <ul class="ed-lb-highlights">
+                        {c.highlights.map((h) => <li>{h}</li>)}
+                      </ul>
+                      <details class="syllabus-details">
+                        <summary>
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                          <span>Program edukacije ({c.syllabus.length} cjelina)</span>
+                        </summary>
+                        <ul>
+                          {c.syllabus.map((s) => <li>{s}</li>)}
+                        </ul>
+                      </details>
+                      <div>
+                        <button type="button" class="btn-primary" data-book data-course={c.shortTitle}>Prijavi se na tečaj</button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <aside class="ed-lb-stage" aria-live="polite">
+            <div class="ed-lb-stage-card" data-glow-card>
+              <div class="ed-lb-photo">
                 <img
-                  src={c.image}
+                  id="edLbImg"
+                  src={initialCourse.image}
                   width="1400"
                   height="2100"
-                  loading="lazy"
-                  alt={c.title}
-                  style={`object-position: ${c.imagePosition};`}
+                  alt={initialCourse.title}
+                  style={`object-position: ${initialCourse.imagePosition};`}
                 />
+                <span id="edLbCaption" class="ed-lb-caption">01 / 04 · {initialCourse.duration}</span>
               </div>
-              <div class="course-body">
-                {c.badge && <span class="course-badge">{c.badge}</span>}
-                <div class="course-meta">{c.levelLabel}</div>
-                <h3>{c.title}</h3>
-                <p>{c.summary}</p>
-                <div class="course-specs">
-                  <span>Trajanje: <strong>{c.duration}</strong></span>
-                  <span>Podrška: <strong>{c.support}</strong></span>
+
+              <div class="ed-lb-stage-body">
+                <div class="ed-lb-stage-top">
+                  <span id="edLbLevel" class="course-meta" style="margin-bottom: 0;">{initialCourse.levelLabel}</span>
+                  <span id="edLbPrice" class="ed-lb-stage-price">{initialCourse.priceFormatted}</span>
                 </div>
+                <h3 id="edLbTitle">{initialCourse.title}</h3>
+                <p id="edLbSummary">{initialCourse.summary}</p>
+
+                <ul id="edLbHighlights" class="ed-lb-highlights">
+                  {initialCourse.highlights.map((h) => <li>{h}</li>)}
+                </ul>
+
                 <details class="syllabus-details">
                   <summary>
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-                    <span>Program edukacije ({c.syllabus.length} cjelina)</span>
+                    <span id="edLbSyllabusCount">Cijeli program ({initialCourse.syllabus.length} cjelina)</span>
                   </summary>
-                  <ul>
-                    {c.syllabus.map((s) => <li>{s}</li>)}
+                  <ul id="edLbSyllabusList">
+                    {initialCourse.syllabus.map((s) => <li>{s}</li>)}
                   </ul>
                 </details>
+
+                <div class="ed-lb-stage-foot">
+                  <div>
+                    <strong id="edLbInstallments">{initialCourse.installmentNote} ({initialCourse.monthlyFrom})</strong>
+                    <span id="edLbSupport">{initialCourse.support}</span>
+                  </div>
+                  <button id="edLbCta" type="button" class="btn-primary" data-book data-course={initialCourse.shortTitle}>Prijavi se na tečaj</button>
+                </div>
               </div>
-              <div class="course-aside">
-                <div class="price-figure">{c.priceFormatted}</div>
-                <div class="price-sub">{c.installmentNote} ({c.monthlyFrom})</div>
-                <button type="button" class="btn-primary" data-book data-course={c.shortTitle}>Prijavi se na tečaj</button>
-              </div>
-            </article>
-          ))}
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -142,7 +222,8 @@ const orderedCourses = [
     <section id="radovi" class="proof-band">
       <div class="wrap">
         <SignatureCapsules />
-        <GalleryLightbox />
+        <div class="ed-gal-divider" aria-hidden="true"></div>
+        <GalleryEditorial />
       </div>
     </section>
 
