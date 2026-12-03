@@ -7,87 +7,83 @@ interface Props {
 }
 
 const { variant } = Astro.props;
+const year = 2026;
+const navLinks = [
+  { href: "#edukacije", label: "Edukacije i cijene" },
+  { href: "#radovi", label: "Radovi" },
+  { href: "#o-meni", label: "Olga Kovtunets" },
+  { href: "#fransiza", label: "Empire Franšiza" },
+  { href: "#faq", label: "Česta pitanja" }
+];
 ---
 
 <footer id="kontakti" class={`site-footer footer-${variant}`}>
+  <div class="ft-glow" aria-hidden="true"></div>
   <div class="wrap">
     {variant === "editorial" && (
-      <div class="ft-ed-mast" aria-hidden="true">
-        <span>Empire Beauty</span>
+      <div class="ft-ed-cta" data-reveal>
+        <span class="ft-eyebrow">Sljedeći korak</span>
+        <h2>Rezerviraj svoje mjesto <em>u Osijeku.</em></h2>
+        <div class="ft-ed-cta-row">
+          <button type="button" class="btn-primary" data-book>Pošalji prijavu <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></button>
+          <a class="ft-ed-phone" href={EMPIRE_DATA.phoneHref}>{EMPIRE_DATA.phoneDisplay}</a>
+        </div>
       </div>
     )}
 
     {variant === "obsidian" && (
       <div class="ft-ob-banner" data-reveal data-glow-card>
-        <div>
-          <h2>Spremna za novi početak u Osijeku?</h2>
-          <p>Odaberi svoj datum edukacije ili rezerviraj individualnu B2B konzultaciju.</p>
+        <div class="ft-ob-id">
+          <span class="ft-ob-avatar"><img src={EMPIRE_DATA.founder.avatarImage} width="120" height="120" loading="lazy" alt="Olga Kovtunets" /></span>
+          <div>
+            <span class="ft-eyebrow">Privatni termin s Olgom</span>
+            <h2>Spremna za novi početak?</h2>
+            <p>Odaberi datum edukacije ili dogovori B2B konzultaciju za svoj salon.</p>
+          </div>
         </div>
-        <button type="button" class="btn-primary ob-sheen" data-book>Prijavi se odmah</button>
+        <div class="ft-ob-actions">
+          <button type="button" class="btn-primary ob-sheen" data-book>Rezerviraj termin</button>
+          <a class="btn-secondary" href={EMPIRE_DATA.whatsappUrl} target="_blank" rel="noopener">WhatsApp</a>
+        </div>
       </div>
     )}
 
     {variant === "rose" && (
       <div class="ft-rq-quick" data-reveal data-glow-card>
         <div class="ft-rq-head">
-          <h2>Brze veze i studio u Osijeku</h2>
-          <p>Jednim klikom do karte, poruke na WhatsAppu, Instagrama ili izračuna rata.</p>
+          <span class="ft-eyebrow">Tu smo za tebe</span>
+          <h2>Javi se, odgovaramo brzo</h2>
+          <p>Karta, poruka, Instagram ili izračun rate, sve na jedan dodir.</p>
         </div>
         <div class="ft-rq-tiles">
           <a href={EMPIRE_DATA.mapsUrl} target="_blank" rel="noopener" class="ft-rq-tile">
+            <span class="ft-rq-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="2.8" /></svg></span>
             <strong>Google Maps</strong>
             <span>Strossmayerova 39</span>
           </a>
           <a href={EMPIRE_DATA.whatsappUrl} target="_blank" rel="noopener" class="ft-rq-tile">
+            <span class="ft-rq-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z" /></svg></span>
             <strong>WhatsApp</strong>
-            <span>Brzi odgovor studija</span>
+            <span>Najbrži odgovor</span>
           </a>
           <a href={EMPIRE_DATA.instagramUrl} target="_blank" rel="noopener" class="ft-rq-tile">
+            <span class="ft-rq-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" /></svg></span>
             <strong>Instagram</strong>
             <span>@empire_hair.hr</span>
           </a>
           <a href="#kalkulator" class="ft-rq-tile">
-            <strong>Kalkulator</strong>
-            <span>Plaćanje na 2 do 4 rate</span>
+            <span class="ft-rq-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5" /><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01" /></svg></span>
+            <strong>Izračun rate</strong>
+            <span>2 do 4 rate</span>
           </a>
         </div>
       </div>
     )}
 
     <div class="ft-grid">
-      <div style="display: grid; gap: 14px; align-content: start;">
+      <div class="ft-col ft-brand" data-reveal>
         <BrandLogo href="#vrh" />
-        <p style="color: var(--muted); max-width: 38ch;">Akademija i salon za nadogradnju prirodne kose u Osijeku. Dogovorite termin edukacije ili konzultaciju.</p>
-        <div>
-          <button type="button" class="btn-primary" data-book>Pošalji brzu prijavu</button>
-        </div>
-      </div>
-
-      <div class="ft-links">
-        <p style="font-weight: 600; margin-bottom: 4px;">Kontakti i lokacija</p>
-        <a href={EMPIRE_DATA.mapsUrl} target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="2.8" /></svg>
-          <span>{EMPIRE_DATA.address}</span>
-        </a>
-        <a href={EMPIRE_DATA.phoneHref}>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>
-          <span>{EMPIRE_DATA.phoneDisplay}</span>
-        </a>
-        <a href={EMPIRE_DATA.emailHref}>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
-          <span>{EMPIRE_DATA.email}</span>
-        </a>
-      </div>
-
-      <div style="display: grid; gap: 12px; align-content: start;">
-        <p style="font-weight: 600;">Navigacija i mreže</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.9375rem; color: var(--muted);">
-          <a href="#edukacije" style="text-decoration: none;">Edukacije</a>
-          <a href="#radovi" style="text-decoration: none;">Radovi</a>
-          <a href="#o-meni" style="text-decoration: none;">O meni</a>
-          <a href="#fransiza" style="text-decoration: none;">Franšiza</a>
-          <a href="#faq" style="text-decoration: none;">Pitanja</a>
-        </div>
+        <p>Akademija i salon za nadogradnju prirodne kose u Osijeku. Edukacije s certifikatom, mentorska podrška i partnerski program za salone.</p>
         <div class="ft-socials">
           <a href={EMPIRE_DATA.instagramUrl} target="_blank" rel="noopener" aria-label="Instagram">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" /></svg>
@@ -109,14 +105,56 @@ const { variant } = Astro.props;
           </a>
         </div>
       </div>
+
+      <div class="ft-col" data-reveal style="--stagger: 1;">
+        <p class="ft-title">Edukacije</p>
+        <ul class="ft-list ft-courses">
+          {EMPIRE_DATA.courses.map((c) => (
+            <li>
+              <button type="button" data-book data-course={c.shortTitle}>
+                <span>{c.shortTitle}</span>
+                <span class="ft-price">{c.priceFormatted}</span>
+              </button>
+            </li>
+          ))}
+          <li>
+            <a href="#fransiza"><span>Empire Franšiza</span><span class="ft-price">od 5.000&nbsp;€</span></a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="ft-col ft-links" data-reveal style="--stagger: 2;">
+        <p class="ft-title">Studio</p>
+        <a href={EMPIRE_DATA.mapsUrl} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="2.8" /></svg><span>{EMPIRE_DATA.address}</span></a>
+        <a href={EMPIRE_DATA.phoneHref}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg><span>{EMPIRE_DATA.phoneDisplay}</span></a>
+        <a href={EMPIRE_DATA.emailHref}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg><span>{EMPIRE_DATA.email}</span></a>
+      </div>
+
+      <div class="ft-col" data-reveal style="--stagger: 3;">
+        <p class="ft-title">Stranica</p>
+        <ul class="ft-list">
+          {navLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </div>
     </div>
 
     <div class="ft-legal">
       <span>{EMPIRE_DATA.legal.company}, {EMPIRE_DATA.legal.details} {EMPIRE_DATA.legal.vatNote}</span>
       <span>
         {EMPIRE_DATA.legal.priceNotice}{" "}
-        <a href={EMPIRE_DATA.csvUrl} download style="text-decoration: underline;">Preuzmi aktualni cjenik (CSV)</a>
+        <a href={EMPIRE_DATA.csvUrl} download>Preuzmi aktualni cjenik (CSV)</a>
       </span>
     </div>
+
+    <div class="ft-bottom">
+      <span>© {year} Empire Beauty, Osijek</span>
+      <a href="#vrh" class="ft-top">Na vrh <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" /></svg></a>
+    </div>
+
+    {variant === "editorial" && (
+      <div class="ft-ed-mast" aria-hidden="true" data-reveal>
+        <span>Empire Beauty</span>
+      </div>
+    )}
   </div>
 </footer>

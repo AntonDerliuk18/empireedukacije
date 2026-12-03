@@ -214,8 +214,11 @@ const obsidianCourses = [
                 data-ob-testi-btn={idx}
                 aria-selected={idx === 0 ? "true" : "false"}
               >
-                <span class="ob-testi-num">{`0${idx + 1}`}</span>
-                <span class="ob-testi-name">{t.name}</span>
+                <span class="ob-testi-avatar" aria-hidden="true"><img src={t.image} width="800" height="1067" loading="lazy" alt="" /></span>
+                <span class="ob-testi-tab-copy">
+                  <span class="ob-testi-num">{`0${idx + 1}`}</span>
+                  <span class="ob-testi-name">{t.name}</span>
+                </span>
               </button>
             ))}
           </div>
@@ -227,10 +230,12 @@ const obsidianCourses = [
                 data-ob-testi-panel={idx}
                 hidden={idx !== 0}
               >
-                <div class="ob-testi-media ob-photo-blend">
-                  <img src={t.image} width="800" height="1067" loading="lazy" alt={`Polaznica ${t.name}`} />
-                </div>
+                <figure class="ob-testi-portrait">
+                  <img src={t.image} width="800" height="1067" loading="lazy" alt={`Polaznica ${t.name} s certifikatom Empire Beauty akademije`} />
+                  <figcaption>{`0${idx + 1}`} / 0{EMPIRE_DATA.testimonials.length}</figcaption>
+                </figure>
                 <div class="ob-testi-body">
+                  <svg class="ob-testi-mark" viewBox="0 0 48 36" width="44" height="33" aria-hidden="true"><path d="M0 36V22C0 9.6 6.4 2.3 19.2 0l2 4.6C14 6.6 10.6 10.4 10 16h9v20H0Zm27 0V22C27 9.6 33.4 2.3 46.2 0l1.8 4.6C41 6.6 37.6 10.4 37 16h9v20H27Z" fill="currentColor"/></svg>
                   <span class="ob-testi-badge">Certificirana polaznica</span>
                   <blockquote>„{t.quote}“</blockquote>
                   <div class="ob-testi-foot">

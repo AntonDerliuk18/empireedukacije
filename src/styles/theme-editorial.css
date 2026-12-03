@@ -1676,3 +1676,85 @@ dialog#bookingModal.bm-drawer-ed .bm-actions {
   .ed-hero h1 { max-width: 15ch; font-size: clamp(3.4rem, 5.2vw, 4.6rem); }
   .ed-hero-lead { max-width: 46ch; }
 }
+
+/* ==========================================================================
+   v3.1 Testimonial spread: every alumna gets a real portrait
+   ========================================================================== */
+.testi-ed-stack { gap: 0; align-content: start; }
+.testi-ed-item {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 22px;
+  padding: 26px 0;
+  align-items: center;
+}
+.testi-ed-item:first-child { border-top: 0; padding-top: 0; }
+.testi-ed-item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-position: 50% 24%;
+  border-radius: 2px;
+  transition: transform 700ms var(--ease-out);
+}
+.testi-ed-item-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  outline: 1px solid color-mix(in oklch, var(--accent) 30%, transparent);
+  outline-offset: 6px;
+}
+.testi-ed-item:hover img,
+.testi-ed-lead:hover .testi-ed-lead-media img { transform: scale(1.035); }
+.testi-ed-lead-media img { transition: transform 900ms var(--ease-out); }
+.testi-ed-item-copy { gap: 12px; }
+.testi-ed-item-copy blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 1.6vw, 1.28rem);
+  line-height: 1.38;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.testi-ed-index {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+}
+.testi-ed-lead-body cite,
+.testi-ed-item-copy cite {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.testi-ed-lead-body cite::before,
+.testi-ed-item-copy cite::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+@media (min-width: 900px) {
+  .testi-ed-spread { align-items: stretch; }
+  .testi-ed-stack { display: grid; grid-template-rows: 1fr 1fr; }
+}
+@media (max-width: 559px) {
+  .testi-ed-item { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px; }
+  .testi-ed-item-copy blockquote { font-size: 1rem; }
+}
+
+/* Footer: limestone back cover */
+.footer-editorial { background: var(--bg-warm); border-top-color: var(--ink); }
+.footer-editorial .ft-glow { display: none; }
+.footer-editorial .ft-grid { border-top-color: var(--ink); }
+.footer-editorial .ft-socials a { border-radius: 2px; }
+.footer-editorial .ft-top { border-radius: 2px; }
+.footer-editorial .ft-list a,
+.footer-editorial .ft-list button { font-family: var(--font-display); font-size: 1.1rem; }
+@media (min-width: 900px) {
+  .testi-ed-stack { grid-template-rows: auto auto; align-content: start; }
+  .testi-ed-item { padding: 0 0 34px; margin-bottom: 34px; }
+  .testi-ed-item:last-child { margin-bottom: 0; border-bottom: 0; }
+  .testi-ed-lead-media { aspect-ratio: 4 / 3.7; }
+}

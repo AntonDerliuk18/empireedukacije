@@ -1317,3 +1317,11 @@ dialog#bookingModal .bm-field input {
 
 .bm-rq-steps { position: relative; }
 .bm-rq-step { transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out), border-color 220ms var(--ease-out), transform 160ms var(--ease-out); }
+
+/* Footer: powder silk */
+.footer-rose .ft-glow {
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, color-mix(in oklch, var(--rq-rose-glow) 80%, transparent), transparent 70%);
+}
+.footer-rose .ft-socials a { background: var(--surface); }
+.footer-rose .ft-list a,
+.footer-rose .ft-list button { border-radius: 12px; }

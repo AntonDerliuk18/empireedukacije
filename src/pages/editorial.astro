@@ -305,6 +305,7 @@ const initialCourse = orderedCourses[0];
           <div class="testi-ed-stack">
             {EMPIRE_DATA.testimonials.slice(1).map((t, idx) => (
               <article class="testi-ed-item" data-reveal style={`--stagger: ${idx + 1};`}>
+                <div class="testi-ed-item-media" data-curtain>
                 <img
                   src={t.image}
                   width="800"
@@ -312,6 +313,7 @@ const initialCourse = orderedCourses[0];
                   loading="lazy"
                   alt={`Polaznica ${t.name} s certifikatom`}
                 />
+                </div>
                 <div class="testi-ed-item-copy">
                   <span class="testi-ed-index">{`0${idx + 2}`}</span>
                   <blockquote>„{t.quote}“</blockquote>

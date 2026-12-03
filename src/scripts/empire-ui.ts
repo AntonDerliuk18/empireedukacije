@@ -1,6 +1,7 @@
 import { EMPIRE_DATA } from "../data/empire";
 
 export function initEmpireUI(): void {
+  initMotion();
   initRevealObserver();
   initScrollChrome();
   initReadingProgress();
@@ -33,7 +34,7 @@ export function initEmpireUI(): void {
 
 function initRevealObserver(): void {
   const pending = new Set(
-    Array.from(document.querySelectorAll<HTMLElement>("[data-reveal], [data-editorial-reveal], [data-curtain]"))
+    Array.from(document.querySelectorAll<HTMLElement>("[data-reveal], [data-editorial-reveal], [data-curtain], [data-split]"))
   );
   if (!pending.size) return;
 
@@ -56,7 +57,7 @@ function initRevealObserver(): void {
         }
       }
     },
-    { threshold: 0.01, rootMargin: "40px 0px -10px 0px" }
+    { threshold: 0.08, rootMargin: "0px 0px -9% 0px" }
   );
   pending.forEach((el) => io.observe(el));
 
@@ -65,7 +66,7 @@ function initRevealObserver(): void {
     const vh = window.innerHeight || 900;
     pending.forEach((el) => {
       const r = el.getBoundingClientRect();
-      if (r.top < vh + 40 && r.bottom > -40) {
+      if (r.top < vh * 0.92 && r.bottom > 0) {
         reveal(el);
         io.unobserve(el);
       }
@@ -1436,4 +1437,74 @@ function initRoseSheetDrag(): void {
   };
   handle.addEventListener("touchend", end);
   handle.addEventListener("touchcancel", end);
+}
+
+
+/* Motion layer: split headings into rising words, slow-settle imagery on scroll */
+function initMotion(): void {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+
+  const headings = document.querySelectorAll<HTMLElement>(
+    "main .sec-head h2, .ft-ed-cta h2, .ft-ob-banner h2, .ft-rq-head h2"
+  );
+  headings.forEach((h) => {
+    if (h.dataset.split !== undefined) return;
+    const nodes = Array.from(h.childNodes);
+    if (nodes.some((n) => n.nodeType === 1 && (n as HTMLElement).tagName !== "EM")) return;
+    const frag = document.createDocumentFragment();
+    let i = 0;
+    const addWord = (content: Node) => {
+      const outer = document.createElement("span");
+      outer.className = "mw";
+      const inner = document.createElement("span");
+      inner.className = "mwi";
+      inner.style.setProperty("--wi", String(i++));
+      inner.appendChild(content);
+      outer.appendChild(inner);
+      frag.appendChild(outer);
+    };
+    nodes.forEach((n) => {
+      if (n.nodeType === 3) {
+        const parts = (n.textContent || "").split(/(\s+)/);
+        parts.forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) frag.appendChild(document.createTextNode(" "));
+          else addWord(document.createTextNode(part));
+        });
+      } else {
+        addWord(n.cloneNode(true));
+      }
+    });
+    h.setAttribute("aria-label", h.textContent?.replace(/\s+/g, " ").trim() || "");
+    h.textContent = "";
+    h.appendChild(frag);
+    h.removeAttribute("data-editorial-reveal");
+    h.dataset.split = "";
+  });
+
+  if (!("IntersectionObserver" in window)) return;
+  const imgs = Array.from(document.querySelectorAll<HTMLImageElement>("main img, footer img")).filter((img) => {
+    if (img.closest("[data-hero], dialog, .ob-testi-avatar, .ft-ob-avatar, .rq-promo-head, .ob-thumb-btn")) return false;
+    if (img.hasAttribute("data-parallax")) return false;
+    const w = img.getBoundingClientRect().width || img.width;
+    return w >= 160;
+  });
+  const vh = window.innerHeight || 900;
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          (e.target as HTMLElement).classList.add("is-in");
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.05, rootMargin: "0px 0px -6% 0px" }
+  );
+  imgs.forEach((img) => {
+    if (img.getBoundingClientRect().top < vh * 0.9) return;
+    img.classList.add("mx-img");
+    io.observe(img);
+  });
 }
