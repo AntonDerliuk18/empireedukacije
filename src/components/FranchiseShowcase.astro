@@ -1,0 +1,132 @@
+---
+import { EMPIRE_DATA } from "../data/empire";
+
+interface Props {
+  variant: "editorial" | "obsidian" | "rose";
+}
+
+const { variant } = Astro.props;
+const defaultTier = EMPIRE_DATA.franchise.tiers[1]; // Default 2y Ambassador (20%)
+---
+
+<div class={`fr-showcase fr-${variant}`} data-franchise-box>
+  <div class="fr-top">
+    <div class="sec-head" style="margin-bottom: 0;">
+      <span class="fr-eyebrow">B2B partnerstvo za salone</span>
+      {variant === "editorial" ? (
+        <h2 data-editorial-reveal>{EMPIRE_DATA.franchise.title}</h2>
+      ) : (
+        <h2>{EMPIRE_DATA.franchise.title}</h2>
+      )}
+      <p>{EMPIRE_DATA.franchise.subtitle}</p>
+    </div>
+
+    <div
+      class="fr-switch"
+      role="group"
+      aria-label="Odaberi trajanje franšiznog ugovora"
+      {...(variant === "rose" ? { "data-pill-group": "" } : {})}
+    >
+      {variant === "rose" && <span class="rq-pill-thumb" data-pill-thumb aria-hidden="true"></span>}
+      {EMPIRE_DATA.franchise.tiers.map((tier) => (
+        <button
+          type="button"
+          class="fr-term-btn"
+          data-fr-term={tier.id}
+          aria-pressed={tier.id === defaultTier.id ? "true" : "false"}
+        >
+          {tier.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="fr-main-grid">
+    <div
+      class={`fr-card ${variant === "obsidian" ? "ob-specular" : ""}`}
+      {...(variant === "obsidian" ? { "data-tilt-card": "", "data-glow-card": "" } : {})}
+      data-reveal
+    >
+      <div class="fr-card-top">
+        <span class="fr-crest" aria-hidden="true">EB</span>
+        <div class="fr-card-id">
+          <span class="fr-card-label">Službena partnerska razina</span>
+          <strong class="fr-card-status" data-fr-status>{defaultTier.statusTitle}</strong>
+        </div>
+        <span class="fr-card-code">Osijek · HR-2026</span>
+      </div>
+
+      <div class="fr-card-metrics">
+        <div class="fr-metric-big">
+          <span class="fr-metric-caption">Veleprodajni rabat</span>
+          <strong data-fr-discount>{defaultTier.discountPct}%</strong>
+          <span class="fr-metric-sub" data-fr-badge>{defaultTier.badge}</span>
+        </div>
+
+        <div class="fr-metric-calc">
+          <div>
+            <span>Minimalna nabava</span>
+            <strong>5.000 € / god.</strong>
+          </div>
+          <div>
+            <span>Godišnja ušteda</span>
+            <strong data-fr-savings>{defaultTier.savingsFormatted}</strong>
+          </div>
+          <div>
+            <span>Neto vrijednost</span>
+            <strong data-fr-net>{defaultTier.netCostFormatted}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="fr-progress-wrap" aria-hidden="true">
+        <div class="fr-progress-track">
+          <div class="fr-progress-fill" data-fr-bar style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <div class="fr-card-foot">
+        <p class="fr-card-note">Ugovor obuhvaća nabavu kose i alata uz zajamčene cijene i podršku.</p>
+        <button
+          type="button"
+          class={variant === "editorial" ? "btn-light" : variant === "obsidian" ? "btn-primary ob-sheen" : "btn-primary"}
+          data-fr-cta
+          data-book
+          data-course="Franšiza"
+          data-note={defaultTier.bookingNote}
+        >
+          Zatraži B2B ponudu
+        </button>
+      </div>
+    </div>
+
+    <div class="fr-benefits-grid" data-reveal style="--stagger: 1;">
+      {EMPIRE_DATA.franchise.benefitCards.map((item) => (
+        <article class={`fr-benefit-tile ${variant === "obsidian" ? "ob-specular" : ""}`} data-glow-card>
+          <span class="fr-benefit-icon" aria-hidden="true">
+            {item.icon === "edu" && (
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
+            )}
+            {item.icon === "mentor" && (
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6" /></svg>
+            )}
+            {item.icon === "swap" && (
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4" /><path d="M20 7H4" /><path d="M8 21l-4-4 4-4" /><path d="M4 17h16" /></svg>
+            )}
+            {item.icon === "promo" && (
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z" /><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></svg>
+            )}
+            {item.icon === "diploma" && (
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5" /><path d="M9.5 13.5L8 21l4-2 4 2-1.5-7.5" /></svg>
+            )}
+            {item.icon === "bonus" && (
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.8-4.2 4.1 1 5.8-5.3-2.8L6.7 19l1-5.8L3.5 9.1l5.9-.8z" /></svg>
+            )}
+          </span>
+          <h3>{item.title}</h3>
+          <p>{item.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</div>

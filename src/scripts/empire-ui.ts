@@ -3,11 +3,15 @@ import { EMPIRE_DATA } from "../data/empire";
 export function initEmpireUI(): void {
   initRevealObserver();
   initScrollChrome();
+  initReadingProgress();
   initScrollSpy();
   initMobileNav();
   initEditorialLookbook();
   initObsidianSpotlight();
   initRoseGalleryFilter();
+  initFranchiseToggle();
+  initFoilTilt();
+  initSpringPills();
   initSignatureScene();
   initFaqAccordion();
   initGalleryAndLightbox();
@@ -22,24 +26,72 @@ export function initEmpireUI(): void {
 }
 
 function initRevealObserver(): void {
-  const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
-  if (!nodes.length) return;
+  const pending = new Set(
+    Array.from(document.querySelectorAll<HTMLElement>("[data-reveal], [data-editorial-reveal], [data-curtain]"))
+  );
+  if (!pending.size) return;
+
+  const reveal = (el: HTMLElement) => {
+    el.classList.add("is-visible");
+    pending.delete(el);
+  };
+
   if (!("IntersectionObserver" in window)) {
-    nodes.forEach((n) => n.classList.add("is-visible"));
+    pending.forEach(reveal);
     return;
   }
+
   const io = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
+          reveal(entry.target as HTMLElement);
           io.unobserve(entry.target);
         }
       }
     },
-    { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+    { threshold: 0.01, rootMargin: "40px 0px -10px 0px" }
   );
-  nodes.forEach((el) => io.observe(el));
+  pending.forEach((el) => io.observe(el));
+
+  const sweep = () => {
+    if (!pending.size) return;
+    const vh = window.innerHeight || 900;
+    pending.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh + 40 && r.bottom > -40) {
+        reveal(el);
+        io.unobserve(el);
+      }
+    });
+  };
+  sweep();
+  window.addEventListener("scroll", sweep, { passive: true });
+}
+
+function initReadingProgress(): void {
+  const bar = document.querySelector<HTMLElement>("[data-read-progress]");
+  if (!bar) return;
+
+  let ticking = false;
+  const update = () => {
+    const doc = document.documentElement;
+    const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+    bar.style.setProperty("--read-progress", ratio.toFixed(4));
+    ticking = false;
+  };
+  update();
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
 }
 
 function initScrollChrome(): void {
@@ -73,6 +125,7 @@ function initScrollSpy(): void {
   const sections = links
     .map((l) => {
       const id = l.getAttribute("href")?.slice(1) || "";
+      if (!id || id === "vrh") return { link: l, target: null };
       return { link: l, target: document.getElementById(id) };
     })
     .filter((item): item is { link: HTMLAnchorElement; target: HTMLElement } => Boolean(item.target));
@@ -118,15 +171,28 @@ function initMobileNav(): void {
   const drawer = document.getElementById("mobileDrawer");
   if (!toggle || !drawer) return;
 
+  const closeBtns = drawer.querySelectorAll<HTMLButtonElement>("[data-nav-close]");
+  const isFullscreen = drawer.classList.contains("ed-fs-menu") || drawer.classList.contains("ob-fs-menu");
+
   const setOpen = (open: boolean) => {
     toggle.setAttribute("aria-expanded", String(open));
     drawer.hidden = !open;
+    if (isFullscreen) {
+      document.body.classList.toggle("nav-locked", open);
+    }
   };
 
   toggle.addEventListener("click", () => {
     const open = toggle.getAttribute("aria-expanded") !== "true";
     setOpen(open);
   });
+
+  closeBtns.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      setOpen(false);
+      toggle.focus();
+    })
+  );
 
   drawer.addEventListener("click", (e) => {
     if ((e.target as HTMLElement).closest("a, [data-book]")) setOpen(false);
@@ -584,11 +650,13 @@ function initBookingModal(): void {
     if (copyLabel) copyLabel.textContent = "Kopiraj poruku";
   };
 
+  let extraNote = "";
   const buildMessage = () => {
     const ime = nameEl.value.trim() || "zainteresirana polaznica";
     const tel = phoneEl.value.trim();
     const contact = tel ? ` (${tel})` : "";
-    return `Pozdrav Olga! Zovem se ${ime}${contact}. Zanima me: ${courseInput.value}. Plan plaćanja: ${payInput.value}. Možete li mi poslati slobodne termine u Osijeku?`;
+    const notePart = extraNote ? ` (${extraNote})` : "";
+    return `Pozdrav Olga! Zovem se ${ime}${contact}. Zanima me: ${courseInput.value}${notePart}. Plan plaćanja: ${payInput.value}. Možete li mi poslati slobodne termine u Osijeku?`;
   };
 
   const updatePreview = () => {
@@ -660,6 +728,7 @@ function initBookingModal(): void {
     e.preventDefault();
     const desiredCourse = trigger.dataset.course;
     const desiredPay = trigger.dataset.payment;
+    extraNote = trigger.dataset.note || "";
 
     if (desiredCourse) {
       setCustomSelectByPredicate("bmCourse", (v, l) =>
@@ -833,6 +902,9 @@ function initInstallmentCalc(): void {
     rqBookBtns.forEach((btn) => btn.setAttribute("data-payment", payAttr));
   };
 
+  const roiClientsEl = document.getElementById("calcRoiClients");
+  const roiFillEl = document.getElementById("calcRoiFill");
+
   const update = (immediate = false) => {
     const c = EMPIRE_DATA.courses[Number(input.value) || 0];
     if (!c) return;
@@ -848,6 +920,13 @@ function initInstallmentCalc(): void {
     }
     if (metaEl) {
       metaEl.textContent = `Ukupno ${c.priceFormatted}, trajanje ${c.durationShort}, ${c.support}.`;
+    }
+    if (roiClientsEl) {
+      roiClientsEl.textContent = `~${c.roiClients} klijentica`;
+    }
+    if (roiFillEl) {
+      const pct = Math.min(100, Math.max(25, Math.round((c.roiClients / 8) * 100)));
+      roiFillEl.style.width = `${pct}%`;
     }
     bookBtn.setAttribute("data-course", c.shortTitle);
     bookBtn.setAttribute("data-payment", activeRate === 1 ? "Jednokratno" : `Na ${activeRate} rate`);
@@ -946,6 +1025,88 @@ function initAmbientGlow(): void {
       card.style.setProperty("--my", `${e.clientY - r.top}px`);
     });
   });
+}
+
+function initFranchiseToggle(): void {
+  const box = document.querySelector<HTMLElement>("[data-franchise-box]");
+  if (!box) return;
+
+  const btns = Array.from(box.querySelectorAll<HTMLButtonElement>("[data-fr-term]"));
+  const statusEl = box.querySelector<HTMLElement>("[data-fr-status]");
+  const discountEl = box.querySelector<HTMLElement>("[data-fr-discount]");
+  const badgeEl = box.querySelector<HTMLElement>("[data-fr-badge]");
+  const savingsEl = box.querySelector<HTMLElement>("[data-fr-savings]");
+  const netEl = box.querySelector<HTMLElement>("[data-fr-net]");
+  const barEl = box.querySelector<HTMLElement>("[data-fr-bar]");
+  const ctaEl = box.querySelector<HTMLElement>("[data-fr-cta]");
+
+  if (!btns.length) return;
+
+  const applyTier = (termId: string) => {
+    const tier = EMPIRE_DATA.franchise.tiers.find((t) => t.id === termId);
+    if (!tier) return;
+
+    btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.frTerm === termId)));
+    if (statusEl) statusEl.textContent = tier.statusTitle;
+    if (discountEl) discountEl.textContent = `${tier.discountPct}%`;
+    if (badgeEl) badgeEl.textContent = tier.badge;
+    if (savingsEl) savingsEl.textContent = tier.savingsFormatted;
+    if (netEl) netEl.textContent = tier.netCostFormatted;
+    if (barEl) barEl.style.width = tier.id === "2y" ? "100%" : "50%";
+    if (ctaEl) ctaEl.setAttribute("data-note", tier.bookingNote);
+  };
+
+  btns.forEach((btn) => {
+    btn.addEventListener("click", () => applyTier(btn.dataset.frTerm || "2y"));
+  });
+}
+
+function initFoilTilt(): void {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  document.querySelectorAll<HTMLElement>("[data-tilt-card]").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width;
+      const ny = (e.clientY - r.top) / r.height;
+      const rx = (0.5 - ny) * 8;
+      const ry = (nx - 0.5) * 10;
+      card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      card.style.setProperty("--foil-x", `${(nx * 100).toFixed(1)}%`);
+      card.style.setProperty("--foil-y", `${(ny * 100).toFixed(1)}%`);
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
+      card.style.setProperty("--foil-x", "80%");
+      card.style.setProperty("--foil-y", "20%");
+    });
+  });
+}
+
+function initSpringPills(): void {
+  const groups = Array.from(document.querySelectorAll<HTMLElement>("[data-pill-group]"));
+  if (!groups.length) return;
+
+  const syncGroup = (group: HTMLElement) => {
+    const thumb = group.querySelector<HTMLElement>("[data-pill-thumb]");
+    const active = group.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!thumb || !active || active.offsetWidth === 0) return;
+    thumb.style.width = `${active.offsetWidth}px`;
+    thumb.style.height = `${active.offsetHeight}px`;
+    thumb.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+  };
+
+  groups.forEach((group) => {
+    requestAnimationFrame(() => syncGroup(group));
+    group.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest("button")) {
+        requestAnimationFrame(() => syncGroup(group));
+      }
+    });
+  });
+
+  window.addEventListener("resize", () => groups.forEach(syncGroup));
 }
 
 function enableClosedByFallback(dialog: HTMLDialogElement): void {

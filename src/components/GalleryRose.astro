@@ -10,7 +10,8 @@ import { EMPIRE_DATA, galleryCategories } from "../data/empire";
       <p>Filtriraj stvarne transformacije prema nijansi i volumenu ili dodirni fotografiju za prikaz preko cijelog zaslona.</p>
     </div>
 
-    <div class="rq-work-filters" role="group" aria-label="Filtriraj radove prema rezultatu">
+    <div class="rq-work-filters" role="group" aria-label="Filtriraj radove prema rezultatu" data-pill-group>
+      <span class="rq-pill-thumb" data-pill-thumb aria-hidden="true"></span>
       {galleryCategories.map((cat, idx) => {
         const count = cat.id === "all"
           ? EMPIRE_DATA.gallery.length

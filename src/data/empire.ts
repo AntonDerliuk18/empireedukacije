@@ -17,9 +17,30 @@ export interface CourseItem {
   outcome: string;
   isFlagship?: boolean;
   badge?: string;
+  roiClients: number;
   steps: string[];
   highlights: string[];
   syllabus: string[];
+}
+
+export interface FranchiseTier {
+  id: "1y" | "2y";
+  label: string;
+  shortLabel: string;
+  discountPct: number;
+  discountText: string;
+  savingsEur: number;
+  savingsFormatted: string;
+  netCostFormatted: string;
+  statusTitle: string;
+  badge: string;
+  bookingNote: string;
+}
+
+export interface FranchiseBenefitCard {
+  icon: "edu" | "mentor" | "swap" | "promo" | "diploma" | "bonus";
+  title: string;
+  desc: string;
 }
 
 export type GalleryCategory = "plavi" | "prijelaz" | "volumen";
@@ -120,6 +141,7 @@ export const EMPIRE_DATA = {
       imagePosition: "50% 18%",
       summary: "Praktične osnove rada s ekstenzijama kose za buduće kvalificirane asistente, kapsulatore i početnike koji žele razumjeti pripremu kose.",
       outcome: "Temelj za samostalan rad kao kapsulator ili asistent u salonu.",
+      roiClients: 3,
       steps: ["Teorija i boje", "Praksa kapsuliranja", "Certifikat"],
       highlights: [
         "Priprema i ručno kapsuliranje talijanskim keratinom",
@@ -151,6 +173,7 @@ export const EMPIRE_DATA = {
       imagePosition: "50% 24%",
       summary: "Namijenjena iskusnim frizerima i majstorima koji već rade s ekstenzijama te žele usavršiti tehniku, korekciju, brzinu i preciznost spojeva.",
       outcome: "Podizanje kvalitete, brzine i sigurnosti rada s postojećim klijentima.",
+      roiClients: 4,
       steps: ["Analiza tehnike", "Brzina i koloristika", "Certifikat i 1 mj. podrške"],
       highlights: [
         "Korekcija postave ruku i ubrzanje rada bez gubitka preciznosti",
@@ -187,6 +210,7 @@ export const EMPIRE_DATA = {
       outcome: "Samostalno pružanje usluga uz prihod veći od 1.000 € već s prvim klijentima.",
       isFlagship: true,
       badge: "Najtraženiji program",
+      roiClients: 6,
       steps: ["1. dan Teorija", "2. dan Praksa", "Certifikat i 3 mj. podrške"],
       highlights: [
         "Potpuno savladavanje tehnike od nule do samostalnog rada",
@@ -223,6 +247,7 @@ export const EMPIRE_DATA = {
       imagePosition: "50% 14%",
       summary: "Za frizere, stručnjake i tvrtke koje žele izrađivati personalizirane tresseve i repove od prirodne kose za klijente, kazalište, film i TV.",
       outcome: "Samostalna izrada, prodaja ili iznajmljivanje gotovih proizvoda od kose. Nova kosa kupuje se zasebno.",
+      roiClients: 4,
       steps: ["1. dan Teorija", "2–3. dan Izrada", "Certifikat i 3 mj. podrške"],
       highlights: [
         "Rad sa strojem za tresseve i sheme profesionalnog pletenja",
@@ -367,6 +392,34 @@ export const EMPIRE_DATA = {
       { term: "Ugovor na 1 godinu", value: "10% veleprodajnog popusta" },
       { term: "Ugovor na 2 godine", value: "20% veleprodajnog popusta" }
     ],
+    tiers: [
+      {
+        id: "1y",
+        label: "Ugovor 1 godina (10%)",
+        shortLabel: "1 godina · 10%",
+        discountPct: 10,
+        discountText: "10% popusta",
+        savingsEur: 500,
+        savingsFormatted: "500 €",
+        netCostFormatted: "4.500 €",
+        statusTitle: "Partner Empire",
+        badge: "Standardni partnerski ugovor",
+        bookingNote: "Odabrani uvjeti: Ugovor na 1 godinu (10% veleprodajnog popusta)"
+      },
+      {
+        id: "2y",
+        label: "Ugovor 2 godine (20%)",
+        shortLabel: "2 godine · 20%",
+        discountPct: 20,
+        discountText: "20% popusta",
+        savingsEur: 1000,
+        savingsFormatted: "1.000 €",
+        netCostFormatted: "4.000 €",
+        statusTitle: "Ambassador Empire",
+        badge: "Prioritetni status i maksimalni rabat",
+        bookingNote: "Odabrani uvjeti: Ugovor na 2 godine (20% veleprodajnog popusta)"
+      }
+    ] as FranchiseTier[],
     image: "/assets/web/course-02-napredna.webp",
     benefits: [
       "Besplatna edukacija jedne od metoda (talijanska metoda, hladna metoda ili izrada dodataka)",
@@ -375,7 +428,39 @@ export const EMPIRE_DATA = {
       "Promocija partnera na društvenim mrežama brenda (objave, preporuke, spominjanja)",
       "Diploma Ambassador Empire kao potvrda statusa i razine partnera",
       "Dodatni bonusi i privilegije pri produženju ugovora"
-    ]
+    ],
+    benefitCards: [
+      {
+        icon: "edu",
+        title: "Besplatna edukacija",
+        desc: "Jedna metoda po izboru (talijanska, hladna ili izrada dodataka) uključena u ugovor."
+      },
+      {
+        icon: "mentor",
+        title: "Cjelogodišnja podrška",
+        desc: "Konzultacije za odabir kose i izravna tehnička mentorska pomoć tijekom cijele godine."
+      },
+      {
+        icon: "swap",
+        title: "Zamjena nijansi kose",
+        desc: "Zamjena slabije traženih nijansi za one koje najbrže prodajete u svom salonu."
+      },
+      {
+        icon: "promo",
+        title: "Promocija partnera",
+        desc: "Službene preporuke, spominjanja i objave vašeg salona na mrežama brenda."
+      },
+      {
+        icon: "diploma",
+        title: "Diploma Ambassador",
+        desc: "Potvrda partnerskog statusa i europskog standarda rada Empire Extension."
+      },
+      {
+        icon: "bonus",
+        title: "Bonusi pri produženju",
+        desc: "Dodatne pogodnosti i prioritetne pošiljke kose prilikom svakog produženja."
+      }
+    ] as FranchiseBenefitCard[]
   },
 
   faq: [

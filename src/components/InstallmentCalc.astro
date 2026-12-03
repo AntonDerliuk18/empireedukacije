@@ -27,7 +27,8 @@ const calcOptions = EMPIRE_DATA.courses.map((c, idx) => ({
 
         <div>
           <span class="cs-label" style="display: block; margin-bottom: 6px;">Broj rata</span>
-          <div class="rate-pills" role="group" aria-label="Odaberi broj rata">
+          <div class="rate-pills" role="group" aria-label="Odaberi broj rata" data-pill-group>
+            <span class="rq-pill-thumb" data-pill-thumb aria-hidden="true"></span>
             <button type="button" class="rate-pill" data-rate="1" aria-pressed="false">1x</button>
             <button type="button" class="rate-pill" data-rate="2" aria-pressed="false">2 rate</button>
             <button type="button" class="rate-pill" data-rate="3" aria-pressed="false">3 rate</button>
@@ -40,6 +41,16 @@ const calcOptions = EMPIRE_DATA.courses.map((c, idx) => ({
         <span id="calcSummaryLabel" style="color: var(--muted); font-size: 0.9375rem;">Mjesečni iznos (4 rate)</span>
         <div id="calcMonthly" class="calc-monthly">375 € / mj.</div>
         <div id="calcMeta" style="font-size: 0.875rem; color: var(--muted);">Ukupno 1.500 €, trajanje 2 dana, 3 mjeseca podrške.</div>
+        <div class="calc-roi">
+          <div class="calc-roi-head">
+            <span>Okvirni povrat investicije</span>
+            <strong id="calcRoiClients">~6 klijentica</strong>
+          </div>
+          <div class="calc-roi-track" aria-hidden="true">
+            <div id="calcRoiFill" class="calc-roi-fill" style="width: 75%;"></div>
+          </div>
+          <span class="calc-roi-note">Temeljeno na prosječnoj cijeni salonske nadogradnje u regiji (cca 250 €).</span>
+        </div>
         <button id="calcBookBtn" type="button" class="btn-primary" data-book data-course="Profesionalna" data-payment="Na 4 rate">Prijavi se za ovaj plan</button>
       </div>
     </div>

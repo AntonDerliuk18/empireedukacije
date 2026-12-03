@@ -1,8 +1,8 @@
 ---
 import ConceptLayout from "../layouts/ConceptLayout.astro";
-import BrandLogo from "../components/BrandLogo.astro";
 import SignatureCapsules from "../components/SignatureCapsules.astro";
 import GalleryObsidian from "../components/GalleryObsidian.astro";
+import FranchiseShowcase from "../components/FranchiseShowcase.astro";
 import FaqSection from "../components/FaqSection.astro";
 import Footer from "../components/Footer.astro";
 import { EMPIRE_DATA } from "../data/empire";
@@ -22,34 +22,63 @@ const obsidianCourses = [
   fontHref="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Gloock&display=swap"
 >
   <header class="ob-header" data-site-header>
-    <div class="wrap ob-header-inner">
-      <BrandLogo href="#vrh" />
-      <nav class="ob-nav" data-scrollspy-nav aria-label="Glavna navigacija">
-        <a href="#edukacije">Edukacije</a>
-        <a href="#radovi">Radovi</a>
-        <a href="#iskustva">Iskustva</a>
-        <a href="#o-meni">Olga Kovtunets</a>
-        <a href="#fransiza">Franšiza</a>
-        <a href="#faq">Pitanja</a>
-      </nav>
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <button type="button" class="btn-primary ob-sheen" data-book>Prijava</button>
+    <div class="wrap ob-split-bar" data-scrollspy-nav>
+      <div class="ob-split-left">
         <button type="button" class="ob-menu-btn" data-nav-toggle aria-expanded="false" aria-controls="mobileDrawer" aria-label="Otvori izbornik">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
+        <nav class="ob-nav-half" aria-label="Lijeva navigacija">
+          <a href="#edukacije">Edukacije</a>
+          <a href="#radovi">Radovi</a>
+          <a href="#iskustva">Iskustva</a>
+        </nav>
+      </div>
+
+      <a href="#vrh" class="ob-brand-center" aria-label="Empire Beauty Osijek, početak stranice">
+        <span class="ob-crest">EB</span>
+        <span class="ob-brand-copy">
+          <strong>Empire Beauty</strong>
+          <span>Osijek</span>
+        </span>
+      </a>
+
+      <div class="ob-split-right">
+        <nav class="ob-nav-half" aria-label="Desna navigacija">
+          <a href="#o-meni">Olga Kovtunets</a>
+          <a href="#fransiza">Franšiza</a>
+          <a href="#faq">Pitanja</a>
+        </nav>
+        <button type="button" class="btn-primary ob-sheen ob-header-cta" data-book>Prijava</button>
       </div>
     </div>
-    <div id="mobileDrawer" class="mobile-drawer" hidden>
-      <nav aria-label="Mobilna navigacija">
-        <a href="#edukacije">Edukacije i filteri</a>
-        <a href="#radovi">Galerija radova</a>
-        <a href="#iskustva">Iskustva polaznica</a>
-        <a href="#o-meni">Olga Kovtunets</a>
-        <a href="#fransiza">Empire Franšiza (B2B)</a>
-        <a href="#faq">Česta pitanja</a>
-      </nav>
-    </div>
   </header>
+
+  <div id="mobileDrawer" class="ob-fs-menu" hidden>
+    <div class="wrap ob-fs-head">
+      <span class="ob-brand-center" style="justify-self: start;">
+        <span class="ob-crest">EB</span>
+        <span class="ob-brand-copy">
+          <strong>Empire Beauty</strong>
+          <span>Osijek</span>
+        </span>
+      </span>
+      <button type="button" class="ob-fs-close" data-nav-close aria-label="Zatvori izbornik">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12" /></svg>
+      </button>
+    </div>
+    <nav class="wrap ob-fs-nav" aria-label="Mobilna navigacija">
+      <a href="#edukacije" style="--i: 0;">Edukacije i filteri</a>
+      <a href="#radovi" style="--i: 1;">Galerija radova</a>
+      <a href="#iskustva" style="--i: 2;">Iskustva polaznica</a>
+      <a href="#o-meni" style="--i: 3;">Olga Kovtunets</a>
+      <a href="#fransiza" style="--i: 4;">Empire Franšiza (B2B)</a>
+      <a href="#faq" style="--i: 5;">Česta pitanja</a>
+    </nav>
+    <div class="wrap ob-fs-foot">
+      <span>{EMPIRE_DATA.address} · {EMPIRE_DATA.phoneDisplay}</span>
+      <button type="button" class="btn-primary ob-sheen" data-book>Rezerviraj termin</button>
+    </div>
+  </div>
 
   <main id="vrh">
     <section class="ob-hero" data-hero>
@@ -95,7 +124,7 @@ const obsidianCourses = [
         <div class="atelier-grid">
           {obsidianCourses.map((c, idx) => (
             <article
-              class={`atelier-card ${c.isFlagship ? "is-vip is-flagship" : ""}`}
+              class={`atelier-card ob-specular ${c.isFlagship ? "is-vip is-flagship" : ""}`}
               data-course-group={c.levelGroup}
               data-reveal
               data-glow-card
@@ -205,33 +234,8 @@ const obsidianCourses = [
     </section>
 
     <section id="fransiza">
-      <div class="wrap fr-grid">
-        <div style="display: grid; gap: 16px;" data-reveal>
-          <div class="sec-head" style="margin-bottom: 0;">
-            <h2>{EMPIRE_DATA.franchise.title}</h2>
-            <p>{EMPIRE_DATA.franchise.subtitle}</p>
-          </div>
-          <div class="fr-kpis">
-            <div>
-              <strong>{EMPIRE_DATA.franchise.minCommitment}</strong>
-              <span>Minimalni godišnji ugovor</span>
-            </div>
-            {EMPIRE_DATA.franchise.discounts.map((d) => (
-              <div>
-                <strong>{d.value}</strong>
-                <span>{d.term}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div style="display: grid; gap: 18px; align-content: start;" data-reveal style="--stagger: 1;">
-          <ul class="fr-list">
-            {EMPIRE_DATA.franchise.benefits.map((b) => <li>{b}</li>)}
-          </ul>
-          <div>
-            <button type="button" class="btn-primary ob-sheen" data-book data-course="Franšiza">Zatraži B2B ugovor</button>
-          </div>
-        </div>
+      <div class="wrap">
+        <FranchiseShowcase variant="obsidian" />
       </div>
     </section>
 

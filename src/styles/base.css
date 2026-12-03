@@ -30,6 +30,10 @@ body {
   scroll-padding-top: 80px;
 }
 
+body.nav-locked {
+  overflow: hidden;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -1281,4 +1285,235 @@ dialog#bookingModal::backdrop {
   color: var(--muted);
   display: grid;
   gap: 6px;
+}
+
+/* Shared Franchise Structural Layout & Value Transitions */
+.fr-showcase {
+  display: grid;
+  gap: 28px;
+}
+
+.fr-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.fr-eyebrow {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.fr-switch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  max-width: 100%;
+}
+
+.fr-term-btn {
+  position: relative;
+  z-index: 1;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.fr-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (min-width: 960px) {
+  .fr-main-grid {
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    gap: 28px;
+  }
+}
+
+.fr-card {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  align-content: space-between;
+  padding: clamp(22px, 3.2vw, 32px);
+  border-radius: var(--radius-card, 14px);
+  overflow: hidden;
+}
+
+.fr-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fr-crest {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.fr-card-id {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.fr-card-label {
+  font-size: 0.75rem;
+  opacity: 0.78;
+}
+
+.fr-card-status {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+
+.fr-card-code {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.78;
+  white-space: nowrap;
+}
+
+.fr-card-metrics {
+  display: grid;
+  gap: 16px;
+}
+
+.fr-metric-big {
+  display: grid;
+  gap: 4px;
+}
+
+.fr-metric-caption {
+  font-size: 0.8125rem;
+  opacity: 0.8;
+}
+
+.fr-metric-big strong {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.fr-metric-sub {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.fr-metric-calc {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+
+.fr-metric-calc span {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.78;
+}
+
+.fr-metric-calc strong {
+  display: block;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.fr-progress-track {
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fr-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 320ms var(--ease-out);
+}
+
+.fr-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fr-card-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  max-width: 30ch;
+  opacity: 0.84;
+}
+
+.fr-benefits-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 580px) {
+  .fr-benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.fr-benefit-tile {
+  padding: 18px;
+  border-radius: var(--radius-card, 12px);
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.fr-benefit-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fr-benefit-tile h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  line-height: 1.25;
+}
+
+.fr-benefit-tile p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
