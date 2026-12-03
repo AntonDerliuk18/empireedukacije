@@ -68,7 +68,7 @@ const obsidianCourses = [
       </button>
     </div>
     <nav class="wrap ob-fs-nav" aria-label="Mobilna navigacija">
-      <a href="#edukacije" style="--i: 0;">Edukacije i filteri</a>
+      <a href="#edukacije" style="--i: 0;">Edukacije i cijene</a>
       <a href="#radovi" style="--i: 1;">Galerija radova</a>
       <a href="#iskustva" style="--i: 2;">Iskustva polaznica</a>
       <a href="#o-meni" style="--i: 3;">Olga Kovtunets</a>
@@ -90,7 +90,7 @@ const obsidianCourses = [
             <span>Osijek, Strossmayerova 39</span>
           </div>
           <h1>Akademija i franšiza za nadogradnju kose</h1>
-          <p>Certificirani treninzi Olge Kovtunets za majstorice i vlasnike salona. Od prvih kapsula do samostalnog prihoda iznad 1.000 €.</p>
+          <p>Certificirane edukacije Olge Kovtunets za majstorice i vlasnice salona. Od prve kapsule do samostalnog prihoda većeg od 1.000 € mjesečno.</p>
           <div class="ob-hero-cta">
             <a href="#edukacije" class="btn-primary ob-sheen">Pogledaj programe</a>
             <button type="button" class="btn-secondary" data-book data-course="Franšiza">Partnerska franšiza</button>
@@ -113,7 +113,7 @@ const obsidianCourses = [
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <h2>Programi edukacije i cijene</h2>
-          <p>Filtriraj programe prema razini iskustva. Plaćanje moguće na 2 do 4 rate.</p>
+          <p>Odaberi program prema svom iskustvu. Plaćanje je moguće na 2 do 4 rate.</p>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filtriraj edukacije po razini">
@@ -148,7 +148,7 @@ const obsidianCourses = [
               <div class="atelier-body">
                 <div>
                   <div class="ob-badges-row">
-                    {c.isFlagship && <span class="vip-crest">VIP program akademije</span>}
+                    {c.isFlagship && <span class="vip-crest">Vodeći program akademije</span>}
                     <span class="atelier-lvl">{c.levelLabel}</span>
                   </div>
                   <div class="atelier-top">
@@ -200,8 +200,8 @@ const obsidianCourses = [
     <section id="iskustva">
       <div class="wrap">
         <div class="sec-head" data-reveal>
-          <h2>Glas naših polaznica</h2>
-          <p>Odaberite polaznicu za uvid u dojmove nakon praktične nastave u Osijeku.</p>
+          <h2>Što kažu polaznice</h2>
+          <p>Odaberi polaznicu i pročitaj njezine dojmove nakon prakse u Osijeku.</p>
         </div>
 
         <div class="ob-testi-stage" data-ob-testi-stage data-reveal>
@@ -228,7 +228,7 @@ const obsidianCourses = [
                 hidden={idx !== 0}
               >
                 <div class="ob-testi-media ob-photo-blend">
-                  <img src={t.image} width="800" height="1067" loading="lazy" alt={`Učenica ${t.name}`} />
+                  <img src={t.image} width="800" height="1067" loading="lazy" alt={`Polaznica ${t.name}`} />
                 </div>
                 <div class="ob-testi-body">
                   <span class="ob-testi-badge">Certificirana polaznica</span>

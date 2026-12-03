@@ -1499,3 +1499,9 @@ dialog#bookingModal::backdrop {
   display: grid;
   gap: 6px;
 }
+
+/* Prices never break between amount and unit */
+#b2bNet,
+.ob-vip-ledger strong,
+.calc-monthly,
+.card-monthly { white-space: nowrap; }

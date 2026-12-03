@@ -4,7 +4,7 @@
   --surface: oklch(98.6% 0.007 22);
   --well: oklch(93.6% 0.018 18);
   --ink: oklch(20% 0.022 14);
-  --muted: oklch(45% 0.018 16);
+  --muted: oklch(42% 0.018 16);
   --border: oklch(86% 0.018 20);
   --accent: oklch(42% 0.105 8);
   --accent-ink: oklch(98% 0.006 22);
@@ -1212,3 +1212,108 @@ dialog#bookingModal .bm-field input {
 .rq-b2b-perks svg { color: var(--accent); flex-shrink: 0; }
 
 .site-footer { background: var(--well); }
+
+/* ==========================================================================
+   v3 Silk refinement: native-feel taps, sheet grabber, calmer rhythm
+   ========================================================================== */
+.rq-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.rq-hero-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rose-gold);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--rose-gold) 22%, transparent);
+}
+.rq-hero h1 { text-wrap: balance; letter-spacing: -0.018em; }
+.rq-hero-copy { line-height: 1.6; text-wrap: pretty; }
+
+.path-btn {
+  white-space: nowrap;
+  font-size: 0.9rem;
+  letter-spacing: -0.005em;
+  transition: color 220ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.card-monthly { white-space: nowrap; }
+.card-head { flex-wrap: wrap; row-gap: 6px; }
+
+/* Tactile press feedback, like iOS controls (transform only) */
+.path-btn:active,
+.rate-pill:active,
+.rq-filter-pill:active,
+.filter-tab:active,
+.bm-pay-pill:active,
+.bm-channel-pill:active,
+.bm-rq-step:active,
+.btn-secondary:active,
+.rq-work-trigger:active {
+  transform: scale(0.965);
+}
+.rate-pill,
+.rq-filter-pill,
+.bm-pay-pill,
+.bm-channel-pill,
+.bm-rq-step,
+.btn-secondary {
+  -webkit-tap-highlight-color: transparent;
+  transition-property: color, background-color, border-color, transform;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+}
+
+/* Gallery carousel: cards keep their own height, no empty band under them */
+@media (max-width: 859px) {
+  .rq-work-grid {
+    align-items: flex-start;
+    scroll-padding-inline: 2px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-padding-left: 16px;
+  }
+  .rq-work-card { flex-basis: 78%; }
+  .rq-work-promo { flex-basis: 88%; }
+  .rq-swipe-hint { margin-top: 14px; }
+}
+
+/* 2-step sheet: grabber, slide-up entrance, progress rail */
+@media (max-width: 639px) {
+  dialog#bookingModal.bm-sheet-rq {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    box-shadow: 0 -18px 50px color-mix(in oklch, var(--rq-shadow-ink) 22%, transparent);
+  }
+  dialog#bookingModal.bm-sheet-rq[open] {
+    animation: rqSheetUp 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .bm-sheet-rq .bm-rq-frame::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 5px;
+    margin: 9px auto 0;
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--ink) 18%, transparent);
+  }
+  .bm-sheet-rq .bm-head { padding-top: 12px; }
+  .bm-sheet-rq.is-dragging { transition: none; }
+  .bm-sheet-rq.is-settling { transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+}
+@keyframes rqSheetUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog#bookingModal.bm-sheet-rq[open] { animation: none; }
+}
+
+.bm-rq-steps { position: relative; }
+.bm-rq-step { transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out), border-color 220ms var(--ease-out), transform 160ms var(--ease-out); }

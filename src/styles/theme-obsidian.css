@@ -24,6 +24,12 @@
   --ob-vip-bg-3: oklch(21.5% 0.024 68);
   --ob-thumb-active: oklch(26% 0.020 55);
   --ob-pill-active: oklch(22% 0.018 52);
+  /* Candlelight grade: multiplied over studio photos, white walls become warm champagne, edges sink into obsidian */
+  --ob-grade-core: oklch(84% 0.045 72);
+  --ob-grade-mid: oklch(62% 0.040 62);
+  --ob-grade-edge: oklch(26% 0.020 48);
+  --ob-halo: oklch(72% 0.080 76);
+  --ob-foil-deep: oklch(66% 0.075 70);
   --font-display: "Gloock", Georgia, serif;
   --font-body: "Albert Sans", system-ui, sans-serif;
   --radius-card: 12px;
@@ -1343,3 +1349,161 @@ dialog#bookingModal.bm-modal-ob .bm-pay-pill[aria-pressed="true"] {
 .ob-bento-tile p { margin: 0; font-size: 0.875rem; color: var(--muted); line-height: 1.45; }
 
 .site-footer { background: var(--surface); }
+
+
+/* ==========================================================================
+   v3 Candlelight integration (no studio photo reads as a white sticker)
+   ========================================================================== */
+.ob-hero-frame,
+.ob-photo-blend,
+.ob-atelier-photo {
+  isolation: isolate;
+}
+
+.ob-hero-frame img,
+.ob-photo-blend img,
+.ob-atelier-photo img {
+  filter: brightness(0.9) contrast(1.08) saturate(0.88) sepia(0.12);
+}
+
+/* Multiply grade layer: lifts nothing, only tints and sinks highlights */
+.ob-hero-frame::before,
+.ob-photo-blend::before,
+.ob-atelier-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background: radial-gradient(
+    ellipse 78% 70% at 50% 34%,
+    var(--ob-grade-core) 0%,
+    var(--ob-grade-mid) 58%,
+    var(--ob-grade-edge) 100%
+  );
+}
+
+.ob-hero-frame::after {
+  z-index: 2;
+  background:
+    linear-gradient(180deg, transparent 52%, color-mix(in oklch, var(--bg) 70%, transparent) 100%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklch, var(--accent) 26%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--ob-foil-rim) 40%, transparent);
+}
+
+.ob-photo-blend::after,
+.ob-atelier-photo::after {
+  z-index: 2;
+}
+
+.ob-hero-frame {
+  overflow: hidden;
+  border-color: color-mix(in oklch, var(--accent) 34%, transparent);
+  box-shadow: 0 30px 80px color-mix(in oklch, var(--ob-shadow-ink) 70%, transparent);
+}
+.ob-hero-frame img { border-radius: inherit; position: relative; z-index: 0; }
+.ob-hero-frame::before { border-radius: inherit; }
+.ob-hero-frame::after { border-radius: inherit; }
+
+/* Champagne halo behind hero portrait (GPU: opacity/transform only) */
+.ob-hero-grid { position: relative; }
+.ob-hero-frame > .ob-halo,
+.ob-hero::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.ob-hero { position: relative; overflow: hidden; }
+.ob-hero::before {
+  width: min(760px, 120vw);
+  aspect-ratio: 1;
+  right: -18%;
+  top: 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklch, var(--ob-halo) 16%, transparent) 0%, transparent 62%);
+  animation: obHalo 9s ease-in-out infinite alternate;
+}
+@keyframes obHalo {
+  from { opacity: 0.55; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1.04); }
+}
+@media (max-width: 899px) {
+  .ob-hero::before { right: -40%; top: 34%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-hero::before { animation: none; }
+}
+
+/* Fine gold hairline under hero headline */
+.ob-hero h1 {
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.ob-loc { letter-spacing: 0.02em; }
+
+/* Testimonial stage: portrait framed as a jewel case */
+.ob-testi-media {
+  border: 1px solid color-mix(in oklch, var(--accent) 30%, transparent);
+  box-shadow: 0 18px 44px color-mix(in oklch, var(--ob-shadow-ink) 60%, transparent);
+}
+@media (max-width: 639px) {
+  .ob-testi-media { aspect-ratio: 4 / 3.4; max-height: 240px; }
+}
+.ob-testi-viewport {
+  background:
+    radial-gradient(ellipse 80% 60% at 100% 0%, color-mix(in oklch, var(--ob-halo) 9%, transparent), transparent 70%),
+    color-mix(in oklch, var(--ob-glass-tint) 80%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklch, var(--ob-foil-rim) 18%, transparent);
+}
+
+.founder-img {
+  border: 1px solid color-mix(in oklch, var(--accent) 26%, transparent);
+}
+
+/* Ambassador VIP card: engraved guilloché + foil numerals */
+.ob-vip-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  background:
+    repeating-radial-gradient(circle at 110% -10%, transparent 0 9px, color-mix(in oklch, var(--accent) 14%, transparent) 9px 10px),
+    repeating-radial-gradient(circle at -10% 120%, transparent 0 13px, color-mix(in oklch, var(--accent) 9%, transparent) 13px 14px);
+  -webkit-mask-image: linear-gradient(135deg, var(--bg) 0%, transparent 55%, var(--bg) 100%);
+  mask-image: linear-gradient(135deg, var(--bg) 0%, transparent 55%, var(--bg) 100%);
+}
+.ob-vip-hero-num strong {
+  background: linear-gradient(170deg, var(--ob-foil-light) 0%, var(--accent) 45%, var(--ob-foil-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ob-vip-title {
+  background: linear-gradient(170deg, var(--ink) 0%, var(--ob-foil-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Dark glass modal: champagne top light + deeper backdrop */
+dialog#bookingModal.bm-modal-ob {
+  background:
+    radial-gradient(ellipse 90% 40% at 50% 0%, color-mix(in oklch, var(--ob-halo) 12%, transparent), transparent 70%),
+    color-mix(in oklch, var(--ob-surface-card) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--ob-foil-rim) 30%, transparent),
+    0 40px 90px color-mix(in oklch, var(--ob-shadow-ink) 80%, transparent);
+}
+dialog#bookingModal.bm-modal-ob::backdrop {
+  background: color-mix(in oklch, var(--ob-shadow-ink) 72%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+/* Overlay chips stay above the candlelight grade */
+.ob-atelier-photo > :not(img),
+.ob-photo-blend > :not(img) {
+  z-index: 3;
+}

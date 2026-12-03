@@ -109,7 +109,7 @@ export const EMPIRE_DATA = {
     name: "Olga Kovtunets",
     role: "Međunarodna majstorica i edukatorica za nadogradnju prirodne kose",
     avatarImage: "/assets/web/avatar-olga.webp",
-    quote: "„Ne poučavam samo, vodim svoje učenike do savršenstva.“",
+    quote: "„Ne podučavam samo tehniku. Svaku polaznicu vodim do savršenstva.“",
     bioParagraphs: [
       "Međunarodna sam majstorica za nadogradnju prirodne kose s 9 godina iskustva. Usavršavala sam se kod tehnologa vodećih europskih tvrtki u Varšavi i Kijevu.",
       "Nakon edukacije u Varšavi započela sam kao asistentica u jednom od najboljih salona te prošla sve faze od kapsuliranja kose do izrade premium proizvoda. U Kijevu sam savladala proizvodnju tresseva, clip-in nastavaka i koloristiku za svaku teksturu kose.",
@@ -133,13 +133,13 @@ export const EMPIRE_DATA = {
       duration: "1 dan (teorija i praksa)",
       durationShort: "1 dan",
       priceEur: 700,
-      priceFormatted: "700 €",
+      priceFormatted: "700 €",
       installmentNote: "2 do 4 rate",
-      monthlyFrom: "od 175 €/mj.",
+      monthlyFrom: "od 175 €/mj.",
       support: "Certifikat po završetku",
       image: "/assets/web/course-01-osnovna.webp",
       imagePosition: "50% 18%",
-      summary: "Praktične osnove rada s ekstenzijama kose za buduće kvalificirane asistente, kapsulatore i početnike koji žele razumjeti pripremu kose.",
+      summary: "Praktične osnove rada s ekstenzijama za buduće asistente, kapsulatore i početnike koji žele savladati pripremu kose.",
       outcome: "Temelj za samostalan rad kao kapsulator ili asistent u salonu.",
       roiClients: 3,
       steps: ["Teorija i boje", "Praksa kapsuliranja", "Certifikat"],
@@ -165,13 +165,13 @@ export const EMPIRE_DATA = {
       duration: "1 dan (teorija i praksa)",
       durationShort: "1 dan",
       priceEur: 1000,
-      priceFormatted: "1.000 €",
+      priceFormatted: "1.000 €",
       installmentNote: "2 do 4 rate",
-      monthlyFrom: "od 250 €/mj.",
+      monthlyFrom: "od 250 €/mj.",
       support: "1 mjesec podrške i certifikat",
       image: "/assets/web/course-02-napredna.webp",
       imagePosition: "50% 24%",
-      summary: "Namijenjena iskusnim frizerima i majstorima koji već rade s ekstenzijama te žele usavršiti tehniku, korekciju, brzinu i preciznost spojeva.",
+      summary: "Za iskusne frizere i majstore koji već rade s ekstenzijama, a žele usavršiti tehniku, korekcije, brzinu i preciznost spojeva.",
       outcome: "Podizanje kvalitete, brzine i sigurnosti rada s postojećim klijentima.",
       roiClients: 4,
       steps: ["Analiza tehnike", "Brzina i koloristika", "Certifikat i 1 mj. podrške"],
@@ -181,7 +181,7 @@ export const EMPIRE_DATA = {
         "Mentorska podrška mjesec dana nakon završene radionice"
       ],
       syllabus: [
-        "Analiza i korekcija tvoje trenutne tehnike",
+        "Analiza i korekcija tvoje dosadašnje tehnike",
         "Vježbe pravilne postave ruku",
         "Povećanje brzine i preciznosti rada",
         "Odabir tekstura, boja i dužina po mjeri klijenta",
@@ -200,14 +200,14 @@ export const EMPIRE_DATA = {
       duration: "2 dana (1. dan teorija, 2. dan praksa)",
       durationShort: "2 dana",
       priceEur: 1500,
-      priceFormatted: "1.500 €",
+      priceFormatted: "1.500 €",
       installmentNote: "2 do 4 rate",
-      monthlyFrom: "od 375 €/mj.",
+      monthlyFrom: "od 375 €/mj.",
       support: "3 mjeseca podrške i certifikat",
       image: "/assets/web/course-03-profesionalna.webp",
       imagePosition: "50% 30%",
-      summary: "Kompletna investicija u novu profesiju od prvih osnova rada s prirodnom kosom do potpuno samostalnog rada s klijentima u salonu.",
-      outcome: "Samostalno pružanje usluga uz prihod veći od 1.000 € već s prvim klijentima.",
+      summary: "Cjelovit put u novu profesiju: od prvih osnova rada s prirodnom kosom do potpuno samostalnog rada s klijenticama u salonu.",
+      outcome: "Samostalno pružanje usluga uz prihod veći od 1.000 € već s prvim klijentima.",
       isFlagship: true,
       badge: "Najtraženiji program",
       roiClients: 6,
@@ -233,15 +233,15 @@ export const EMPIRE_DATA = {
     {
       id: "izrada",
       levelGroup: "frizeri",
-      levelLabel: "Individualni radionica program",
+      levelLabel: "Individualni program",
       title: "Individualna edukacija za izradu proizvoda od kose",
       shortTitle: "Izrada tresseva i repova",
       duration: "3 dana (1 dan teorija, 2 dana praksa)",
       durationShort: "3 dana",
       priceEur: 1000,
-      priceFormatted: "1.000 €",
+      priceFormatted: "1.000 €",
       installmentNote: "2 do 4 rate",
-      monthlyFrom: "od 250 €/mj.",
+      monthlyFrom: "od 250 €/mj.",
       support: "Materijali uključeni, 3 mj. podrške",
       image: "/assets/web/course-04-izrada.webp",
       imagePosition: "50% 14%",
@@ -386,8 +386,8 @@ export const EMPIRE_DATA = {
   franchise: {
     title: "Empire Franšiza za salone i majstore",
     subtitle: "Partnerski B2B program za salone i privatne majstore koji žele razvijati profesionalnu nadogradnju kose uz europske standarde, veleprodajne uvjete i promociju brenda.",
-    minCommitment: "Od 5.000 € godišnje",
-    contractNote: "Ugovor na najmanje 1 godinu uz nabavu kose i alata od najmanje 5.000 € godišnje.",
+    minCommitment: "Od 5.000 € godišnje",
+    contractNote: "Ugovor na najmanje 1 godinu uz nabavu kose i alata od najmanje 5.000 € godišnje.",
     discounts: [
       { term: "Ugovor na 1 godinu", value: "10% veleprodajnog popusta" },
       { term: "Ugovor na 2 godine", value: "20% veleprodajnog popusta" }
@@ -400,8 +400,8 @@ export const EMPIRE_DATA = {
         discountPct: 10,
         discountText: "10% popusta",
         savingsEur: 500,
-        savingsFormatted: "500 €",
-        netCostFormatted: "4.500 €",
+        savingsFormatted: "500 €",
+        netCostFormatted: "4.500 €",
         statusTitle: "Partner Empire",
         badge: "Standardni partnerski ugovor",
         bookingNote: "Odabrani uvjeti: Ugovor na 1 godinu (10% veleprodajnog popusta)"
@@ -413,8 +413,8 @@ export const EMPIRE_DATA = {
         discountPct: 20,
         discountText: "20% popusta",
         savingsEur: 1000,
-        savingsFormatted: "1.000 €",
-        netCostFormatted: "4.000 €",
+        savingsFormatted: "1.000 €",
+        netCostFormatted: "4.000 €",
         statusTitle: "Ambassador Empire",
         badge: "Prioritetni status i maksimalni rabat",
         bookingNote: "Odabrani uvjeti: Ugovor na 2 godine (20% veleprodajnog popusta)"
@@ -466,7 +466,7 @@ export const EMPIRE_DATA = {
   faq: [
     {
       q: "Hoću li nakon 2 dana edukacije moći raditi samostalno?",
-      a: "Da, moguće je. Ako bude potrebna dodatna praksa, možete pohađati dodatne sate u salonu u Osijeku."
+      a: "Da. Program je osmišljen tako da nakon dva dana radite samostalno, a ako želite još prakse, možete dogovoriti dodatne sate u salonu u Osijeku."
     },
     {
       q: "Koji alati su potrebni za početak edukacije i gdje ih mogu nabaviti?",
@@ -478,11 +478,11 @@ export const EMPIRE_DATA = {
     },
     {
       q: "Mogu li platiti tečaj na rate?",
-      a: "Da, dostupno je plaćanje na rate od 2 do 4 mjeseca."
+      a: "Da, tečaj možete platiti u 2 do 4 mjesečne rate."
     },
     {
       q: "Koliko brzo se tečaj isplati i koliko se može zaraditi nadogradnjom kose?",
-      a: "Mnogi majstori već s prvim klijentima ostvaruju prihod od 1.000 € mjesečno i više, ovisno o aktivnosti i regiji."
+      a: "Mnoge majstorice već s prvim klijenticama zarađuju 1.000 € mjesečno i više, ovisno o broju termina i regiji."
     },
     {
       q: "Pomažete li u promociji i marketinškoj podršci?",
@@ -498,11 +498,11 @@ export const EMPIRE_DATA = {
   },
 
   bookingOptions: [
-    { value: "Osnovna edukacija za kapsulatore i asistente (1 dan, 700 €)", label: "Osnovna edukacija za kapsulatore", meta: "1 dan, 700 €" },
-    { value: "Napredna obuka za stručnjake (1 dan, 1.000 €)", label: "Napredna obuka za stručnjake", meta: "1 dan, 1.000 €" },
-    { value: "Profesionalna obuka od nule do stručnjaka (2 dana, 1.500 €)", label: "Profesionalna obuka od nule", meta: "2 dana, 1.500 €" },
-    { value: "Individualna izrada tresseva i repova (3 dana, 1.000 €)", label: "Individualna izrada tresseva i repova", meta: "3 dana, 1.000 €" },
-    { value: "Empire Franšiza za salone i majstore (od 5.000 €/god.)", label: "Empire Franšiza za salone", meta: "od 5.000 €/god." },
+    { value: "Osnovna edukacija za kapsulatore i asistente (1 dan, 700 €)", label: "Osnovna edukacija za kapsulatore", meta: "1 dan, 700 €" },
+    { value: "Napredna obuka za stručnjake (1 dan, 1.000 €)", label: "Napredna obuka za stručnjake", meta: "1 dan, 1.000 €" },
+    { value: "Profesionalna obuka od nule do stručnjaka (2 dana, 1.500 €)", label: "Profesionalna obuka od nule", meta: "2 dana, 1.500 €" },
+    { value: "Individualna izrada tresseva i repova (3 dana, 1.000 €)", label: "Individualna izrada tresseva i repova", meta: "3 dana, 1.000 €" },
+    { value: "Empire Franšiza za salone i majstore (od 5.000 €/god.)", label: "Empire Franšiza za salone", meta: "od 5.000 €/god." },
     { value: "Nadogradnja kose u salonu (konzultacija u Osijeku)", label: "Nadogradnja kose u salonu", meta: "Konzultacija, Osijek" }
   ] as SelectOption[]
 };

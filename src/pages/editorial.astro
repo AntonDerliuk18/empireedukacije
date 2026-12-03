@@ -74,7 +74,7 @@ const initialCourse = orderedCourses[0];
     </nav>
     <div class="wrap ed-fs-foot">
       <span>{EMPIRE_DATA.address}, {EMPIRE_DATA.phoneDisplay}</span>
-      <button type="button" class="btn-primary" data-book>Pošalji upit</button>
+      <button type="button" class="btn-primary" data-book>Rezerviraj mjesto</button>
     </div>
   </div>
 
@@ -83,17 +83,22 @@ const initialCourse = orderedCourses[0];
     <section class="ed-hero" data-hero>
       <div class="wrap ed-hero-grid">
         <div>
-          <div class="ed-hero-loc">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="2.8" /></svg>
-            <span>Akademija i salon, Osijek</span>
+          <div class="ed-hero-issue" aria-hidden="true">
+            <span>Akademija</span>
+            <span class="ed-issue-rule"></span>
+            <span>Osijek, Strossmayerova 39</span>
           </div>
-          <h1>Edukacije za nadogradnju kose u Osijeku</h1>
-          <p class="ed-hero-lead">Usvoji suvremene tehnike kapsuliranja i u 1 do 3 dana stekni certifikat koji donosi prihod veći od 1.000 € već s prvim klijentima.</p>
+          <h1>Umijeće nadogradnje kose, <em>naučeno u Osijeku</em></h1>
+          <p class="ed-hero-lead">Edukacije od 1 do 3 dana uz Olgu Kovtunets: ručno kapsuliranje, koloristika i rad na pravim klijenticama. Certifikat, mentorska podrška i plaćanje na 2 do 4 rate.</p>
           <div class="ed-hero-actions">
-            <a href="#edukacije" class="btn-primary">Odaberi edukaciju</a>
-            <button type="button" class="btn-secondary" data-book data-course="Nadogradnja">Brzi upit</button>
+            <a href="#edukacije" class="btn-primary">Pogledaj programe</a>
+            <button type="button" class="btn-secondary" data-book data-course="Nadogradnja">Pošalji upit</button>
           </div>
-          <p class="ed-hero-intake">Individualni termini u Osijeku, 1 do 3 dana</p>
+          <dl class="ed-hero-facts">
+            <div><dt>Programi</dt><dd>od 700 €</dd></div>
+            <div><dt>Trajanje</dt><dd>1 do 3 dana</dd></div>
+            <div><dt>Iskustvo</dt><dd>9+ godina</dd></div>
+          </dl>
         </div>
         <div class="ed-hero-visual">
           <img
@@ -104,6 +109,7 @@ const initialCourse = orderedCourses[0];
             data-parallax
             alt="Olga Kovtunets, osnivačica Empire Beauty akademije u Osijeku"
           />
+          <span class="ed-hero-caption">Olga Kovtunets, osnivačica i edukatorica</span>
         </div>
       </div>
     </section>
@@ -111,8 +117,8 @@ const initialCourse = orderedCourses[0];
     <section id="edukacije">
       <div class="wrap">
         <div class="sec-head" data-reveal>
-          <h2 data-editorial-reveal>Četiri programa edukacije</h2>
-          <p>Odaberi redak u indeksu za pregled programa uživo, trajanja, cijene i mogućnosti plaćanja na 2 do 4 rate.</p>
+          <h2 data-editorial-reveal>Četiri programa, jedan standard</h2>
+          <p>Od prvog kapsuliranja do izrade tresseva. Odaberi program i odmah vidi trajanje, cijenu i mjesečnu ratu.</p>
         </div>
 
         <div class="ed-lookbook" data-editorial-lookbook data-reveal>
@@ -274,8 +280,8 @@ const initialCourse = orderedCourses[0];
     <section class="proof-band">
       <div class="wrap">
         <div class="sec-head" data-reveal>
-          <h2 data-editorial-reveal>Iskustva polaznica</h2>
-          <p>Dojmovi majstorica koje su završile edukaciju i danas samostalno rade s klijenticama.</p>
+          <h2 data-editorial-reveal>Riječima polaznica</h2>
+          <p>Majstorice koje su prošle edukaciju i danas samostalno rade s vlastitim klijenticama.</p>
         </div>
         <div class="testi-ed-spread">
           {EMPIRE_DATA.testimonials[0] && (

@@ -1,384 +1,444 @@
 ---
+const concepts = [
+  { idx: 1, route: "/editorial/", name: "Editorial", full: "Warm Limestone Editorial", note: "Journal, Milano", swatch: "ed" },
+  { idx: 2, route: "/obsidian/", name: "Obsidian", full: "Obsidian & Champagne", note: "Večernji atelier", swatch: "ob" },
+  { idx: 3, route: "/rose-quartz/", name: "Rose Quartz", full: "Soft Silk & Rose Quartz", note: "Svileni butik", swatch: "rq" }
+];
 ---
 
 <!doctype html>
 <html lang="hr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Empire Beauty Osijek, Prezentacija redizajna | Derliuk Studio</title>
-  <meta name="description" content="Usporedba tri konceptualna smjera za Empire Beauty / Empire Edukacije u Osijeku." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Empire Beauty Osijek, tri smjera redizajna | Derliuk Studio</title>
+  <meta name="description" content="Tri samostalna dizajnerska smjera za Empire Beauty i Empire Edukacije u Osijeku." />
   <meta name="robots" content="noindex, nofollow" />
   <style>
     :root {
-      --lab-bg: oklch(14% 0.010 40);
-      --lab-bar: oklch(18% 0.012 40);
-      --lab-surface: oklch(24% 0.014 40);
+      --lab-bg: oklch(13% 0.009 45);
+      --lab-bar: oklch(15.5% 0.010 45 / 0.92);
+      --lab-surface: oklch(21% 0.012 45);
+      --lab-thumb: oklch(95% 0.010 78);
+      --lab-thumb-ink: oklch(18% 0.014 45);
       --lab-ink: oklch(95% 0.008 75);
-      --lab-muted: oklch(72% 0.012 65);
-      --lab-border: oklch(30% 0.014 45);
-      --lab-accent: oklch(80% 0.070 76);
-      --lab-accent-ink: oklch(15% 0.015 45);
-      --lab-bar-alpha: oklch(18% 0.012 40 / 0.94);
-      --lab-shadow-sm: oklch(5% 0.01 40 / 0.45);
-      --lab-shadow-lg: oklch(4% 0.01 40 / 0.50);
-      --lab-frame-border: oklch(34% 0.015 45);
+      --lab-muted: oklch(70% 0.012 65);
+      --lab-faint: oklch(52% 0.012 60);
+      --lab-border: color-mix(in oklch, var(--lab-ink) 9%, transparent);
+      --lab-border-strong: color-mix(in oklch, var(--lab-ink) 15%, transparent);
+      --lab-vp-active: color-mix(in oklch, var(--lab-ink) 9%, transparent);
+      --lab-accent: oklch(82% 0.065 78);
+      --lab-shadow: oklch(4% 0.01 40 / 0.55);
       --lab-stage-paper: oklch(96% 0.006 75);
-      --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --lab-bezel: oklch(9% 0.006 45);
+      --lab-stage-glow: oklch(22% 0.020 60 / 0.6);
+      --sw-ed-a: oklch(95% 0.012 78);
+      --sw-ed-b: oklch(36% 0.098 8);
+      --sw-ob-a: oklch(18% 0.014 45);
+      --sw-ob-b: oklch(82% 0.070 78);
+      --sw-rq-a: oklch(93% 0.030 10);
+      --sw-rq-b: oklch(52% 0.120 0);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --bar-h: 52px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
-      padding: 0;
       height: 100%;
-      overflow-x: clip;
+      overflow: clip;
       background: var(--lab-bg);
       color: var(--lab-ink);
       font-family: var(--font-ui);
       font-size: 14px;
-      line-height: 1.4;
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
       font-synthesis: none;
     }
+    button, a { -webkit-tap-highlight-color: transparent; }
     :focus-visible { outline: 2px solid var(--lab-accent); outline-offset: 2px; }
 
     .lab-shell {
+      position: relative;
       display: grid;
-      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-rows: var(--bar-h) minmax(0, 1fr);
       height: 100svh;
+      transition: grid-template-rows 0s;
     }
-    .lab-shell.is-collapsed {
-      grid-template-rows: minmax(0, 1fr);
-    }
+    .lab-shell.is-collapsed { grid-template-rows: 0 minmax(0, 1fr); }
 
+    /* Bar */
     .lab-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 8px 16px;
-      background: var(--lab-bar);
-      border-bottom: 1px solid var(--lab-border);
-      min-height: 58px;
+      position: relative;
       z-index: 50;
-    }
-    .lab-shell.is-collapsed .lab-bar { display: none; }
-
-    .lab-left {
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
-      gap: 14px;
-      min-width: 0;
-      flex: 1 1 auto;
+      gap: 8px;
+      padding: 0 8px 0 8px;
+      padding-top: env(safe-area-inset-top, 0);
+      background: var(--lab-bar);
+      backdrop-filter: blur(18px) saturate(1.2);
+      border-bottom: 1px solid var(--lab-border);
+      overflow: hidden;
     }
-    .studio-mark {
+    .lab-shell.is-collapsed .lab-bar { visibility: hidden; }
+
+    .studio-mark,
+    .lab-right .desk-only { display: none; }
+
+    /* Segmented control */
+    .seg {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      min-width: 0;
+    }
+    .seg-thumb {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc((100% - 6px) / 3);
+      border-radius: 999px;
+      background: var(--lab-thumb);
+      box-shadow: 0 2px 10px var(--lab-shadow);
+      transform: translateX(calc(var(--active, 0) * 100%));
+      transition: transform 340ms var(--ease);
+      will-change: transform;
+    }
+    .seg-btn {
+      position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      color: var(--lab-accent);
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .studio-mark span {
-      color: var(--lab-ink);
-      font-size: 0.9375rem;
-    }
-
-    .concept-tabs {
-      display: flex;
-      align-items: center;
+      justify-content: center;
       gap: 6px;
-      min-width: 0;
-    }
-    .c-tab {
-      min-height: 40px;
-      padding: 6px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--lab-border);
-      background: var(--lab-surface);
+      min-height: 38px;
+      padding: 0 6px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
       color: var(--lab-muted);
-      font-family: inherit;
-      font-size: 0.875rem;
-      font-weight: 500;
+      font: 500 0.8125rem/1 var(--font-ui);
+      letter-spacing: -0.005em;
       white-space: nowrap;
       cursor: pointer;
+      transition: color 220ms var(--ease);
     }
-    .c-tab:hover { color: var(--lab-ink); border-color: var(--lab-muted); }
-    .c-tab[aria-pressed="true"] {
-      background: var(--lab-accent);
-      color: var(--lab-accent-ink);
-      border-color: var(--lab-accent);
-      font-weight: 600;
+    .seg-btn[aria-pressed="true"] { color: var(--lab-thumb-ink); font-weight: 600; }
+    .seg-btn:not([aria-pressed="true"]):hover { color: var(--lab-ink); }
+    .seg-num {
+      font-variant-numeric: tabular-nums;
+      opacity: 0.55;
+      font-weight: 500;
     }
+    .sw {
+      width: 12px;
+      height: 12px;
+      flex: 0 0 12px;
+      border-radius: 999px;
+      box-shadow: inset 0 0 0 1px var(--lab-border-strong);
+    }
+    .sw-ed { background: linear-gradient(135deg, var(--sw-ed-a) 50%, var(--sw-ed-b) 50%); }
+    .sw-ob { background: linear-gradient(135deg, var(--sw-ob-a) 50%, var(--sw-ob-b) 50%); }
+    .sw-rq { background: linear-gradient(135deg, var(--sw-rq-a) 50%, var(--sw-rq-b) 50%); }
+    .seg-sub { display: none; }
 
-    .lab-right {
-      display: flex;
+    .lab-right { display: flex; align-items: center; gap: 6px; }
+
+    .icon-btn,
+    .bar-btn {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      min-width: 40px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--lab-border);
+      background: transparent;
+      color: var(--lab-muted);
+      font: 500 0.8125rem/1 var(--font-ui);
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
     }
+    .icon-btn { padding: 0; width: 40px; }
+    .icon-btn:hover, .bar-btn:hover { color: var(--lab-ink); border-color: var(--lab-border-strong); }
+
     .vp-group {
       display: inline-flex;
       padding: 3px;
-      border-radius: 8px;
-      background: var(--lab-bg);
-      border: 1px solid var(--lab-border);
       gap: 2px;
+      border-radius: 999px;
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
     }
     .vp-btn {
-      min-height: 36px;
-      padding: 4px 10px;
-      border: 0;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--lab-muted);
-      font-family: inherit;
-      font-size: 0.8125rem;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .vp-btn[aria-pressed="true"] { background: var(--lab-surface); color: var(--lab-ink); }
-
-    .bar-btn {
-      min-height: 40px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--lab-border);
-      background: transparent;
-      color: var(--lab-ink);
-      font-family: inherit;
-      font-size: 0.8125rem;
-      font-weight: 500;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .bar-btn:hover { border-color: var(--lab-accent); color: var(--lab-accent); }
-
-    .reopen-fab {
-      position: fixed;
-      bottom: 74px;
-      right: 14px;
-      z-index: 100;
-      min-height: 44px;
-      padding: 8px 16px;
+      gap: 6px;
+      min-height: 32px;
+      padding: 0 12px;
+      border: 0;
       border-radius: 999px;
-      border: 1px solid var(--lab-border);
-      background: var(--lab-bar-alpha);
-      backdrop-filter: blur(8px);
-      color: var(--lab-ink);
-      font-family: inherit;
-      font-size: 0.875rem;
-      font-weight: 600;
+      background: transparent;
+      color: var(--lab-muted);
+      font: 500 0.8125rem/1 var(--font-ui);
       cursor: pointer;
-      box-shadow: 0 8px 24px var(--lab-shadow-sm);
     }
-    @media (min-width: 768px) {
-      .reopen-fab {
-        bottom: 16px;
-      }
-    }
-    .reopen-fab[hidden] { display: none; }
+    .vp-btn[aria-pressed="true"] { background: var(--lab-vp-active); color: var(--lab-ink); }
 
     /* Stage */
     .lab-stage {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      overflow: hidden;
       min-height: 0;
-    }
-    .lab-stage.mode-desktop { padding: 0; }
-
-    .device-frame {
-      width: 392px;
-      height: min(856px, 100%);
-      padding: 0;
-      border-radius: 12px;
-      background: var(--lab-surface);
-      border: 1px solid var(--lab-frame-border);
-      box-shadow: 0 24px 64px var(--lab-shadow-lg);
       overflow: hidden;
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, var(--lab-stage-glow), transparent 70%),
+        var(--lab-bg);
     }
-    .mode-desktop .device-frame {
+    .device {
+      position: relative;
       width: 100%;
       height: 100%;
-      padding: 0;
-      border-radius: 0;
-      border: 0;
-      box-shadow: none;
-      background: transparent;
-    }
-
-    #stageFrame {
-      width: 390px;
-      height: 100%;
-      border: 0;
-      border-radius: 11px;
+      overflow: hidden;
       background: var(--lab-stage-paper);
-      display: block;
     }
-    .mode-desktop #stageFrame {
+    .device iframe {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      border-radius: 0;
+      height: 100%;
+      border: 0;
+      background: var(--lab-stage-paper);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 200ms var(--ease), visibility 0s linear 200ms;
+    }
+    .device iframe.is-active {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 200ms var(--ease), visibility 0s;
     }
 
-      .c-tab .tab-short { display: none; }
-      @media (max-width: 640px) {
-      .studio-mark,
-      .vp-group,
-      .direct-link {
-        display: none;
-      }
-      .c-tab .tab-full { display: none; }
-      .c-tab .tab-short { display: inline; }
+    .reopen-fab {
+      position: fixed;
+      left: 12px;
+      bottom: calc(84px + env(safe-area-inset-bottom, 0));
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 14px 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--lab-border-strong);
+      background: var(--lab-bar);
+      backdrop-filter: blur(14px);
+      color: var(--lab-ink);
+      font: 600 0.8125rem/1 var(--font-ui);
+      cursor: pointer;
+      box-shadow: 0 10px 28px var(--lab-shadow);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 240ms var(--ease), transform 240ms var(--ease);
+    }
+    .lab-shell.is-collapsed ~ .reopen-fab { opacity: 1; transform: none; pointer-events: auto; }
+
+    @media (min-width: 900px) {
+      :root { --bar-h: 64px; }
       .lab-bar {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 6px;
-        padding: 8px 10px;
-        min-height: 50px;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 16px;
+        padding: 0 20px;
       }
-      .concept-tabs {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 5px;
-        width: 100%;
+      .studio-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        color: var(--lab-ink);
       }
-      .c-tab {
-        min-height: 36px;
-        padding: 4px 4px;
-        font-size: 0.75rem;
-        white-space: nowrap;
-      }
-      .bar-btn {
-        min-height: 36px;
-        padding: 4px 10px;
-        font-size: 0.75rem;
-      }
-      .lab-stage { padding: 0; }
-      .device-frame {
-        width: 100%;
-        height: 100%;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
-        background: transparent;
-      }
-      #stageFrame {
-        width: 100%;
-        height: 100%;
-        border-radius: 0;
+      .studio-mark svg { color: var(--lab-accent); flex-shrink: 0; }
+      .studio-mark b { font-weight: 600; font-size: 0.875rem; white-space: nowrap; }
+      .studio-mark span { color: var(--lab-faint); font-size: 0.8125rem; white-space: nowrap; }
+      .seg { width: 600px; }
+      .seg-btn { min-height: 44px; padding: 0 12px; gap: 9px; justify-content: flex-start; }
+      .seg-text { display: grid; gap: 3px; text-align: left; }
+      .seg-sub { display: block; font-size: 0.6875rem; font-weight: 500; opacity: 0.6; letter-spacing: 0.01em; }
+      .lab-right { justify-self: end; }
+      .reopen-fab { bottom: 20px; left: 20px; }
+      .lab-right .desk-only { display: inline-flex; }
+      .lab-stage.mode-mobile { padding: 22px 0; }
+      .lab-stage.mode-mobile .device {
+        width: 390px;
+        height: min(844px, 100%);
+        border-radius: 28px;
+        box-shadow:
+          0 0 0 1px var(--lab-border-strong),
+          0 0 0 9px var(--lab-bezel),
+          0 0 0 10px var(--lab-border),
+          0 40px 90px var(--lab-shadow);
       }
     }
   </style>
 </head>
 <body>
   <div id="labShell" class="lab-shell">
-    <header id="labBar" class="lab-bar">
-      <div class="lab-left">
-        <div class="studio-mark" aria-label="Derliuk Studio">
-          <svg viewBox="0 0 28 28" width="24" height="24" fill="none" aria-hidden="true">
-            <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="1.6" />
-            <path d="M9 8.5H13.8C17.2 8.5 19.5 10.7 19.5 14C19.5 17.3 17.2 19.5 13.8 19.5H9V8.5Z" stroke="currentColor" stroke-width="1.7" />
-          </svg>
-          <span>Derliuk Studio</span>
-        </div>
+    <header class="lab-bar">
+      <div class="studio-mark">
+        <svg viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="7" stroke="currentColor" stroke-width="1.5" />
+          <path d="M9.5 8.5h4.2c3.4 0 5.8 2.2 5.8 5.5s-2.4 5.5-5.8 5.5H9.5v-11Z" stroke="currentColor" stroke-width="1.6" />
+        </svg>
+        <b>Empire Beauty</b>
+        <span>tri smjera redizajna</span>
+      </div>
 
-        <div class="concept-tabs" role="group" aria-label="Odaberi dizajn koncept">
-          <button type="button" class="c-tab" data-route="/editorial" data-idx="1" aria-pressed="true"><span class="tab-full">1. Editorial Luxury</span><span class="tab-short">1. Editorial</span></button>
-          <button type="button" class="c-tab" data-route="/obsidian" data-idx="2" aria-pressed="false"><span class="tab-full">2. Obsidian Atelier</span><span class="tab-short">2. Obsidian</span></button>
-          <button type="button" class="c-tab" data-route="/rose-quartz" data-idx="3" aria-pressed="false"><span class="tab-full">3. Soft Rose Quartz</span><span class="tab-short">3. Rose Quartz</span></button>
-        </div>
+      <div class="seg" role="group" aria-label="Odaberi dizajnerski smjer" style="--active: 0;">
+        <span class="seg-thumb" aria-hidden="true"></span>
+        {concepts.map((c) => (
+          <button type="button" class="seg-btn" data-idx={c.idx} aria-pressed={c.idx === 1 ? "true" : "false"} aria-label={`${c.idx}. ${c.full}`}>
+            <span class={`sw sw-${c.swatch}`} aria-hidden="true"></span>
+            <span class="seg-text">
+              <span><span class="seg-num">{c.idx}.</span> {c.name}</span>
+              <span class="seg-sub">{c.note}</span>
+            </span>
+          </button>
+        ))}
       </div>
 
       <div class="lab-right">
-        <div class="vp-group" role="group" aria-label="Prikaz ekrana">
-          <button type="button" class="vp-btn" data-mode="mobile" aria-pressed="true">Mobile 390px</button>
-          <button type="button" class="vp-btn" data-mode="desktop" aria-pressed="false">Desktop</button>
+        <div class="vp-group desk-only" role="group" aria-label="Prikaz ekrana">
+          <button type="button" class="vp-btn" data-mode="mobile" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5" /></svg>
+            390
+          </button>
+          <button type="button" class="vp-btn" data-mode="desktop" aria-pressed="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" /><path d="M9 20h6" stroke-linecap="round" /></svg>
+            Desktop
+          </button>
         </div>
-        <a id="directOpen" class="bar-btn direct-link" href="/editorial" target="_blank" rel="noopener">Otvori puni tab</a>
-        <button type="button" id="collapseBtn" class="bar-btn">Sakrij traku</button>
+        <a id="directOpen" class="bar-btn desk-only" href="/editorial/" target="_blank" rel="noopener">
+          Otvori zasebno
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+        </a>
+        <button type="button" id="collapseBtn" class="icon-btn" aria-label="Sakrij traku za odabir">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>
+        </button>
       </div>
     </header>
 
-    <main id="labStage" class="lab-stage mode-mobile">
-      <div class="device-frame">
-        <iframe id="stageFrame" src="/editorial" title="Pregled odabranog dizajna Empire Beauty Osijek"></iframe>
+    <main id="labStage" class="lab-stage mode-desktop">
+      <div class="device">
+        {concepts.map((c) => (
+          <iframe
+            class={c.idx === 1 ? "is-active" : ""}
+            data-frame={c.idx}
+            data-src={c.route}
+            src={c.idx === 1 ? c.route : undefined}
+            title={`Empire Beauty Osijek, smjer ${c.idx}: ${c.full}`}
+          ></iframe>
+        ))}
       </div>
     </main>
   </div>
 
-  <button type="button" id="reopenFab" class="reopen-fab" hidden>Prikaži traku</button>
+  <button type="button" id="reopenFab" class="reopen-fab" aria-label="Prikaži traku za odabir smjera" tabindex="-1">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>
+    <span id="fabLabel">Smjer 1 / 3</span>
+  </button>
 
   <script>
-    (function () {
-      const shell = document.getElementById("labShell")!;
-      const stage = document.getElementById("labStage")!;
-      const frame = document.getElementById("stageFrame") as HTMLIFrameElement;
-      const directOpen = document.getElementById("directOpen") as HTMLAnchorElement;
-      const collapseBtn = document.getElementById("collapseBtn")!;
-      const reopenFab = document.getElementById("reopenFab")!;
-      const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>(".c-tab"));
-      const modeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>(".vp-btn"));
+    const shell = document.getElementById("labShell")!;
+    const stage = document.getElementById("labStage")!;
+    const seg = document.querySelector<HTMLElement>(".seg")!;
+    const directOpen = document.getElementById("directOpen") as HTMLAnchorElement;
+    const collapseBtn = document.getElementById("collapseBtn")!;
+    const reopenFab = document.getElementById("reopenFab")!;
+    const fabLabel = document.getElementById("fabLabel")!;
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>(".seg-btn"));
+    const frames = Array.from(document.querySelectorAll<HTMLIFrameElement>("iframe[data-frame]"));
+    const modeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>(".vp-btn"));
 
-      function selectTab(idx: number) {
-        const clamped = Math.min(3, Math.max(1, Number(idx) || 1));
-        const active = tabs[clamped - 1];
-        const route = active?.dataset.route || "/editorial";
-        if (frame.getAttribute("src") !== route) {
-          frame.setAttribute("src", route);
-        }
-        directOpen.setAttribute("href", route);
-        tabs.forEach((b) => {
-          b.setAttribute("aria-pressed", String(Number(b.dataset.idx) === clamped));
-        });
-        if (window.location.hash !== `#${clamped}`) {
-          history.replaceState(null, "", `#${clamped}`);
-        }
-      }
+    const ensureLoaded = (f: HTMLIFrameElement) => {
+      if (!f.getAttribute("src") && f.dataset.src) f.setAttribute("src", f.dataset.src);
+    };
 
-      function setMode(mode: string) {
-        const isDesktop = mode === "desktop";
-        stage.classList.toggle("mode-desktop", isDesktop);
-        stage.classList.toggle("mode-mobile", !isDesktop);
-        modeBtns.forEach((b) => {
-          b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
-        });
-      }
+    // Warm the other two concepts once the first one has painted, so switching is instant.
+    const preloadRest = () => frames.forEach(ensureLoaded);
+    const first = frames[0];
+    first.addEventListener("load", () => {
+      const idle = (window as any).requestIdleCallback || ((cb: () => void) => window.setTimeout(cb, 600));
+      idle(preloadRest);
+    }, { once: true });
 
-      tabs.forEach((btn) => {
-        btn.addEventListener("click", () => selectTab(Number(btn.dataset.idx)));
+    function select(idx: number) {
+      const n = Math.min(3, Math.max(1, idx || 1));
+      seg.style.setProperty("--active", String(n - 1));
+      tabs.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.idx) === n)));
+      frames.forEach((f) => {
+        const on = Number(f.dataset.frame) === n;
+        if (on) ensureLoaded(f);
+        f.classList.toggle("is-active", on);
       });
-      modeBtns.forEach((btn) => {
-        btn.addEventListener("click", () => setMode(btn.dataset.mode || "mobile"));
-      });
-      collapseBtn.addEventListener("click", () => {
-        shell.classList.add("is-collapsed");
-        reopenFab.hidden = false;
-        reopenFab.focus();
-      });
-      reopenFab.addEventListener("click", () => {
-        shell.classList.remove("is-collapsed");
-        reopenFab.hidden = true;
-        collapseBtn.focus();
-      });
+      const route = frames[n - 1].dataset.src || "/editorial/";
+      directOpen.href = route;
+      fabLabel.textContent = `Smjer ${n} / 3`;
+      if (location.hash !== `#${n}`) history.replaceState(null, "", `#${n}`);
+    }
 
-      const initialHash = parseInt(window.location.hash.replace("#", ""), 10);
-      if (initialHash >= 1 && initialHash <= 3) {
-        selectTab(initialHash);
-      }
-    })();
+    function setMode(mode: string) {
+      const desk = mode === "desktop";
+      stage.classList.toggle("mode-desktop", desk);
+      stage.classList.toggle("mode-mobile", !desk);
+      modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+    }
+
+    tabs.forEach((b) => b.addEventListener("click", () => select(Number(b.dataset.idx))));
+    modeBtns.forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode || "desktop")));
+
+    // Swipe between concepts on the bar itself
+    let sx = 0;
+    seg.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    seg.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) < 40) return;
+      const cur = Number(seg.style.getPropertyValue("--active")) + 1;
+      select(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.target as HTMLElement).closest("input, textarea")) return;
+      if (["1", "2", "3"].includes(e.key)) select(Number(e.key));
+    });
+
+    collapseBtn.addEventListener("click", () => {
+      shell.classList.add("is-collapsed");
+      reopenFab.tabIndex = 0;
+      reopenFab.focus({ preventScroll: true });
+    });
+    reopenFab.addEventListener("click", () => {
+      shell.classList.remove("is-collapsed");
+      reopenFab.tabIndex = -1;
+      collapseBtn.focus({ preventScroll: true });
+    });
+
+    const h = parseInt(location.hash.slice(1), 10);
+    if (h >= 1 && h <= 3) select(h);
   </script>
 </body>
 </html>

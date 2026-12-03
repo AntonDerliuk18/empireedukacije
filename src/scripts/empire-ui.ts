@@ -22,6 +22,7 @@ export function initEmpireUI(): void {
   initGalleryAndLightbox();
   initCustomSelects();
   initBookingModal();
+  initRoseSheetDrag();
   initCourseFilters();
   initPathSwitcher();
   initInstallmentCalc();
@@ -282,7 +283,7 @@ function initSignatureScene(): void {
       stage.classList.toggle("is-zoomed", nextZoom);
       zoomBtn.setAttribute("aria-pressed", String(nextZoom));
       if (zoomLabel) {
-        zoomLabel.textContent = nextZoom ? "Vrati prikaz 1×" : "Uvećaj spoj 1.6×";
+        zoomLabel.textContent = nextZoom ? "Vrati prikaz" : "Povećaj spoj";
       }
     });
   }
@@ -756,11 +757,15 @@ function initBookingModal(): void {
 
   let extraNote = "";
   const buildMessage = () => {
-    const ime = nameEl.value.trim() || "zainteresirana polaznica";
+    const ime = nameEl.value.trim();
     const tel = phoneEl.value.trim();
-    const contact = tel ? ` (${tel})` : "";
-    const notePart = extraNote ? ` (${extraNote})` : "";
-    return `Pozdrav Olga! Zovem se ${ime}${contact}. Zanima me: ${courseInput.value}${notePart}. Plan plaćanja: ${payInput.value}. Možete li mi poslati slobodne termine u Osijeku?`;
+    const intro = ime ? `Ja sam ${ime}${tel ? ` (${tel})` : ""}. ` : tel ? `Moj broj je ${tel}. ` : "";
+    const notePart = extraNote ? `, ${extraNote}` : "";
+    const pay = payInput.value.trim();
+    const payPart = pay && pay !== "Po dogovoru" ? ` Plaćanje: ${pay.charAt(0).toLowerCase()}${pay.slice(1)}.` : pay === "Po dogovoru" ? " Plaćanje bih dogovorila naknadno." : "";
+    const course = courseInput.value.trim();
+    const courseText = /^Empire/.test(course) ? course : course.charAt(0).toLowerCase() + course.slice(1);
+    return `Dobar dan, Olga! ${intro}Zanima me ${courseText}${notePart}.${payPart} Možete li mi javiti prve slobodne termine u Osijeku? Hvala!`;
   };
 
   const updatePreview = () => {
@@ -768,17 +773,17 @@ function initBookingModal(): void {
     previewEl.textContent = msg;
     const chan = chanInput.value;
     if (chan === "whatsapp") {
-      if (chanLabelEl) chanLabelEl.textContent = "WhatsApp: Najbrži odgovor";
+      if (chanLabelEl) chanLabelEl.textContent = "WhatsApp, najbrži odgovor";
       sendLink.href = `https://wa.me/${EMPIRE_DATA.whatsappNumber}?text=${encodeURIComponent(msg)}`;
       sendLink.target = "_blank";
       sendLabel.textContent = "Pošalji putem WhatsAppa";
     } else if (chan === "telegram") {
-      if (chanLabelEl) chanLabelEl.textContent = "Telegram: @empire_hair";
+      if (chanLabelEl) chanLabelEl.textContent = "Telegram, @empire_hair";
       sendLink.href = EMPIRE_DATA.telegramUrl;
       sendLink.target = "_blank";
       sendLabel.textContent = "Otvori Telegram";
     } else {
-      if (chanLabelEl) chanLabelEl.textContent = "Poziv: Direktan razgovor";
+      if (chanLabelEl) chanLabelEl.textContent = "Poziv, izravan razgovor";
       sendLink.href = EMPIRE_DATA.phoneHref;
       sendLink.removeAttribute("target");
       sendLabel.textContent = `Nazovi ${EMPIRE_DATA.phoneDisplay}`;
@@ -887,8 +892,8 @@ function initPathSwitcher(): void {
 
   const PATHS: Record<string, { title: string; copy: string; ctaText: string; course: string; jumpText: string; jumpHref: string; img: string; alt: string }> = {
     edukacija: {
-      title: "Postani certificirana majstorica u 1 do 3 dana",
-      copy: "Praktična nastava u Osijeku s plaćanjem na 2 do 4 rate i prvim zaradama većim od 1.000 € mjesečno.",
+      title: "Postani certificirana majstorica za 1 do 3 dana",
+      copy: "Praktična nastava u Osijeku, mentorska podrška nakon tečaja i plaćanje na 2 do 4 rate. Mnoge polaznice već s prvim klijenticama zarađuju više od 1.000 € mjesečno.",
       ctaText: "Prijavi se na edukaciju",
       course: "Profesionalna",
       jumpText: "Izračunaj ratu",
@@ -898,7 +903,7 @@ function initPathSwitcher(): void {
     },
     nadogradnja: {
       title: "Prirodna nadogradnja kose u Osijeku",
-      copy: "Individualan odabir nijansi i neprimjetne keratinske mikro-kapsule koje čuvaju zdravlje tvoje kose.",
+      copy: "Nijansu biramo zajedno, a keratinske mikro-kapsule ostaju neprimjetne i čuvaju zdravlje tvoje prirodne kose.",
       ctaText: "Rezerviraj konzultaciju",
       course: "Nadogradnja",
       jumpText: "Pogledaj radove",
@@ -908,7 +913,7 @@ function initPathSwitcher(): void {
     },
     fransiza: {
       title: "Empire Franšiza za tvoj salon",
-      copy: "Veleprodajni popusti 10% do 20%, besplatna obuka jedne metode, zamjena nijansi i diploma Ambassador Empire.",
+      copy: "Veleprodajni rabat od 10% do 20%, besplatna edukacija jedne metode, zamjena nijansi i diploma Ambassador Empire.",
       ctaText: "Zatraži B2B ponudu",
       course: "Franšiza",
       jumpText: "Uvjeti ugovora",
@@ -967,7 +972,7 @@ function initInstallmentCalc(): void {
     cancelAnimationFrame(rafId);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || isSingle) {
       currentAmount = target;
-      monthlyEl.textContent = isSingle ? formattedTotal : `${target} € / mj.`;
+      monthlyEl.textContent = isSingle ? formattedTotal : `${target}\u00a0€/mj.`;
       return;
     }
     const startVal = currentAmount;
@@ -978,7 +983,7 @@ function initInstallmentCalc(): void {
       const t = Math.min(1, (now - startTime) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
       const val = Math.round(startVal + (target - startVal) * eased);
-      monthlyEl.textContent = `${val} € / mj.`;
+      monthlyEl.textContent = `${val}\u00a0€/mj.`;
       if (t < 1) {
         rafId = requestAnimationFrame(step);
       } else {
@@ -1005,7 +1010,7 @@ function initInstallmentCalc(): void {
           : `${priceEur} €`;
         node.textContent = formatted;
       } else {
-        node.textContent = `${Math.round(priceEur / activeRate)} € / mj.`;
+        node.textContent = `${Math.round(priceEur / activeRate)}\u00a0€/mj.`;
       }
     });
     rqBookBtns.forEach((btn) => btn.setAttribute("data-payment", payAttr));
@@ -1023,7 +1028,7 @@ function initInstallmentCalc(): void {
     }
     if (immediate) {
       currentAmount = perMonth;
-      monthlyEl.textContent = activeRate === 1 ? c.priceFormatted : `${perMonth} € / mj.`;
+      monthlyEl.textContent = activeRate === 1 ? c.priceFormatted : `${perMonth}\u00a0€/mj.`;
     } else {
       animateAmount(perMonth, activeRate === 1, c.priceFormatted);
     }
@@ -1209,8 +1214,8 @@ function initBoutiqueB2BCalc(): void {
 
   const formatEur = (n: number) =>
     n >= 1000
-      ? `${Math.floor(n / 1000)}.${String(n % 1000).padStart(3, "0")} €`
-      : `${n} €`;
+      ? `${Math.floor(n / 1000)}.${String(n % 1000).padStart(3, "0")}\u00a0€`
+      : `${n}\u00a0€`;
 
   const render = (immediate = false) => {
     const savings = Math.round((volume * pct) / 100);
@@ -1218,7 +1223,7 @@ function initBoutiqueB2BCalc(): void {
     const years = pct === 20 ? "2 godine" : "1 godina";
 
     if (rateLabelEl) rateLabelEl.textContent = `${pct}% veleprodajnog rabata`;
-    if (netEl) netEl.textContent = `${formatEur(net)} / god.`;
+    if (netEl) netEl.textContent = `${formatEur(net)}/god.`;
     if (bookBtn) {
       bookBtn.setAttribute(
         "data-note",
@@ -1384,4 +1389,51 @@ function initObsidianTestimonials(): void {
       selectTab(Number(btn.dataset.obTestiBtn || 0));
     });
   });
+}
+
+
+/* Rose 2-step sheet: drag the grabber/header down to dismiss, like a native iOS sheet */
+function initRoseSheetDrag(): void {
+  const dialog = document.querySelector<HTMLDialogElement>("dialog#bookingModal.bm-sheet-rq");
+  const handle = dialog?.querySelector<HTMLElement>(".bm-head");
+  if (!dialog || !handle) return;
+  const mq = window.matchMedia("(max-width: 639px)");
+  let startY = 0;
+  let dy = 0;
+  let dragging = false;
+
+  handle.addEventListener("touchstart", (e) => {
+    if (!mq.matches || (e.target as HTMLElement).closest("button")) return;
+    dragging = true;
+    startY = e.touches[0].clientY;
+    dy = 0;
+    dialog.classList.remove("is-settling");
+    dialog.classList.add("is-dragging");
+  }, { passive: true });
+
+  handle.addEventListener("touchmove", (e) => {
+    if (!dragging) return;
+    dy = Math.max(0, e.touches[0].clientY - startY);
+    dialog.style.transform = `translate3d(0, ${dy}px, 0)`;
+  }, { passive: true });
+
+  const end = () => {
+    if (!dragging) return;
+    dragging = false;
+    dialog.classList.remove("is-dragging");
+    dialog.classList.add("is-settling");
+    if (dy > 110) {
+      dialog.style.transform = "translate3d(0, 100%, 0)";
+      window.setTimeout(() => {
+        dialog.close("close");
+        dialog.style.transform = "";
+        dialog.classList.remove("is-settling");
+      }, 240);
+    } else {
+      dialog.style.transform = "";
+      window.setTimeout(() => dialog.classList.remove("is-settling"), 280);
+    }
+  };
+  handle.addEventListener("touchend", end);
+  handle.addEventListener("touchcancel", end);
 }

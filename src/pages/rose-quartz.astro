@@ -28,7 +28,7 @@ const orderedCourseEntries = [2, 1, 3, 0].map((origIdx) => ({
         <BrandLogo href="#vrh" />
         <nav class="rq-nav" data-scrollspy-nav aria-label="Glavna navigacija">
           <span class="rq-nav-indicator" data-nav-indicator aria-hidden="true"></span>
-          <a href="#kalkulator">Kalkulator</a>
+          <a href="#kalkulator">Rate</a>
           <a href="#edukacije">Programi</a>
           <a href="#radovi">Radovi</a>
           <a href="#o-meni">Olga Kovtunets</a>
@@ -44,7 +44,7 @@ const orderedCourseEntries = [2, 1, 3, 0].map((origIdx) => ({
       </div>
       <div id="mobileDrawer" class="mobile-drawer" hidden>
         <nav aria-label="Mobilna navigacija">
-          <a href="#kalkulator">Kalkulator obročne otplate</a>
+          <a href="#kalkulator">Izračun rate</a>
           <a href="#edukacije">Programi i rate</a>
           <a href="#radovi">Moji radovi</a>
           <a href="#o-meni">Olga Kovtunets</a>
@@ -63,16 +63,16 @@ const orderedCourseEntries = [2, 1, 3, 0].map((origIdx) => ({
       </div>
       <div class="wrap rq-hero-grid">
         <div>
-          <span style="display: inline-block; color: var(--accent); font-weight: 500; margin-bottom: 10px;">Osijek, edukacije i salon</span>
-          <div class="path-switch" role="group" aria-label="Odaberi svoj cilj" data-pill-group>
+          <span class="rq-hero-eyebrow">Studio i akademija, Osijek</span>
+          <div class="path-switch" role="group" aria-label="Što te zanima?" data-pill-group>
             <span class="rq-pill-thumb" data-pill-thumb aria-hidden="true"></span>
-            <button type="button" class="path-btn" data-path="edukacija" aria-pressed="true">Želim edukaciju</button>
-            <button type="button" class="path-btn" data-path="nadogradnja" aria-pressed="false">Želim nadogradnju</button>
+            <button type="button" class="path-btn" data-path="edukacija" aria-pressed="true">Edukacija</button>
+            <button type="button" class="path-btn" data-path="nadogradnja" aria-pressed="false">Nadogradnja</button>
             <button type="button" class="path-btn" data-path="fransiza" aria-pressed="false">Franšiza</button>
           </div>
           <div id="pathTextWrap">
-            <h1 id="pathTitle">Postani certificirana majstorica u 1 do 3 dana</h1>
-            <p id="pathCopy" class="rq-hero-copy">Praktična nastava u Osijeku s plaćanjem na 2 do 4 rate i prvim zaradama većim od 1.000 € mjesečno.</p>
+            <h1 id="pathTitle">Postani certificirana majstorica za 1 do 3 dana</h1>
+            <p id="pathCopy" class="rq-hero-copy">Praktična nastava u Osijeku, mentorska podrška nakon tečaja i plaćanje na 2 do 4 rate. Mnoge polaznice već s prvim klijenticama zarađuju više od 1.000 € mjesečno.</p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
             <button id="pathCta" type="button" class="btn-primary" data-book data-course="Profesionalna">Prijavi se na edukaciju</button>
@@ -99,7 +99,7 @@ const orderedCourseEntries = [2, 1, 3, 0].map((origIdx) => ({
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <h2>Odaberi svoju razinu edukacije</h2>
-          <p>U prvom planu vidiš mjesečnu ratu i jasan program bez skrivenih troškova.</p>
+          <p>Mjesečna rata uvijek je u prvom planu, a program je jasan i bez skrivenih troškova.</p>
         </div>
 
         <div class="cards-grid">
@@ -166,7 +166,7 @@ const orderedCourseEntries = [2, 1, 3, 0].map((origIdx) => ({
           title={EMPIRE_DATA.signature.title}
           subtitle={EMPIRE_DATA.signature.copy}
           ctaCourse="Osnovna"
-          ctaLabel="Prijavi se s 0 iskustva"
+          ctaLabel="Prijavi se bez iskustva"
         />
         <div class="rq-gal-divider" aria-hidden="true"></div>
         <GalleryRose />

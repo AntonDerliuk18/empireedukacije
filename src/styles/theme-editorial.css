@@ -1494,3 +1494,185 @@ dialog#bookingModal.bm-drawer-ed .bm-actions {
 }
 
 .site-footer { background: var(--surface); }
+
+/* ==========================================================================
+   v3 Editorial refinement: masthead hero, numbered sections, mobile ledger
+   ========================================================================== */
+.ed-hero-issue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.ed-issue-rule {
+  flex: 0 0 44px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.ed-hero h1 {
+  font-size: clamp(2.6rem, 6.4vw, 4.6rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+  max-width: 13ch;
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+.ed-hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+.ed-hero-lead {
+  max-width: 40ch;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.ed-hero-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 26px 0 0;
+  border-top: 1px solid var(--ink);
+  max-width: 470px;
+}
+.ed-hero-facts div {
+  padding: 12px 10px 0 0;
+}
+.ed-hero-facts div + div {
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+.ed-hero-facts dt {
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.ed-hero-facts dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Hero portrait: hairline architectural frame + vertical caption */
+.ed-hero-visual {
+  position: relative;
+  overflow: visible;
+  background: transparent;
+  border-radius: 0;
+}
+.ed-hero-visual img {
+  position: relative;
+  z-index: 1;
+  border-radius: 2px;
+}
+.ed-hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 12px -12px -12px 12px;
+  border: 1px solid color-mix(in oklch, var(--accent) 45%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+.ed-hero-caption {
+  position: absolute;
+  z-index: 2;
+  left: 14px;
+  bottom: 14px;
+  padding: 7px 12px;
+  background: color-mix(in oklch, var(--surface) 90%, transparent);
+  backdrop-filter: blur(8px);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+@media (max-width: 899px) {
+  .ed-hero { padding-bottom: 48px; }
+  .ed-hero-grid { gap: 34px; }
+  .ed-hero-visual { margin-right: 12px; aspect-ratio: 4 / 4.2; }
+  .ed-hero-visual img { object-position: 50% 10%; }
+}
+@media (min-width: 900px) {
+  .ed-hero { padding: 56px 0 72px; }
+  .ed-hero-visual { max-height: 600px; aspect-ratio: 4 / 4.7; }
+  .ed-hero-visual::before { inset: 18px -18px -18px 18px; }
+  .ed-hero-caption {
+    left: auto;
+    right: -46px;
+    bottom: 0;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: var(--muted);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 0.6875rem;
+  }
+}
+
+/* Numbered magazine sections */
+.theme-editorial main { counter-reset: edsec; }
+.theme-editorial main > section .sec-head { counter-increment: edsec; }
+.theme-editorial main > section .sec-head::before {
+  content: "N° " counter(edsec, decimal-leading-zero);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+.theme-editorial .sec-head h2 {
+  font-weight: 400;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+/* Lookbook ledger on phones: price moves under the title, no cramped columns */
+@media (max-width: 719px) {
+  .ed-lb-trigger {
+    grid-template-columns: 34px minmax(0, 1fr);
+    grid-template-areas:
+      "num main"
+      ". price";
+    gap: 10px 12px;
+    padding: 20px 14px 18px 12px;
+  }
+  .ed-lb-num { grid-area: num; font-size: 1.35rem; padding-top: 2px; }
+  .ed-lb-main { grid-area: main; }
+  .ed-lb-price-col {
+    grid-area: price;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .ed-lb-price { font-size: 1.6rem; }
+  .ed-lb-name { font-size: 1.35rem; line-height: 1.12; text-wrap: balance; }
+  .ed-lb-mobile-inner { padding-left: 12px; padding-right: 14px; }
+}
+
+.ed-lb-row { transition: background-color 320ms var(--ease-out), border-color 320ms var(--ease-out); }
+.ed-lb-name { letter-spacing: -0.01em; }
+@media (min-width: 900px) {
+  .ed-hero h1 { max-width: 15ch; font-size: clamp(3.4rem, 5.2vw, 4.6rem); }
+  .ed-hero-lead { max-width: 46ch; }
+}
