@@ -2,75 +2,107 @@
 import { EMPIRE_DATA } from "../data/empire";
 
 interface Props {
-  blendDark?: boolean;
-  ctaCourse?: string;
+  title?: string;
+  subtitle?: string;
   ctaLabel?: string;
+  ctaCourse?: string;
+  variant?: "editorial" | "obsidian" | "rose";
+  blendDark?: boolean;
 }
 
 const {
-  blendDark = false,
-  ctaCourse = "Profesionalna",
-  ctaLabel = "Rezerviraj termin ili tečaj"
+  title = EMPIRE_DATA.signature.title,
+  subtitle = EMPIRE_DATA.signature.copy,
+  ctaLabel = "Rezerviraj termin",
+  ctaCourse = "Nadogradnja",
+  variant = "editorial",
+  blendDark = variant === "obsidian",
 } = Astro.props;
 ---
 
-<div class="sig-grid" data-reveal data-signature-scene>
-  <div class={`sig-stage ${blendDark ? "ob-photo-blend" : ""}`} data-loupe-stage>
-    <img
-      src={EMPIRE_DATA.signature.image}
-      width="1400"
-      height="1866"
-      loading="lazy"
-      alt={EMPIRE_DATA.signature.alt}
-      class="sig-photo"
-    />
-    <div
-      class="sig-loupe"
-      data-macro-loupe
-      style={`background-image: url('${EMPIRE_DATA.signature.image}');`}
-      aria-hidden="true"
-    ></div>
-
-    {EMPIRE_DATA.signature.hotspots.map((spot, idx) => (
-      <button
-        type="button"
-        class={`sig-pin ${idx === 0 ? "is-active" : ""}`}
-        style={`left: ${spot.x}%; top: ${spot.y}%;`}
-        data-hotspot-btn={spot.id}
-        aria-pressed={idx === 0 ? "true" : "false"}
-        aria-label={`Prikaži detalj: ${spot.title}`}
-      >
-        <span class="sig-pin-dot" aria-hidden="true"></span>
-        <span class="sig-pin-num" aria-hidden="true">{idx + 1}</span>
-      </button>
-    ))}
+<div class={`sig-wrap sig-${variant}`}>
+  <div class="sec-head" data-reveal>
+    <h2>{title}</h2>
+    <p>{subtitle}</p>
   </div>
 
-  <div class="sig-content">
-    <div class="sec-head" style="margin-bottom: 14px;">
-      <h2>{EMPIRE_DATA.signature.title}</h2>
-      <p>{EMPIRE_DATA.signature.copy}</p>
-    </div>
+  <div class="sig-grid" data-reveal data-signature-scene data-variant={variant}>
+    <div class={`sig-stage ${blendDark ? "ob-photo-blend" : ""}`} data-loupe-stage>
+      <div class="sig-img-frame" data-macro-frame>
+        <img
+          src={EMPIRE_DATA.signature.image}
+          alt={EMPIRE_DATA.signature.alt}
+          width="1200"
+          height="1400"
+          loading="lazy"
+          class="sig-macro-img"
+          data-macro-img
+        />
+        <div
+          class="sig-loupe"
+          data-macro-loupe
+          style={`background-image: url('${EMPIRE_DATA.signature.image}');`}
+          aria-hidden="true"
+        ></div>
+      </div>
 
-    <div class="sig-specs" role="tablist" aria-label="Tehnički detalji mikro-kapsula">
       {EMPIRE_DATA.signature.hotspots.map((spot, idx) => (
         <button
           type="button"
-          class={`sig-spec-btn ${idx === 0 ? "is-active" : ""}`}
-          data-hotspot-spec={spot.id}
+          class={`sig-pin ${idx === 0 ? "is-active" : ""}`}
+          style={`left: ${spot.x}%; top: ${spot.y}%;`}
+          data-hotspot-btn={spot.id}
+          data-x={spot.x}
+          data-y={spot.y}
+          aria-label={spot.title}
           aria-pressed={idx === 0 ? "true" : "false"}
         >
-          <span class="sig-spec-idx">0{idx + 1}</span>
-          <span class="sig-spec-body">
-            <strong>{spot.title}</strong>
-            <span>{spot.desc}</span>
-          </span>
+          <span class="sig-pin-dot"></span>
         </button>
       ))}
+
+      {variant === "rose" && (
+        <button type="button" class="sig-zoom-btn" data-rq-zoom aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5M11 8v6M8 11h6" />
+          </svg>
+          <span data-rq-zoom-label>Uvećaj spoj 1.6×</span>
+        </button>
+      )}
     </div>
 
-    <div style="margin-top: 16px;">
-      <button type="button" class="btn-primary" data-book data-course={ctaCourse}>{ctaLabel}</button>
+    <div class="sig-panel">
+      <div class="sig-spec-list">
+        {EMPIRE_DATA.signature.hotspots.map((spot, idx) => (
+          <button
+            type="button"
+            class={`sig-spec-item ${idx === 0 ? "is-active" : ""}`}
+            data-hotspot-spec={spot.id}
+            data-x={spot.x}
+            data-y={spot.y}
+            aria-pressed={idx === 0 ? "true" : "false"}
+          >
+            <span class="sig-spec-num">{String(idx + 1).padStart(2, "0")}</span>
+            <span class="sig-spec-copy">
+              <strong>{spot.title}</strong>
+              <span class="sig-spec-body">{spot.desc}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div class="sig-cta-row">
+        <button
+          type="button"
+          class={variant === "obsidian" ? "btn-primary ob-sheen" : "btn-primary"}
+          data-magnetic={variant === "obsidian" ? "" : undefined}
+          data-book
+          data-course={ctaCourse}
+        >
+          {ctaLabel}
+        </button>
+      </div>
     </div>
   </div>
 </div>

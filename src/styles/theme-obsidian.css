@@ -1,3 +1,4 @@
+/* Hallmark v2.0.0 | Concept: Obsidian & Champagne Atelier | Pre-emit critique: Moved all gold/obsidian alphas into :root, replaced min-height/width/box-shadow transitions with GPU transform/opacity/filter, added blur-to-sharp depth emergence, interactive Testimonial Stage, centered gold-rail FAQ, and Dark Frosted Modal. */
 :root {
   --bg: oklch(14.5% 0.012 45);
   --surface: oklch(19.5% 0.014 45);
@@ -7,6 +8,22 @@
   --border: oklch(31% 0.016 48);
   --accent: oklch(80% 0.070 76);
   --accent-ink: oklch(15% 0.015 45);
+  --ob-shadow-ink: oklch(6% 0.01 45);
+  --ob-surface-deep: oklch(12.5% 0.012 45);
+  --ob-surface-input: oklch(12% 0.012 45);
+  --ob-surface-card: oklch(15.5% 0.013 45);
+  --ob-glass-tint: oklch(21% 0.014 45);
+  --ob-warm-shadow: oklch(42% 0.055 76);
+  --ob-sheen-light: oklch(98% 0.02 76);
+  --ob-foil-light: oklch(90% 0.068 76);
+  --ob-foil-rim: oklch(92% 0.06 76);
+  --ob-cta-start: oklch(85% 0.072 78);
+  --ob-cta-end: oklch(75% 0.068 74);
+  --ob-vip-bg-1: oklch(23.5% 0.022 56);
+  --ob-vip-bg-2: oklch(16.5% 0.014 45);
+  --ob-vip-bg-3: oklch(21.5% 0.024 68);
+  --ob-thumb-active: oklch(26% 0.020 55);
+  --ob-pill-active: oklch(22% 0.018 52);
   --font-display: "Gloock", Georgia, serif;
   --font-body: "Albert Sans", system-ui, sans-serif;
   --radius-card: 12px;
@@ -19,20 +36,45 @@ body {
   color-scheme: dark;
 }
 
+/* Depth-Emergence Scroll Reveal (blur -> razor sharp) */
+.js .theme-obsidian [data-reveal] {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(16px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out),
+    filter var(--dur-slow) var(--ease-out);
+}
+
+.js .theme-obsidian [data-reveal].is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .theme-obsidian [data-reveal] {
+    filter: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Luxury Fashion House Split Header (Cartier / Celine Symmetry + Centered Monogram) */
 .ob-header {
   position: sticky;
   top: 0;
   z-index: 300;
-  background: oklch(14% 0.012 45 / 0.84);
+  background: color-mix(in oklch, var(--bg) 86%, transparent);
   backdrop-filter: blur(16px);
-  border-bottom: 1px solid oklch(80% 0.070 76 / 0.34);
-  box-shadow: 0 2px 24px oklch(80% 0.070 76 / 0.09);
+  border-bottom: 1px solid color-mix(in oklch, var(--accent) 34%, transparent);
+  box-shadow: 0 2px 24px color-mix(in oklch, var(--accent) 9%, transparent);
   transition: background-color 220ms var(--ease-out);
 }
 
 .ob-header.is-scrolled {
-  background: oklch(12% 0.012 45 / 0.96);
+  background: color-mix(in oklch, var(--ob-surface-input) 96%, transparent);
 }
 
 .ob-split-bar {
@@ -40,17 +82,13 @@ body {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 10px;
-  min-height: 58px;
+  min-height: 60px;
 }
 
 @media (min-width: 1020px) {
   .ob-split-bar {
-    min-height: 70px;
+    min-height: 66px;
     gap: 20px;
-    transition: min-height 220ms var(--ease-out);
-  }
-  .ob-header.is-scrolled .ob-split-bar {
-    min-height: 58px;
   }
 }
 
@@ -97,14 +135,14 @@ body {
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  border: 1px solid oklch(80% 0.070 76 / 0.62);
+  border: 1px solid color-mix(in oklch, var(--accent) 62%, transparent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
   font-size: 0.95rem;
   color: var(--accent);
-  background: oklch(20% 0.016 48);
+  background: var(--surface);
 }
 
 .ob-brand-copy {
@@ -140,7 +178,7 @@ body {
   position: absolute;
   inset: 0;
   transform: translateX(-110%) skewX(-18deg);
-  background: linear-gradient(90deg, transparent, oklch(98% 0.02 76 / 0.42), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--ob-sheen-light) 42%, transparent), transparent);
   transition: transform 520ms var(--ease-out);
   pointer-events: none;
 }
@@ -156,7 +194,7 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-btn);
-  border: 1px solid oklch(80% 0.070 76 / 0.34);
+  border: 1px solid color-mix(in oklch, var(--accent) 34%, transparent);
   background: var(--surface);
   color: var(--ink);
   cursor: pointer;
@@ -174,8 +212,8 @@ body {
   inset: 0;
   z-index: 450;
   background:
-    radial-gradient(circle at 75% 20%, oklch(80% 0.070 76 / 0.16), transparent 58%),
-    oklch(12.5% 0.012 45 / 0.98);
+    radial-gradient(circle at 75% 20%, color-mix(in oklch, var(--accent) 16%, transparent), transparent 58%),
+    color-mix(in oklch, var(--ob-surface-deep) 98%, transparent);
   backdrop-filter: blur(16px);
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -189,14 +227,14 @@ body {
   justify-content: space-between;
   min-height: 48px;
   padding-bottom: 12px;
-  border-bottom: 1px solid oklch(80% 0.070 76 / 0.25);
+  border-bottom: 1px solid color-mix(in oklch, var(--accent) 25%, transparent);
 }
 
 .ob-fs-close {
   width: 42px;
   height: 42px;
   border-radius: var(--radius-btn);
-  border: 1px solid oklch(80% 0.070 76 / 0.34);
+  border: 1px solid color-mix(in oklch, var(--accent) 34%, transparent);
   background: var(--surface);
   color: var(--ink);
   display: inline-flex;
@@ -241,7 +279,7 @@ body {
   .ob-specular::before {
     background: radial-gradient(
       380px circle at var(--mx, 50%) var(--my, 50%),
-      oklch(82% 0.075 76 / 0.16),
+      color-mix(in oklch, var(--accent) 16%, transparent),
       transparent 70%
     );
   }
@@ -264,8 +302,8 @@ body {
   padding: 24px 0 42px;
   border-bottom: 1px solid var(--border);
   background:
-    radial-gradient(ellipse 56% 64% at 84% 26%, oklch(80% 0.070 76 / 0.14), transparent 68%),
-    radial-gradient(ellipse 46% 50% at 14% 78%, oklch(42% 0.055 76 / 0.12), transparent 72%);
+    radial-gradient(ellipse 56% 64% at 84% 26%, color-mix(in oklch, var(--accent) 14%, transparent), transparent 68%),
+    radial-gradient(ellipse 46% 50% at 14% 78%, color-mix(in oklch, var(--ob-warm-shadow) 12%, transparent), transparent 72%);
 }
 
 .ob-hero-grid {
@@ -305,7 +343,7 @@ body {
   position: relative;
   border-radius: var(--radius-card);
   overflow: hidden;
-  border: 1px solid oklch(80% 0.070 76 / 0.28);
+  border: 1px solid color-mix(in oklch, var(--accent) 28%, transparent);
   background: var(--surface);
   aspect-ratio: 4 / 3.6;
 }
@@ -320,9 +358,9 @@ body {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 52% 38%, transparent 44%, oklch(13% 0.012 45 / 0.72) 100%),
-    linear-gradient(180deg, oklch(14% 0.012 45 / 0.18) 0%, transparent 25%, oklch(14% 0.012 45 / 0.65) 100%);
-  box-shadow: inset 0 0 0 1px oklch(80% 0.070 76 / 0.22);
+    radial-gradient(ellipse at 52% 38%, transparent 44%, color-mix(in oklch, var(--ob-surface-deep) 72%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in oklch, var(--bg) 18%, transparent) 0%, transparent 25%, color-mix(in oklch, var(--bg) 65%, transparent) 100%);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--accent) 22%, transparent);
 }
 
 .ob-hero-frame img {
@@ -350,7 +388,7 @@ body {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 34%, transparent 40%, oklch(12% 0.012 45 / 0.78) 100%);
+  background: radial-gradient(ellipse at 50% 34%, transparent 40%, color-mix(in oklch, var(--ob-surface-input) 78%, transparent) 100%);
 }
 
 .ob-photo-blend::after,
@@ -362,13 +400,13 @@ body {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    oklch(14% 0.012 45 / 0.24) 0%,
+    color-mix(in oklch, var(--bg) 24%, transparent) 0%,
     transparent 24%,
-    oklch(19.5% 0.014 45 / 0.18) 56%,
-    oklch(19.5% 0.014 45 / 0.90) 88%,
+    color-mix(in oklch, var(--surface) 18%, transparent) 56%,
+    color-mix(in oklch, var(--surface) 90%, transparent) 88%,
     var(--surface) 100%
   );
-  box-shadow: inset 0 0 0 1px oklch(80% 0.070 76 / 0.18);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--accent) 18%, transparent);
 }
 
 .ob-photo-blend img,
@@ -400,7 +438,7 @@ section { padding: 56px 0; }
   min-height: 44px;
   padding: 8px 18px;
   border-radius: var(--radius-btn);
-  border: 1px solid oklch(80% 0.070 76 / 0.22);
+  border: 1px solid color-mix(in oklch, var(--accent) 22%, transparent);
   background: var(--surface);
   color: var(--ink);
   font-family: inherit;
@@ -438,18 +476,18 @@ section { padding: 56px 0; }
 .atelier-card {
   position: relative;
   background: var(--surface);
-  border: 1px solid oklch(80% 0.070 76 / 0.22);
+  border: 1px solid color-mix(in oklch, var(--accent) 22%, transparent);
   border-radius: var(--radius-card);
   overflow: hidden;
   display: grid;
   grid-template-rows: auto 1fr;
-  box-shadow: 0 18px 44px oklch(8% 0.01 45 / 0.45);
+  box-shadow: 0 18px 44px color-mix(in oklch, var(--ob-shadow-ink) 45%, transparent);
 }
 
 .atelier-card.is-vip {
-  border-color: oklch(80% 0.070 76 / 0.56);
+  border-color: color-mix(in oklch, var(--accent) 56%, transparent);
   background:
-    radial-gradient(circle at 86% 18%, oklch(80% 0.070 76 / 0.10), transparent 55%),
+    radial-gradient(circle at 86% 18%, color-mix(in oklch, var(--accent) 10%, transparent), transparent 55%),
     var(--surface);
 }
 
@@ -472,8 +510,8 @@ section { padding: 56px 0; }
   }
   .atelier-card.is-vip .ob-atelier-photo::after {
     background:
-      linear-gradient(90deg, transparent 58%, oklch(19.5% 0.014 45 / 0.88) 92%, var(--surface) 100%),
-      linear-gradient(180deg, oklch(14% 0.012 45 / 0.22) 0%, transparent 22%, oklch(19.5% 0.014 45 / 0.85) 90%, var(--surface) 100%);
+      linear-gradient(90deg, transparent 58%, color-mix(in oklch, var(--surface) 88%, transparent) 92%, var(--surface) 100%),
+      linear-gradient(180deg, color-mix(in oklch, var(--bg) 22%, transparent) 0%, transparent 22%, color-mix(in oklch, var(--surface) 85%, transparent) 90%, var(--surface) 100%);
   }
 }
 
@@ -504,8 +542,8 @@ section { padding: 56px 0; }
   height: 28px;
   padding: 0 8px;
   border-radius: 999px;
-  border: 1px solid oklch(80% 0.070 76 / 0.42);
-  background: oklch(14% 0.012 45 / 0.78);
+  border: 1px solid color-mix(in oklch, var(--accent) 42%, transparent);
+  background: color-mix(in oklch, var(--bg) 78%, transparent);
   backdrop-filter: blur(8px);
   color: var(--accent);
   font-size: 0.75rem;
@@ -516,9 +554,9 @@ section { padding: 56px 0; }
 .ob-float-price {
   padding: 4px 12px;
   border-radius: 999px;
-  background: oklch(14% 0.012 45 / 0.82);
+  background: color-mix(in oklch, var(--bg) 82%, transparent);
   backdrop-filter: blur(8px);
-  border: 1px solid oklch(80% 0.070 76 / 0.32);
+  border: 1px solid color-mix(in oklch, var(--accent) 32%, transparent);
   color: var(--ink);
   font-family: var(--font-display);
   font-size: 1.05rem;
@@ -592,7 +630,7 @@ section { padding: 56px 0; }
   display: inline-block;
   padding: 3px 10px;
   border-radius: 999px;
-  background: oklch(80% 0.070 76 / 0.16);
+  background: color-mix(in oklch, var(--accent) 16%, transparent);
   color: var(--accent);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -636,7 +674,7 @@ section { padding: 56px 0; }
   width: 44px;
   height: 44px;
   border-radius: 999px;
-  border: 1px solid oklch(80% 0.070 76 / 0.34);
+  border: 1px solid color-mix(in oklch, var(--accent) 34%, transparent);
   background: var(--surface-alt);
   color: var(--ink);
   display: inline-flex;
@@ -665,10 +703,10 @@ section { padding: 56px 0; }
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   background: var(--surface-alt);
-  border: 1px solid oklch(80% 0.070 76 / 0.28);
+  border: 1px solid color-mix(in oklch, var(--accent) 28%, transparent);
   border-radius: var(--radius-card);
   overflow: hidden;
-  box-shadow: 0 22px 54px oklch(8% 0.01 45 / 0.55);
+  box-shadow: 0 22px 54px color-mix(in oklch, var(--ob-shadow-ink) 55%, transparent);
 }
 
 @media (min-width: 900px) {
@@ -708,9 +746,9 @@ section { padding: 56px 0; }
   gap: 8px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: oklch(14% 0.012 45 / 0.84);
+  background: color-mix(in oklch, var(--bg) 84%, transparent);
   backdrop-filter: blur(10px);
-  border: 1px solid oklch(80% 0.070 76 / 0.36);
+  border: 1px solid color-mix(in oklch, var(--accent) 36%, transparent);
   color: var(--ink);
   font-size: 0.875rem;
   font-weight: 500;
@@ -827,7 +865,7 @@ section { padding: 56px 0; }
 
 .ob-thumb-btn[aria-pressed="true"] {
   border-color: var(--accent);
-  background: oklch(26% 0.020 55);
+  background: var(--ob-thumb-active);
   transform: translateY(-2px);
 }
 
@@ -856,114 +894,294 @@ section { padding: 56px 0; }
 
 .ob-band { background: var(--surface); border-block: 1px solid var(--border); }
 
-/* Dark Glass Testimonials */
-.testi-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
-@media (min-width: 820px) { .testi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.glass-card {
-  background: oklch(21% 0.014 45 / 0.72);
-  backdrop-filter: blur(12px);
-  border: 1px solid oklch(80% 0.070 76 / 0.22);
-  border-radius: var(--radius-card);
-  padding: 18px;
+/* Interactive Dark-Glass Testimonial Stage */
+.ob-testi-stage {
   display: grid;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (min-width: 900px) {
+  .ob-testi-stage {
+    grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
+    gap: 28px;
+  }
+}
+
+.ob-testi-tabs {
+  display: grid;
+  gap: 10px;
   align-content: start;
 }
-.glass-card .ob-photo-blend { border-radius: 8px; aspect-ratio: 4 / 4.2; }
-.glass-card .ob-photo-blend img { object-position: 50% 20%; }
-.glass-card blockquote { margin: 0; font-size: 0.9375rem; color: var(--muted); }
-.glass-card cite { font-style: normal; font-weight: 600; color: var(--accent); font-size: 0.9375rem; }
 
-/* Founder Split */
+.ob-testi-tab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 14px 18px;
+  border-radius: var(--radius-card);
+  border: 1px solid color-mix(in oklch, var(--accent) 22%, var(--border));
+  background: color-mix(in oklch, var(--surface) 78%, transparent);
+  color: var(--muted);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms var(--ease-out);
+}
+
+.ob-testi-tab[aria-selected="true"] {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+  color: var(--ink);
+  transform: translateX(4px);
+}
+
+.ob-testi-num {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.ob-testi-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.ob-testi-viewport {
+  border-radius: var(--radius-card);
+  border: 1px solid color-mix(in oklch, var(--accent) 28%, transparent);
+  background: color-mix(in oklch, var(--ob-glass-tint) 78%, transparent);
+  backdrop-filter: blur(14px);
+  padding: clamp(20px, 3vw, 28px);
+}
+
+.ob-testi-slide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+@media (min-width: 640px) {
+  .ob-testi-slide {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 26px;
+  }
+}
+
+.ob-testi-media {
+  border-radius: 10px;
+  aspect-ratio: 4 / 4.8;
+  max-height: 260px;
+}
+
+.ob-testi-media img {
+  object-position: 50% 18%;
+}
+
+.ob-testi-body {
+  display: grid;
+  gap: 12px;
+}
+
+.ob-testi-badge {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.ob-testi-body blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.48rem);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.ob-testi-foot {
+  display: grid;
+  gap: 2px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in oklch, var(--accent) 18%, var(--border));
+}
+
+.ob-testi-foot cite {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ob-testi-foot span {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* Founder Monumental Champagne Stats */
 .founder-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; }
 @media (min-width: 860px) { .founder-wrap { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; } }
 .founder-img { border-radius: var(--radius-card); aspect-ratio: 4 / 4.8; }
 .founder-img img { object-position: 50% 22%; }
 
-.stats {
+.stats,
+.stats-ob-monumental {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  padding-top: 18px;
+  gap: 0;
+  padding-top: 22px;
   margin-top: 18px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid color-mix(in oklch, var(--accent) 26%, var(--border));
 }
-.stats strong {
+
+.stat-ob-item {
+  padding-right: 14px;
+}
+
+.stat-ob-item + .stat-ob-item {
+  padding-left: 16px;
+  border-left: 1px solid color-mix(in oklch, var(--accent) 24%, var(--border));
+}
+
+.stats strong,
+.stats-ob-monumental strong {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
   color: var(--accent);
   display: block;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.stats span { font-size: 0.875rem; color: var(--muted); }
+.stats span,
+.stats-ob-monumental span { display: block; margin-top: 6px; font-size: 0.875rem; color: var(--muted); }
+
+/* Signature Obsidian Recessed Spec Stage */
+.sig-obsidian .sig-stage {
+  border: 1px solid color-mix(in oklch, var(--accent) 28%, transparent);
+}
+
+.sig-obsidian .sig-spec-item {
+  background: var(--ob-surface-card);
+  border-color: color-mix(in oklch, var(--accent) 20%, var(--border));
+}
+
+.sig-obsidian .sig-spec-item.is-active {
+  background: var(--surface-alt);
+  border-color: var(--accent);
+}
+
+/* Centered Narrow Minimal Obsidian FAQ with Vertical Gold Bar */
+.faq-ob-shell {
+  max-width: 820px;
+  margin-inline: auto;
+  display: grid;
+  gap: 28px;
+}
+
+.faq-ob-head {
+  text-align: center;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.faq-ob-head p {
+  max-width: 52ch;
+  color: var(--muted);
+  margin: 0;
+}
+
+.faq-ob-list .faq-item {
+  background: var(--bg);
+  border: 1px solid color-mix(in oklch, var(--accent) 20%, var(--border));
+  border-left: 2px solid transparent;
+}
+
+.faq-ob-list .faq-item.is-open {
+  border-color: color-mix(in oklch, var(--accent) 42%, var(--border));
+  border-left: 3px solid var(--accent);
+  background: var(--surface-alt);
+}
+
+.faq-ob-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid color-mix(in oklch, var(--accent) 22%, var(--border));
+}
+
+.faq-ob-bar strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.faq-ob-bar p {
+  margin: 3px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
 
 /* Obsidian Luxury Champagne Buttons & True Dark Frosted Obsidian Modal */
 .btn-primary {
-  background: linear-gradient(135deg, oklch(85% 0.072 78), oklch(75% 0.068 74));
+  background: linear-gradient(135deg, var(--ob-cta-start), var(--ob-cta-end));
   color: var(--accent-ink);
-  box-shadow: 0 8px 24px oklch(80% 0.070 76 / 0.22);
+  box-shadow: 0 8px 24px color-mix(in oklch, var(--accent) 22%, transparent);
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 12px 30px oklch(80% 0.070 76 / 0.32);
+  transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 1px), 0);
+  box-shadow: 0 12px 30px color-mix(in oklch, var(--accent) 32%, transparent);
 }
 
-dialog#bookingModal {
-  background: oklch(15.5% 0.013 45 / 0.96);
+dialog#bookingModal.bm-modal-ob {
+  background: color-mix(in oklch, var(--ob-surface-card) 96%, transparent);
   backdrop-filter: blur(22px);
-  border: 1px solid oklch(80% 0.070 76 / 0.34);
+  border: 1px solid color-mix(in oklch, var(--accent) 36%, transparent);
   color: var(--ink);
-  box-shadow: 0 28px 72px oklch(5% 0.01 45 / 0.72), 0 0 0 1px oklch(80% 0.070 76 / 0.10);
+  box-shadow: 0 28px 72px color-mix(in oklch, var(--ob-shadow-ink) 74%, transparent);
 }
 
-dialog#bookingModal .bm-head {
-  border-bottom-color: oklch(80% 0.070 76 / 0.18);
+dialog#bookingModal.bm-modal-ob .bm-head {
+  border-bottom-color: color-mix(in oklch, var(--accent) 18%, transparent);
 }
 
-dialog#bookingModal .bm-field input {
-  background: oklch(12% 0.012 45);
-  border-color: oklch(80% 0.070 76 / 0.22);
+dialog#bookingModal.bm-modal-ob .bm-field input {
+  background: var(--ob-surface-input);
+  border-color: color-mix(in oklch, var(--accent) 22%, transparent);
   color: var(--ink);
 }
 
-dialog#bookingModal .bm-field input:focus-visible {
+dialog#bookingModal.bm-modal-ob .bm-field input:focus-visible {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px oklch(80% 0.070 76 / 0.20);
 }
 
-dialog#bookingModal .bm-chan-card,
-dialog#bookingModal .bm-msg-card,
-dialog#bookingModal .bm-pill {
-  background: oklch(13.5% 0.012 45);
-  border-color: oklch(80% 0.070 76 / 0.20);
+dialog#bookingModal.bm-modal-ob .bm-channel-pill,
+dialog#bookingModal.bm-modal-ob .bm-pay-pill {
+  background: var(--ob-surface-input);
+  border-color: color-mix(in oklch, var(--accent) 20%, transparent);
 }
 
-dialog#bookingModal .bm-msg-bubble {
-  background: oklch(19% 0.014 45);
-  border-color: oklch(80% 0.070 76 / 0.22);
-}
-
-dialog#bookingModal .bm-chan-card[aria-pressed="true"] {
-  background: oklch(22% 0.018 52);
+dialog#bookingModal.bm-modal-ob .bm-channel-pill[aria-pressed="true"] {
+  background: var(--ob-pill-active);
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent), 0 8px 20px oklch(80% 0.070 76 / 0.16);
+  color: var(--accent);
 }
 
-dialog#bookingModal .bm-pill[aria-pressed="true"] {
+dialog#bookingModal.bm-modal-ob .bm-pay-pill[aria-pressed="true"] {
   background: var(--accent);
   color: var(--accent-ink);
   border-color: var(--accent);
 }
 
-dialog#bookingModal .bm-msg-status {
-  background: oklch(80% 0.070 76 / 0.14);
-}
-
 /* Exclusive Obsidian Ambassador VIP Franchise + Dark Bento */
 .ob-fr-showcase { display: grid; gap: 28px; }
 .fr-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; }
-.fr-eyebrow { display: inline-block; font-size: 0.875rem; font-weight: 500; color: var(--accent); }
 
 .fr-switch {
   display: inline-grid;
@@ -972,7 +1190,7 @@ dialog#bookingModal .bm-msg-status {
   padding: 4px;
   border-radius: 999px;
   background: var(--surface);
-  border: 1px solid oklch(80% 0.070 76 / 0.28);
+  border: 1px solid color-mix(in oklch, var(--accent) 28%, transparent);
   max-width: 100%;
 }
 
@@ -1009,9 +1227,9 @@ dialog#bookingModal .bm-msg-status {
   align-content: space-between;
   padding: clamp(24px, 3.2vw, 34px);
   border-radius: 16px;
-  background: linear-gradient(135deg, oklch(23.5% 0.022 56), oklch(16.5% 0.014 45) 54%, oklch(21.5% 0.024 68));
-  border: 1px solid oklch(80% 0.070 76 / 0.58);
-  box-shadow: 0 26px 60px oklch(5% 0.01 45 / 0.65);
+  background: linear-gradient(135deg, var(--ob-vip-bg-1), var(--ob-vip-bg-2) 54%, var(--ob-vip-bg-3));
+  border: 1px solid color-mix(in oklch, var(--accent) 58%, transparent);
+  box-shadow: 0 26px 60px color-mix(in oklch, var(--ob-shadow-ink) 65%, transparent);
   overflow: hidden;
   transform-style: preserve-3d;
   transition: transform 180ms var(--ease-out);
@@ -1024,10 +1242,10 @@ dialog#bookingModal .bm-msg-status {
   border-radius: 16px;
   background: radial-gradient(
     280px circle at var(--foil-x, 80%) var(--foil-y, 20%),
-    oklch(90% 0.068 76 / 0.24),
+    color-mix(in oklch, var(--ob-foil-light) 24%, transparent),
     transparent 68%
   );
-  box-shadow: inset 0 1px 0 oklch(92% 0.06 76 / 0.35);
+  box-shadow: inset 0 1px 0 color-mix(in oklch, var(--ob-foil-rim) 35%, transparent);
 }
 
 .ob-vip-head { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
@@ -1035,8 +1253,8 @@ dialog#bookingModal .bm-msg-status {
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  border: 1px solid oklch(80% 0.070 76 / 0.68);
-  background: oklch(15% 0.012 45);
+  border: 1px solid color-mix(in oklch, var(--accent) 68%, transparent);
+  background: var(--ob-surface-card);
   color: var(--accent);
   display: inline-flex;
   align-items: center;
@@ -1045,7 +1263,6 @@ dialog#bookingModal .bm-msg-status {
   font-size: 1.05rem;
 }
 .ob-vip-id { display: grid; gap: 2px; min-width: 0; }
-.ob-vip-kicker { font-size: 0.75rem; color: var(--muted); }
 .ob-vip-title { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.15; }
 .ob-vip-code { margin-left: auto; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
@@ -1067,14 +1284,22 @@ dialog#bookingModal .bm-msg-status {
   gap: 10px;
   padding: 13px 14px;
   border-radius: 11px;
-  background: oklch(13% 0.012 45 / 0.78);
-  border: 1px solid oklch(80% 0.070 76 / 0.22);
+  background: color-mix(in oklch, var(--ob-surface-deep) 78%, transparent);
+  border: 1px solid color-mix(in oklch, var(--accent) 22%, transparent);
 }
 .ob-vip-ledger span { display: block; font-size: 0.75rem; color: var(--muted); }
 .ob-vip-ledger strong { display: block; font-size: 0.9375rem; font-variant-numeric: tabular-nums; margin-top: 2px; }
 
 .fr-progress-track { height: 4px; border-radius: 999px; background: var(--border); overflow: hidden; }
-.fr-progress-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 320ms var(--ease-out); }
+.fr-progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(1);
+  transition: transform 320ms var(--ease-out);
+}
 
 .ob-vip-foot {
   display: flex;
@@ -1099,7 +1324,7 @@ dialog#bookingModal .bm-msg-status {
   padding: 18px;
   border-radius: var(--radius-card);
   background: var(--surface);
-  border: 1px solid oklch(80% 0.070 76 / 0.22);
+  border: 1px solid color-mix(in oklch, var(--accent) 22%, transparent);
   display: grid;
   gap: 8px;
   align-content: start;
@@ -1108,7 +1333,7 @@ dialog#bookingModal .bm-msg-status {
   width: 36px;
   height: 36px;
   border-radius: 9px;
-  background: oklch(80% 0.070 76 / 0.14);
+  background: color-mix(in oklch, var(--accent) 14%, transparent);
   color: var(--accent);
   display: inline-flex;
   align-items: center;

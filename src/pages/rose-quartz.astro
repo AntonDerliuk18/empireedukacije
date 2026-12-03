@@ -17,7 +17,8 @@ const orderedCourseEntries = [2, 1, 3, 0].map((origIdx) => ({
 ---
 
 <ConceptLayout
-  title="Empire Beauty Osijek — Soft Silk & Rose Quartz"
+  variant="rose"
+  title="Empire Beauty Osijek, Soft Silk & Rose Quartz"
   description="Edukacije za nadogradnju kose u Osijeku s obročnim plaćanjem na 2 do 4 rate i podrškom nakon certifikata."
   fontHref="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Onest:wght@400;500;600&display=swap"
 >
@@ -113,7 +114,7 @@ const orderedCourseEntries = [2, 1, 3, 0].map((origIdx) => ({
                   alt={c.title}
                   style={`object-position: ${c.imagePosition};`}
                 />
-                <span class="rq-card-pill">{c.badge || c.levelLabel} · {c.durationShort}</span>
+                <span class="rq-card-pill">{c.badge || c.levelLabel}, {c.durationShort}</span>
               </div>
               <div class="card-body">
                 <div>
@@ -121,7 +122,7 @@ const orderedCourseEntries = [2, 1, 3, 0].map((origIdx) => ({
                     <span class="card-tag">{c.levelLabel}</span>
                     <span class="card-monthly" data-rq-live-price data-price-eur={c.priceEur}>{c.monthlyFrom}</span>
                   </div>
-                  <div class="card-total" style="margin-top: 4px;">Ukupno {c.priceFormatted} · {c.installmentNote}</div>
+                  <div class="card-total" style="margin-top: 4px;">Ukupno {c.priceFormatted}, {c.installmentNote}</div>
                   <h3 style="margin-top: 8px;">{c.title}</h3>
                   <p style="margin-top: 8px;">{c.summary}</p>
                 </div>
@@ -160,7 +161,13 @@ const orderedCourseEntries = [2, 1, 3, 0].map((origIdx) => ({
 
     <section id="radovi" class="well-band">
       <div class="wrap">
-        <SignatureCapsules ctaCourse="Osnovna" ctaLabel="Prijavi se s 0 iskustva" />
+        <SignatureCapsules
+          variant="rose"
+          title={EMPIRE_DATA.signature.title}
+          subtitle={EMPIRE_DATA.signature.copy}
+          ctaCourse="Osnovna"
+          ctaLabel="Prijavi se s 0 iskustva"
+        />
         <div class="rq-gal-divider" aria-hidden="true"></div>
         <GalleryRose />
       </div>
@@ -170,8 +177,13 @@ const orderedCourseEntries = [2, 1, 3, 0].map((origIdx) => ({
       <div class="wrap">
         <div class="founder-row">
           <img src="/assets/web/founder-olga.webp" width="1400" height="2100" loading="lazy" alt="Olga Kovtunets, osnivačica akademije" data-reveal />
-          <div style="display: grid; gap: 14px;" data-reveal style="--stagger: 1;">
+          <div style="display: grid; gap: 16px; --stagger: 1;" data-reveal>
             <h2 style="font-size: clamp(1.85rem, 4vw, 2.9rem); line-height: 1.08;">Mentorica {EMPIRE_DATA.founder.name}</h2>
+            <div class="rq-journey-row" aria-label="Međunarodno iskustvo mentorice">
+              <span class="rq-journey-pill">Varšava</span>
+              <span class="rq-journey-pill">Kijev</span>
+              <span class="rq-journey-pill">Osijek</span>
+            </div>
             {EMPIRE_DATA.founder.bioParagraphs.map((p) => <p style="color: var(--muted);">{p}</p>)}
             <div class="stat-strip">
               {EMPIRE_DATA.founder.stats.map((s) => (
@@ -184,12 +196,17 @@ const orderedCourseEntries = [2, 1, 3, 0].map((origIdx) => ({
           </div>
         </div>
 
-        <div class="reviews">
+        <div class="reviews reviews-rq">
           {EMPIRE_DATA.testimonials.map((t, idx) => (
-            <article class="rev-card" data-reveal data-glow-card style={`--stagger: ${idx};`}>
-              <img src={t.image} width="800" height="1067" loading="lazy" alt={`Polaznica ${t.name}`} />
+            <article class="rev-card rev-card-rq" data-reveal data-glow-card style={`--stagger: ${idx};`}>
+              <div class="rev-rq-head">
+                <img src={t.image} width="96" height="96" loading="lazy" alt={`Polaznica ${t.name}`} class="rev-rq-avatar" />
+                <div>
+                  <cite>{t.name}</cite>
+                  <span class="rev-rq-role">Polaznica iz Osijeka</span>
+                </div>
+              </div>
               <blockquote>„{t.quote}“</blockquote>
-              <cite>{t.name}</cite>
             </article>
           ))}
         </div>
@@ -204,7 +221,7 @@ const orderedCourseEntries = [2, 1, 3, 0].map((origIdx) => ({
 
     <section id="faq">
       <div class="wrap">
-        <FaqSection />
+        <FaqSection variant="rose" />
       </div>
     </section>
   </main>

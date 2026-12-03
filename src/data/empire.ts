@@ -248,7 +248,7 @@ export const EMPIRE_DATA = {
       summary: "Za frizere, stručnjake i tvrtke koje žele izrađivati personalizirane tresseve i repove od prirodne kose za klijente, kazalište, film i TV.",
       outcome: "Samostalna izrada, prodaja ili iznajmljivanje gotovih proizvoda od kose. Nova kosa kupuje se zasebno.",
       roiClients: 4,
-      steps: ["1. dan Teorija", "2–3. dan Izrada", "Certifikat i 3 mj. podrške"],
+      steps: ["1. dan Teorija", "2. i 3. dan Izrada", "Certifikat i 3 mj. podrške"],
       highlights: [
         "Rad sa strojem za tresseve i sheme profesionalnog pletenja",
         "Izrada personaliziranih repova i umetaka po mjeri klijenta",
@@ -396,7 +396,7 @@ export const EMPIRE_DATA = {
       {
         id: "1y",
         label: "Ugovor 1 godina (10%)",
-        shortLabel: "1 godina · 10%",
+        shortLabel: "1 godina (10%)",
         discountPct: 10,
         discountText: "10% popusta",
         savingsEur: 500,
@@ -409,7 +409,7 @@ export const EMPIRE_DATA = {
       {
         id: "2y",
         label: "Ugovor 2 godine (20%)",
-        shortLabel: "2 godine · 20%",
+        shortLabel: "2 godine (20%)",
         discountPct: 20,
         discountText: "20% popusta",
         savingsEur: 1000,

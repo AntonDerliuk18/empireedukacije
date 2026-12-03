@@ -1,0 +1,144 @@
+---
+import { EMPIRE_DATA } from "../data/empire";
+import CustomSelect from "./CustomSelect.astro";
+
+const paymentOptions = ["Jednokratno", "Na 2 rate", "Na 3 rate", "Na 4 rate", "Po dogovoru"];
+---
+
+<dialog id="bookingModal" closedby="any" aria-labelledby="bookingModalTitle" class="bm-dialog bm-sheet-rq">
+  <div class="bm-rq-frame">
+    <header class="bm-head">
+      <div class="bm-title-stack">
+        <p class="bm-loc">Studio i akademija, Osijek</p>
+        <h2 id="bookingModalTitle">Brza prijava u 2 koraka</h2>
+        <p class="bm-sub">Odaberite program i dogovorite termin bez čekanja.</p>
+      </div>
+      <button type="button" id="ebCloseModal" class="bm-close" aria-label="Zatvori prijavu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6l-12 12" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="bm-rq-steps" role="tablist" aria-label="Koraci prijave">
+      <button type="button" class="bm-rq-step" data-bm-step="1" aria-selected="true">
+        <span>1. Program i rate</span>
+      </button>
+      <button type="button" class="bm-rq-step" data-bm-step="2" aria-selected="false">
+        <span>2. Kontakt i slanje</span>
+      </button>
+    </div>
+
+    <div class="bm-body">
+      <div class="bm-rq-panel" data-bm-panel="1">
+        <div class="bm-section">
+          <CustomSelect
+            id="bmCourse"
+            name="course"
+            label="Odabrani program ili usluga"
+            options={EMPIRE_DATA.bookingOptions}
+          />
+        </div>
+
+        <div class="bm-section">
+          <span class="bm-label" id="bmPayLabel">Način plaćanja</span>
+          <input type="hidden" id="bmPayment" name="payment" value="Jednokratno" />
+          <div class="bm-chip-group" role="group" aria-labelledby="bmPayLabel">
+            {paymentOptions.map((opt, idx) => (
+              <button
+                type="button"
+                class="bm-pay-pill"
+                data-bm-pay={opt}
+                aria-pressed={idx === 0 ? "true" : "false"}
+              >
+                {opt}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="bm-rq-nav">
+          <button type="button" class="btn-primary bm-submit" data-bm-next>
+            <span>Dalje na kontakt</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="bm-rq-panel" data-bm-panel="2" hidden>
+        <div class="bm-rq-summary-row">
+          <span id="bmStep1Summary" class="bm-rq-summary-copy">Osnovna edukacija za kapsulatore, Jednokratno</span>
+          <button type="button" class="bm-rq-edit" data-bm-back>Promijeni</button>
+        </div>
+
+        <div class="bm-section">
+          <span class="bm-label" id="bmChanLabel">Preferirani kanal javljanja</span>
+          <input type="hidden" id="bmChannel" name="channel" value="whatsapp" />
+          <div class="bm-channel-grid" role="group" aria-labelledby="bmChanLabel">
+            <button type="button" class="bm-channel-pill" data-bm-channel="whatsapp" aria-pressed="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z" />
+              </svg>
+              <span>WhatsApp</span>
+            </button>
+            <button type="button" class="bm-channel-pill" data-bm-channel="telegram" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m21.5 4.5-18 7 6.2 2.2 2.3 5.8 3.2-3.4 4.3 3.2 2-14.8Z" />
+              </svg>
+              <span>Telegram</span>
+            </button>
+            <button type="button" class="bm-channel-pill" data-bm-channel="tel" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
+              </svg>
+              <span>Poziv</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bm-row-2">
+          <label class="bm-field">
+            <span>Vaše ime</span>
+            <input id="bmName" type="text" placeholder="npr. Ana Kovač" autocomplete="name" />
+          </label>
+          <label class="bm-field">
+            <span>Telefon ili WhatsApp</span>
+            <input id="bmPhone" type="tel" placeholder="+385 9..." autocomplete="tel" />
+          </label>
+        </div>
+
+        <div class="bm-msg-flat">
+          <div class="bm-msg-head">
+            <strong>Empire Beauty, Osijek</strong>
+            <span id="bmNotifChannel">WhatsApp: Najbrži odgovor</span>
+          </div>
+          <p id="bookingPreviewText" class="bm-preview-copy"></p>
+        </div>
+
+        <div class="bm-actions">
+          <a
+            id="bmSendLink"
+            class="btn-primary bm-submit"
+            href={EMPIRE_DATA.whatsappUrl}
+            target="_blank"
+            rel="noopener"
+          >
+            <span id="bmSendText">Pošalji putem WhatsAppa</span>
+          </a>
+          <button type="button" id="bmCopyBtn" class="btn-secondary bm-copy">
+            <svg id="bmCopyIcon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <svg id="bmCopiedIcon" hidden viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="bmCopyLabel">Kopiraj poruku</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>

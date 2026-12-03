@@ -18,7 +18,8 @@ const initialCourse = orderedCourses[0];
 ---
 
 <ConceptLayout
-  title="Empire Beauty Osijek — Warm Limestone Editorial"
+  variant="editorial"
+  title="Empire Beauty Osijek, Warm Limestone Editorial"
   description="Profesionalne edukacije za nadogradnju kose u Osijeku pod vodstvom Olge Kovtunets."
   fontHref="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap"
 >
@@ -72,11 +73,12 @@ const initialCourse = orderedCourses[0];
       <a href="#kontakti" style="--i: 5;"><span>06</span>Lokacija i kontakti</a>
     </nav>
     <div class="wrap ed-fs-foot">
-      <span>{EMPIRE_DATA.address} · {EMPIRE_DATA.phoneDisplay}</span>
+      <span>{EMPIRE_DATA.address}, {EMPIRE_DATA.phoneDisplay}</span>
       <button type="button" class="btn-primary" data-book>Pošalji upit</button>
     </div>
   </div>
 
+  <div class="ed-scroll-progress" data-ed-scroll-progress aria-hidden="true"></div>
   <main id="vrh">
     <section class="ed-hero" data-hero>
       <div class="wrap ed-hero-grid">
@@ -91,6 +93,7 @@ const initialCourse = orderedCourses[0];
             <a href="#edukacije" class="btn-primary">Odaberi edukaciju</a>
             <button type="button" class="btn-secondary" data-book data-course="Nadogradnja">Brzi upit</button>
           </div>
+          <p class="ed-hero-intake">Individualni termini u Osijeku, 1 do 3 dana</p>
         </div>
         <div class="ed-hero-visual">
           <img
@@ -108,7 +111,6 @@ const initialCourse = orderedCourses[0];
     <section id="edukacije">
       <div class="wrap">
         <div class="sec-head" data-reveal>
-          <span class="ed-sec-eyebrow">Akademija i programi</span>
           <h2 data-editorial-reveal>Četiri programa edukacije</h2>
           <p>Odaberi redak u indeksu za pregled programa uživo, trajanja, cijene i mogućnosti plaćanja na 2 do 4 rate.</p>
         </div>
@@ -138,7 +140,7 @@ const initialCourse = orderedCourses[0];
                         {c.badge && <span class="ed-lb-badge">{c.badge}</span>}
                       </span>
                       <strong class="ed-lb-name">{c.title}</strong>
-                      <span class="ed-lb-meta">{c.duration} · {c.support}</span>
+                      <span class="ed-lb-meta">{c.duration}, {c.support}</span>
                     </span>
                     <span class="ed-lb-price-col">
                       <strong class="ed-lb-price">{c.priceFormatted}</strong>
@@ -195,7 +197,7 @@ const initialCourse = orderedCourses[0];
                   alt={initialCourse.title}
                   style={`object-position: ${initialCourse.imagePosition};`}
                 />
-                <span id="edLbCaption" class="ed-lb-caption">01 / 04 · {initialCourse.duration}</span>
+                <span id="edLbCaption" class="ed-lb-caption">01 / 04, {initialCourse.duration}</span>
               </div>
 
               <div class="ed-lb-stage-body">
@@ -236,7 +238,11 @@ const initialCourse = orderedCourses[0];
 
     <section id="radovi" class="proof-band">
       <div class="wrap">
-        <SignatureCapsules />
+        <SignatureCapsules
+          variant="editorial"
+          title={EMPIRE_DATA.signature.title}
+          subtitle={EMPIRE_DATA.signature.copy}
+        />
         <div class="ed-gal-divider" aria-hidden="true"></div>
         <GalleryEditorial />
       </div>
@@ -251,11 +257,11 @@ const initialCourse = orderedCourses[0];
           <div class="sec-head" style="margin-bottom: 4px;">
             <h2 data-editorial-reveal>{EMPIRE_DATA.founder.name}</h2>
           </div>
+          <blockquote class="founder-quote founder-quote-xl">{EMPIRE_DATA.founder.quote}</blockquote>
           {EMPIRE_DATA.founder.bioParagraphs.map((p) => <p>{p}</p>)}
-          <blockquote class="founder-quote">{EMPIRE_DATA.founder.quote}</blockquote>
-          <div class="stats-row">
+          <div class="stats-row stats-row-ed">
             {EMPIRE_DATA.founder.stats.map((s) => (
-              <div>
+              <div class="stat-ed-cell">
                 <div class="stat-num" data-count={s.num} data-suffix={s.suffix}>{s.value}</div>
                 <div class="stat-label">{s.label}</div>
               </div>
@@ -268,17 +274,46 @@ const initialCourse = orderedCourses[0];
     <section class="proof-band">
       <div class="wrap">
         <div class="sec-head" data-reveal>
-          <h2>Iskustva polaznica</h2>
+          <h2 data-editorial-reveal>Iskustva polaznica</h2>
           <p>Dojmovi majstorica koje su završile edukaciju i danas samostalno rade s klijenticama.</p>
         </div>
-        <div class="testi-grid">
-          {EMPIRE_DATA.testimonials.map((t, idx) => (
-            <article class="testi-card" data-reveal data-glow-card style={`--stagger: ${idx};`}>
-              <img src={t.image} width="800" height="1067" loading="lazy" alt={`Polaznica ${t.name} s certifikatom`} />
-              <blockquote>„{t.quote}“</blockquote>
-              <cite>{t.name}</cite>
+        <div class="testi-ed-spread">
+          {EMPIRE_DATA.testimonials[0] && (
+            <article class="testi-ed-lead" data-reveal>
+              <div class="testi-ed-lead-media" data-curtain>
+                <img
+                  src={EMPIRE_DATA.testimonials[0].image}
+                  width="800"
+                  height="1067"
+                  loading="lazy"
+                  alt={`Polaznica ${EMPIRE_DATA.testimonials[0].name} s certifikatom`}
+                />
+              </div>
+              <div class="testi-ed-lead-body">
+                <span class="testi-ed-index">01 / Priča iz studija</span>
+                <blockquote>„{EMPIRE_DATA.testimonials[0].quote}“</blockquote>
+                <cite>{EMPIRE_DATA.testimonials[0].name}</cite>
+              </div>
             </article>
-          ))}
+          )}
+          <div class="testi-ed-stack">
+            {EMPIRE_DATA.testimonials.slice(1).map((t, idx) => (
+              <article class="testi-ed-item" data-reveal style={`--stagger: ${idx + 1};`}>
+                <img
+                  src={t.image}
+                  width="800"
+                  height="1067"
+                  loading="lazy"
+                  alt={`Polaznica ${t.name} s certifikatom`}
+                />
+                <div class="testi-ed-item-copy">
+                  <span class="testi-ed-index">{`0${idx + 2}`}</span>
+                  <blockquote>„{t.quote}“</blockquote>
+                  <cite>{t.name}</cite>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -291,7 +326,7 @@ const initialCourse = orderedCourses[0];
 
     <section id="faq">
       <div class="wrap">
-        <FaqSection />
+        <FaqSection variant="editorial" />
       </div>
     </section>
   </main>

@@ -1,3 +1,4 @@
+/* Hallmark v2.0.0 | Concept: Warm Limestone Editorial | Pre-emit critique: Moved all palette/overlay/shadow literals to :root tokens, removed min-height/box-shadow transitions, added 4px architectural ink-wipe CTA, right slide-over drawer, asymmetric 1+2 spread, and hairline FAQ ledger. */
 :root {
   --bg: oklch(96.5% 0.009 78);
   --bg-warm: oklch(93.5% 0.012 75);
@@ -10,11 +11,33 @@
   --dark-band: oklch(20% 0.022 25);
   --dark-ink: oklch(95% 0.008 75);
   --dark-muted: oklch(76% 0.012 70);
+  --ed-shadow-ink: oklch(20% 0.018 40);
+  --ed-hero-glow: oklch(91% 0.024 38);
+  --ed-overlay-dark: oklch(16% 0.015 30);
+  --ed-overlay-deep: oklch(14% 0.015 30);
+  --ed-overlay-tech: oklch(88% 0.03 55);
+  --ed-overlay-sub: oklch(90% 0.01 70);
+  --ed-cta-start: oklch(37% 0.102 8);
+  --ed-cta-end: oklch(28% 0.092 8);
+  --ed-modal-bg: oklch(98.2% 0.006 78);
   --font-display: "EB Garamond", Georgia, serif;
   --font-body: "Hanken Grotesk", system-ui, sans-serif;
-  --radius-card: 10px;
-  --radius-btn: 6px;
+  --radius-card: 6px;
+  --radius-btn: 4px;
   --container: 1320px;
+}
+
+.ed-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 410;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
 }
 
 /* High-Fashion Editorial Masthead with Reading Progress Line & Fullscreen Serif Drawer */
@@ -22,15 +45,15 @@
   position: sticky;
   top: 0;
   z-index: 300;
-  background: oklch(96.5% 0.009 78 / 0.86);
+  background: color-mix(in oklch, var(--bg) 88%, transparent);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
-  transition: background-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+  transition: background-color 220ms var(--ease-out);
 }
 
 .ed-header.is-scrolled {
-  background: oklch(98% 0.006 78 / 0.96);
-  box-shadow: 0 8px 26px oklch(20% 0.015 42 / 0.06);
+  background: color-mix(in oklch, var(--surface) 96%, transparent);
+  box-shadow: 0 8px 26px color-mix(in oklch, var(--ed-shadow-ink) 6%, transparent);
 }
 
 .ed-header-inner {
@@ -38,7 +61,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 56px;
+  min-height: 58px;
 }
 
 @media (min-width: 960px) {
@@ -46,11 +69,7 @@
     display: grid;
     grid-template-columns: auto 1fr auto;
     gap: 24px;
-    min-height: 68px;
-    transition: min-height 220ms var(--ease-out);
-  }
-  .ed-header.is-scrolled .ed-header-inner {
-    min-height: 58px;
+    min-height: 64px;
   }
 }
 
@@ -183,7 +202,7 @@
   position: fixed;
   inset: 0;
   z-index: 450;
-  background: oklch(97% 0.008 78);
+  background: color-mix(in oklch, var(--surface) 97%, var(--bg));
   display: grid;
   grid-template-rows: auto 1fr auto;
   padding-block: 10px 24px;
@@ -297,9 +316,9 @@
 .ed-hero {
   position: relative;
   overflow: hidden;
-  padding: 20px 0 40px;
+  padding: 20px 0 36px;
   border-bottom: 1px solid var(--border);
-  background: radial-gradient(ellipse 68% 60% at 82% 28%, oklch(91% 0.024 38 / 0.65), transparent 72%);
+  background: radial-gradient(ellipse 68% 60% at 82% 28%, color-mix(in oklch, var(--ed-hero-glow) 65%, transparent), transparent 72%);
 }
 
 .ed-hero-grid {
@@ -310,7 +329,7 @@
 }
 
 @media (min-width: 900px) {
-  .ed-hero { padding: 44px 0 60px; }
+  .ed-hero { padding: 34px 0 48px; }
   .ed-hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); gap: 52px; }
 }
 
@@ -321,26 +340,35 @@
   font-size: 0.9375rem;
   color: var(--accent);
   font-weight: 500;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .ed-hero h1 {
-  font-size: clamp(2.15rem, 6vw, 4.15rem);
+  font-size: clamp(2.15rem, 5.4vw, 3.85rem);
   font-weight: 500;
   line-height: 1.03;
   letter-spacing: -0.02em;
   max-width: 15ch;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .ed-hero-lead {
-  font-size: clamp(1rem, 2.2vw, 1.1875rem);
+  font-size: clamp(1rem, 2.2vw, 1.125rem);
   color: var(--muted);
   max-width: 44ch;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .ed-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.ed-hero-intake {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  max-width: 42ch;
+}
 
 .ed-hero-visual {
   border-radius: var(--radius-card);
@@ -350,7 +378,7 @@
 }
 
 @media (min-width: 900px) {
-  .ed-hero-visual { aspect-ratio: 4 / 4.7; max-height: 610px; }
+  .ed-hero-visual { aspect-ratio: 4 / 4.4; max-height: 550px; }
 }
 
 .ed-hero-visual img {
@@ -408,7 +436,7 @@ section { padding: 56px 0; }
 
 .ed-lb-row.is-flagship {
   border-left: 3px solid var(--accent);
-  background: linear-gradient(90deg, oklch(34% 0.098 8 / 0.045), transparent 65%);
+  background: linear-gradient(90deg, color-mix(in oklch, var(--accent) 5%, transparent), transparent 65%);
 }
 
 .ed-lb-row.is-active {
@@ -605,7 +633,7 @@ section { padding: 56px 0; }
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   overflow: hidden;
-  box-shadow: 0 20px 50px oklch(20% 0.02 35 / 0.08);
+  box-shadow: 0 20px 50px color-mix(in oklch, var(--ed-shadow-ink) 8%, transparent);
 }
 
 .ed-lb-photo {
@@ -635,7 +663,7 @@ section { padding: 56px 0; }
   bottom: 14px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: oklch(98% 0.008 75 / 0.9);
+  background: color-mix(in oklch, var(--surface) 90%, transparent);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   color: var(--ink);
@@ -832,7 +860,7 @@ section { padding: 56px 0; }
   aspect-ratio: 4 / 4.5;
   cursor: pointer;
   text-align: left;
-  color: oklch(97% 0.008 75);
+  color: var(--accent-ink);
 }
 
 .ed-bento-tile img {
@@ -850,7 +878,7 @@ section { padding: 56px 0; }
   position: absolute;
   inset: auto 0 0;
   padding: 36px 14px 12px;
-  background: linear-gradient(180deg, transparent, oklch(16% 0.015 30 / 0.84) 68%, oklch(14% 0.015 30 / 0.94));
+  background: linear-gradient(180deg, transparent, color-mix(in oklch, var(--ed-overlay-dark) 84%, transparent) 68%, color-mix(in oklch, var(--ed-overlay-deep) 94%, transparent));
   display: grid;
   gap: 2px;
   transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
@@ -870,7 +898,7 @@ section { padding: 56px 0; }
 
 .ed-bento-tech {
   font-size: 0.75rem;
-  color: oklch(88% 0.03 55);
+  color: var(--ed-overlay-tech);
   font-weight: 500;
 }
 
@@ -883,7 +911,7 @@ section { padding: 56px 0; }
 
 .ed-bento-sub {
   font-size: 0.8125rem;
-  color: oklch(90% 0.01 70);
+  color: var(--ed-overlay-sub);
   margin-top: 2px;
   max-width: 34ch;
 }
@@ -895,7 +923,7 @@ section { padding: 56px 0; }
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  background: oklch(98% 0.008 75 / 0.88);
+  background: color-mix(in oklch, var(--surface) 88%, transparent);
   color: var(--ink);
   display: inline-flex;
   align-items: center;
@@ -939,28 +967,269 @@ section { padding: 56px 0; }
 .stat-num { font-family: var(--font-display); font-size: clamp(1.85rem, 4vw, 2.75rem); line-height: 1; font-variant-numeric: tabular-nums; }
 .stat-label { font-size: 0.875rem; color: var(--muted); margin-top: 6px; }
 
-.testi-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-@media (min-width: 820px) { .testi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.testi-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+/* Founder Oversized Pull-Quote, Inline Rule Stats & Asymmetric 1+2 Magazine Alumnae Spread */
+.founder-quote-xl {
+  margin: 4px 0 8px;
+  padding-left: 18px;
+  border-left: 2px solid var(--accent);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.stats-row-ed {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  padding-top: 18px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.stat-ed-cell {
+  padding-right: 14px;
+}
+
+.stat-ed-cell + .stat-ed-cell {
+  padding-left: 14px;
+  border-left: 1px solid var(--border);
+}
+
+.testi-ed-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  border-top: 1px solid var(--ink);
+  padding-top: 28px;
+}
+
+@media (min-width: 900px) {
+  .testi-ed-spread {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 44px;
+    align-items: start;
+  }
+}
+
+.testi-ed-lead {
+  display: grid;
+  gap: 18px;
+}
+
+.testi-ed-lead-media {
   border-radius: var(--radius-card);
-  padding: 20px;
+  overflow: hidden;
+  aspect-ratio: 4 / 4.3;
+  background: var(--surface);
+}
+
+.testi-ed-lead-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.testi-ed-lead-body {
+  display: grid;
+  gap: 10px;
+}
+
+.testi-ed-index {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.testi-ed-lead-body blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.testi-ed-lead-body cite,
+.testi-ed-item-copy cite {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.testi-ed-stack {
+  display: grid;
+  gap: 0;
+}
+
+.testi-ed-item {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.testi-ed-item:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.testi-ed-item img {
+  width: 88px;
+  height: 108px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border-radius: 4px;
+}
+
+.testi-ed-item-copy {
+  display: grid;
+  gap: 8px;
+}
+
+.testi-ed-item-copy blockquote {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Signature Editorial Unboxed Hairline Spec Ledger */
+.sig-editorial .sig-stage {
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.sig-editorial .sig-spec-list {
+  gap: 0;
+  border-top: 1px solid var(--border);
+}
+
+.sig-editorial .sig-spec-item {
+  padding: 16px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+}
+
+.sig-editorial .sig-spec-item.is-active {
+  border-left-color: var(--accent);
+  background: color-mix(in oklch, var(--accent) 4%, transparent);
+}
+
+/* Editorial FAQ Sticky 35/65 Hairline Numbered Accordion */
+.faq-ed-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .faq-ed-grid {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: 56px;
+  }
+  .faq-ed-side {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+.faq-ed-side {
   display: grid;
   gap: 14px;
-  align-content: start;
 }
-.testi-card img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: 50% 20%; border-radius: 6px; }
-.testi-card blockquote { margin: 0; font-size: 0.9375rem; color: var(--muted); }
-.testi-card cite { font-style: normal; font-weight: 600; font-size: 0.9375rem; }
 
-/* Opcija 1 Editorial Buttons & Warm Limestone Booking Modal */
+.faq-ed-side p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.faq-ed-meta {
+  margin: 6px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 10px;
+}
+
+.faq-ed-meta dt {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.faq-ed-meta dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.faq-ed-list {
+  gap: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.faq-ed-list .faq-item {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.faq-ed-list .faq-trigger {
+  padding: 18px 4px;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.faq-ed-list .faq-num {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.faq-ed-list .faq-answer {
+  padding: 0 4px 18px 50px;
+}
+
+/* Opcija 1 Editorial Architectural Ink-Wipe Buttons & Right Slide-Over Concierge Drawer */
 .btn-primary,
 .ed-cta-btn {
-  background: linear-gradient(135deg, oklch(37% 0.102 8), oklch(31% 0.095 8));
-  border: 1px solid oklch(31% 0.095 8);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--accent);
+  border: 1px solid var(--ed-cta-end);
+  border-radius: var(--radius-btn);
   color: var(--accent-ink);
-  box-shadow: 0 8px 20px oklch(34% 0.098 8 / 0.18);
+  box-shadow: none;
+}
+
+.btn-primary::before,
+.ed-cta-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ed-cta-end);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms var(--ease-out);
+}
+
+.btn-primary:hover::before,
+.ed-cta-btn:hover::before {
+  transform: scaleX(1);
 }
 
 .ed-cta-lg {
@@ -968,10 +1237,73 @@ section { padding: 56px 0; }
   padding: 11px 22px;
 }
 
-dialog#bookingModal {
-  background: oklch(98.2% 0.006 78);
-  border-color: var(--border);
-  border-radius: 14px;
+dialog#bookingModal.bm-drawer-ed {
+  margin: 0 0 0 auto;
+  width: min(100%, 490px);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--ed-modal-bg);
+  box-shadow: -20px 0 60px color-mix(in oklch, var(--ed-shadow-ink) 18%, transparent);
+  overflow: hidden;
+}
+
+dialog#bookingModal.bm-drawer-ed[open] {
+  animation: edDrawerIn 280ms var(--ease-out);
+}
+
+@keyframes edDrawerIn {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.bm-drawer-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.bm-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.bm-drawer-body {
+  padding: 18px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+  align-content: start;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.bm-drawer-foot {
+  padding: 14px 24px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+dialog#bookingModal.bm-drawer-ed .bm-actions {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 480px) {
+  dialog#bookingModal.bm-drawer-ed .bm-actions {
+    grid-template-columns: 1.35fr 0.65fr;
+  }
 }
 
 /* Vogue / Harper's Bazaar Magazine Spread Franchise Section */
@@ -1008,7 +1340,7 @@ dialog#bookingModal {
   border: 1px solid var(--border);
   aspect-ratio: 4 / 5;
   background: var(--surface);
-  box-shadow: 0 20px 44px oklch(22% 0.018 40 / 0.10);
+  box-shadow: 0 20px 44px color-mix(in oklch, var(--ed-shadow-ink) 10%, transparent);
 }
 
 .ed-fr-img-frame img {
@@ -1025,7 +1357,7 @@ dialog#bookingModal {
   bottom: 16px;
   padding: 6px 13px;
   border-radius: 999px;
-  background: oklch(98% 0.006 78 / 0.90);
+  background: color-mix(in oklch, var(--surface) 90%, transparent);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   color: var(--ink);
@@ -1072,11 +1404,11 @@ dialog#bookingModal {
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background-color 180ms ease, border-left-color 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
 
 .ed-fr-trow:hover {
-  background: oklch(98.5% 0.005 78 / 0.65);
+  background: color-mix(in oklch, var(--surface) 65%, transparent);
 }
 
 .ed-fr-trow[aria-pressed="true"] {

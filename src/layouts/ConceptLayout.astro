@@ -1,16 +1,19 @@
 ---
 import "../styles/base.css";
-import BookingModal from "../components/BookingModal.astro";
+import BookingDrawerEditorial from "../components/BookingDrawerEditorial.astro";
+import BookingModalObsidian from "../components/BookingModalObsidian.astro";
+import BookingSheetRose from "../components/BookingSheetRose.astro";
 import LightboxModal from "../components/LightboxModal.astro";
 import StickyMobileBar from "../components/StickyMobileBar.astro";
 
 interface Props {
   title: string;
   description: string;
+  variant: "editorial" | "obsidian" | "rose";
   fontHref: string;
 }
 
-const { title, description, fontHref } = Astro.props;
+const { title, description, variant, fontHref } = Astro.props;
 ---
 
 <!doctype html>
@@ -20,16 +23,21 @@ const { title, description, fontHref } = Astro.props;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href={fontHref} rel="stylesheet" />
   <script is:inline>
     document.documentElement.classList.add("js");
   </script>
+  <slot name="head" />
 </head>
-<body>
+<body class={`theme-${variant}`}>
+  <a class="skip-link" href="#vrh">Preskoči na sadržaj</a>
   <slot />
-  <BookingModal />
+  {variant === "editorial" && <BookingDrawerEditorial />}
+  {variant === "obsidian" && <BookingModalObsidian />}
+  {variant === "rose" && <BookingSheetRose />}
   <LightboxModal />
   <StickyMobileBar />
   <script>

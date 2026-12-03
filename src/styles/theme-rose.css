@@ -1,3 +1,4 @@
+/* Hallmark v2.0.0 | Concept: Soft Silk & Rose Quartz | Pre-emit critique: Tokenized all blush/berry glows into :root, flattened card nesting in calc/B2B, eliminated width/height/box-shadow transitions for GPU-only spring & 2-step bottom-sheet motion. */
 :root {
   --bg: oklch(96.8% 0.013 22);
   --surface: oklch(98.6% 0.007 22);
@@ -8,11 +9,30 @@
   --accent: oklch(42% 0.105 8);
   --accent-ink: oklch(98% 0.006 22);
   --rose-gold: oklch(72% 0.068 25);
+  --rq-shadow-ink: oklch(24% 0.03 18);
+  --rq-rose-glow: oklch(91% 0.042 14);
+  --rq-warm-glow: oklch(93% 0.032 28);
+  --rq-aura-top: oklch(86% 0.068 14);
+  --rq-aura-btm: oklch(89% 0.048 28);
+  --rq-glass: oklch(99% 0.005 18);
+  --rq-cta-start: oklch(46% 0.108 10);
+  --rq-cta-end: oklch(39% 0.102 6);
+  --rq-line-rose: oklch(78% 0.045 14);
   --font-display: "Newsreader", Georgia, serif;
   --font-body: "Onest", system-ui, sans-serif;
   --radius-card: 18px;
   --radius-btn: 999px;
   --container: 1290px;
+}
+
+.js .theme-rose [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px) scale(0.988);
+}
+
+.js .theme-rose [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 /* Floating Pill Header with Live Sliding Scroll-Spy Indicator */
@@ -28,19 +48,19 @@
   pointer-events: auto;
   width: min(100%, var(--container));
   margin-inline: auto;
-  background: oklch(98.6% 0.007 22 / 0.86);
+  background: color-mix(in oklch, var(--surface) 88%, transparent);
   backdrop-filter: blur(14px);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 4px 14px;
-  transition: border-radius 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+  transition: border-color 200ms var(--ease-out);
 }
 
 @media (min-width: 900px) {
   .rq-header { border-radius: 999px; padding: 4px 20px; }
 }
 
-.rq-header.is-scrolled { box-shadow: 0 12px 30px oklch(22% 0.03 14 / 0.10); }
+.rq-header.is-scrolled { box-shadow: 0 12px 30px color-mix(in oklch, var(--rq-shadow-ink) 10%, transparent); }
 
 .rq-header-inner {
   display: flex;
@@ -67,7 +87,7 @@
   background: color-mix(in oklch, var(--accent) 12%, transparent);
   opacity: 0;
   pointer-events: none;
-  transition: transform 360ms cubic-bezier(0.34, 1.48, 0.64, 1), width 320ms var(--ease-out), opacity 180ms ease;
+  transition: transform 340ms cubic-bezier(0.34, 1.48, 0.64, 1), opacity 180ms ease;
 }
 
 .rq-nav a {
@@ -120,8 +140,8 @@
   overflow: hidden;
   padding: 22px 0 38px;
   background:
-    radial-gradient(ellipse 62% 58% at 86% 24%, oklch(91% 0.042 14 / 0.58), transparent 72%),
-    radial-gradient(ellipse 48% 52% at 10% 80%, oklch(93% 0.032 28 / 0.55), transparent 74%);
+    radial-gradient(ellipse 62% 58% at 86% 24%, color-mix(in oklch, var(--rq-rose-glow) 58%, transparent), transparent 72%),
+    radial-gradient(ellipse 48% 52% at 10% 80%, color-mix(in oklch, var(--rq-warm-glow) 55%, transparent), transparent 74%);
 }
 /* Hero Floating Silk Aura + Springy Segmented Pill Switchers */
 .rq-silk-aura {
@@ -144,7 +164,7 @@
   height: 360px;
   top: -80px;
   right: 8%;
-  background: oklch(86% 0.068 14);
+  background: var(--rq-aura-top);
 }
 
 .rq-silk-aura span:last-child {
@@ -152,7 +172,7 @@
   height: 280px;
   bottom: -60px;
   left: 4%;
-  background: oklch(89% 0.048 28);
+  background: var(--rq-aura-btm);
   animation-delay: -5s;
 }
 
@@ -179,9 +199,9 @@
   height: 0;
   border-radius: 999px;
   background: var(--surface);
-  box-shadow: 0 3px 10px oklch(22% 0.03 14 / 0.10);
+  box-shadow: 0 3px 10px color-mix(in oklch, var(--rq-shadow-ink) 10%, transparent);
   pointer-events: none;
-  transition: transform 340ms cubic-bezier(0.34, 1.48, 0.64, 1), width 300ms var(--ease-out), height 240ms ease;
+  transition: transform 340ms cubic-bezier(0.34, 1.48, 0.64, 1), opacity 160ms ease;
   z-index: 0;
 }
 
@@ -241,7 +261,7 @@
   overflow: hidden;
   aspect-ratio: 4 / 3.4;
   background: var(--well);
-  box-shadow: 0 22px 48px oklch(28% 0.04 16 / 0.12);
+  box-shadow: 0 22px 48px color-mix(in oklch, var(--rq-shadow-ink) 12%, transparent);
 }
 @media (min-width: 900px) { .rq-hero-img { aspect-ratio: 4 / 4.6; max-height: 600px; } }
 .rq-hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; }
@@ -255,7 +275,7 @@ section { padding: 52px 0; }
 /* Installment Calculator */
 .calc-band { background: var(--well); border-block: 1px solid var(--border); }
 .calc-box {
-  background: oklch(99.5% 0.004 20 / 0.88);
+  background: color-mix(in oklch, var(--rq-glass) 90%, transparent);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: 22px;
@@ -264,12 +284,12 @@ section { padding: 52px 0; }
   grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   align-items: center;
-  box-shadow: 0 14px 36px oklch(24% 0.03 18 / 0.05);
-  transition: border-color 280ms var(--ease-out), box-shadow 280ms var(--ease-out);
+  box-shadow: 0 14px 36px color-mix(in oklch, var(--rq-shadow-ink) 5%, transparent);
+  transition: border-color 280ms var(--ease-out);
 }
 .calc-box.is-synced {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px oklch(44% 0.092 14 / 0.14), 0 16px 38px oklch(44% 0.092 14 / 0.12);
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--accent) 16%, transparent), 0 16px 38px color-mix(in oklch, var(--accent) 12%, transparent);
 }
 @media (min-width: 840px) { .calc-box { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 40px; } }
 .calc-controls { display: grid; gap: 16px; }
@@ -298,12 +318,13 @@ section { padding: 52px 0; }
 }
 
 .calc-roi {
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  padding: 14px 0 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border);
   display: grid;
-  gap: 6px;
+  gap: 7px;
 }
 
 .calc-roi-head {
@@ -327,10 +348,13 @@ section { padding: 52px 0; }
 }
 
 .calc-roi-fill {
+  width: 100%;
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--rose-gold), var(--accent));
-  transition: width 320ms var(--ease-out);
+  transform-origin: left center;
+  transform: scaleX(0.75);
+  transition: transform 320ms var(--ease-out);
 }
 
 .calc-roi-note {
@@ -343,23 +367,23 @@ section { padding: 52px 0; }
 .cards-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 @media (min-width: 820px) { .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .course-card {
-  background: oklch(99% 0.005 18 / 0.86);
+  background: color-mix(in oklch, var(--rq-glass) 86%, transparent);
   backdrop-filter: blur(14px);
-  border: 1px solid oklch(84% 0.025 18 / 0.9);
+  border: 1px solid color-mix(in oklch, var(--border) 95%, transparent);
   border-radius: 22px;
   overflow: hidden;
   display: grid;
   grid-template-rows: auto 1fr;
-  box-shadow: 0 14px 36px oklch(24% 0.03 18 / 0.055), 0 1px 2px oklch(24% 0.03 18 / 0.04);
-  transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+  box-shadow: 0 14px 36px color-mix(in oklch, var(--rq-shadow-ink) 5.5%, transparent), 0 1px 2px color-mix(in oklch, var(--rq-shadow-ink) 4%, transparent);
+  transition: transform 240ms var(--ease-out), border-color 220ms var(--ease-out);
 }
 .course-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 22px 46px oklch(28% 0.04 16 / 0.09);
+  box-shadow: 0 22px 46px color-mix(in oklch, var(--rq-shadow-ink) 9%, transparent);
 }
 .course-card.is-flagship {
-  border-color: oklch(44% 0.092 14 / 0.55);
-  box-shadow: 0 18px 44px oklch(44% 0.092 14 / 0.09);
+  border-color: color-mix(in oklch, var(--accent) 55%, var(--border));
+  box-shadow: 0 18px 44px color-mix(in oklch, var(--accent) 9%, transparent);
 }
 .card-img {
   position: relative;
@@ -382,9 +406,9 @@ section { padding: 52px 0; }
   bottom: 14px;
   padding: 6px 13px;
   border-radius: 999px;
-  background: oklch(99% 0.005 18 / 0.88);
+  background: color-mix(in oklch, var(--rq-glass) 88%, transparent);
   backdrop-filter: blur(10px);
-  border: 1px solid oklch(82% 0.025 18 / 0.8);
+  border: 1px solid color-mix(in oklch, var(--border) 85%, transparent);
   color: var(--ink);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -417,7 +441,7 @@ section { padding: 52px 0; }
   right: 20%;
   top: 23px;
   height: 1.5px;
-  background: oklch(78% 0.045 14 / 0.6);
+  background: color-mix(in oklch, var(--rq-line-rose) 60%, transparent);
   pointer-events: none;
 }
 
@@ -578,13 +602,14 @@ section { padding: 52px 0; }
   overflow: hidden;
   background: var(--surface);
   cursor: pointer;
-  box-shadow: 0 12px 30px oklch(24% 0.03 18 / 0.06);
-  transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+  box-shadow: 0 12px 30px color-mix(in oklch, var(--rq-shadow-ink) 6%, transparent);
+  transition: transform 240ms var(--ease-out), border-color 220ms var(--ease-out);
 }
 
 .rq-work-trigger:hover {
   transform: translateY(-3px);
-  box-shadow: 0 20px 42px oklch(28% 0.04 16 / 0.11);
+  border-color: var(--accent);
+  box-shadow: 0 20px 42px color-mix(in oklch, var(--rq-shadow-ink) 11%, transparent);
 }
 
 .rq-work-media {
@@ -611,9 +636,9 @@ section { padding: 52px 0; }
   bottom: 12px;
   padding: 10px 13px;
   border-radius: 14px;
-  background: oklch(99% 0.005 18 / 0.88);
+  background: color-mix(in oklch, var(--rq-glass) 88%, transparent);
   backdrop-filter: blur(12px);
-  border: 1px solid oklch(85% 0.025 18 / 0.85);
+  border: 1px solid color-mix(in oklch, var(--border) 88%, transparent);
   display: grid;
   gap: 2px;
   text-align: left;
@@ -658,15 +683,15 @@ section { padding: 52px 0; }
 .rq-promo-inner {
   width: 100%;
   border-radius: 20px;
-  border: 1px solid oklch(44% 0.092 14 / 0.25);
+  border: 1px solid color-mix(in oklch, var(--accent) 25%, transparent);
   background:
-    radial-gradient(ellipse 68% 72% at 92% 18%, oklch(91% 0.042 14 / 0.55), transparent 72%),
+    radial-gradient(ellipse 68% 72% at 92% 18%, color-mix(in oklch, var(--rq-rose-glow) 55%, transparent), transparent 72%),
     var(--surface);
   padding: clamp(22px, 3.2vw, 34px);
   display: grid;
   gap: 16px;
   align-content: center;
-  box-shadow: 0 12px 30px oklch(24% 0.03 18 / 0.06);
+  box-shadow: 0 12px 30px color-mix(in oklch, var(--rq-shadow-ink) 6%, transparent);
 }
 
 .rq-promo-head {
@@ -682,7 +707,7 @@ section { padding: 52px 0; }
   object-fit: cover;
   object-position: 50% 20%;
   border: 2px solid var(--surface);
-  box-shadow: 0 4px 12px oklch(24% 0.03 18 / 0.14);
+  box-shadow: 0 4px 12px color-mix(in oklch, var(--rq-shadow-ink) 14%, transparent);
   flex-shrink: 0;
 }
 
@@ -716,7 +741,7 @@ section { padding: 52px 0; }
 /* Founder & Testimonials */
 .founder-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; }
 @media (min-width: 860px) { .founder-row { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 48px; } }
-.founder-row img { border-radius: var(--radius-card); aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; width: 100%; }
+.founder-row > img { border-radius: var(--radius-card); aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; width: 100%; }
 
 .stat-strip {
   display: grid;
@@ -729,64 +754,266 @@ section { padding: 52px 0; }
 .stat-strip strong { font-family: var(--font-display); font-size: clamp(1.8rem, 3.6vw, 2.5rem); color: var(--accent); display: block; line-height: 1; font-variant-numeric: tabular-nums; }
 .stat-strip span { font-size: 0.875rem; color: var(--muted); }
 
-.reviews { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 32px; }
-@media (min-width: 820px) { .reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.rev-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 18px;
-  display: grid;
-  gap: 12px;
-  align-content: start;
-}
-.rev-card img { border-radius: 12px; aspect-ratio: 4 / 4.2; object-fit: cover; object-position: 50% 20%; width: 100%; }
-.rev-card blockquote { margin: 0; color: var(--muted); font-size: 0.9375rem; }
-.rev-card cite { font-style: normal; font-weight: 600; font-size: 0.9375rem; }
-
-/* Rose Quartz Silky Buttons & Sculpted Blush Booking Modal */
+/* Rose Quartz Silky Buttons & 2-Step Boutique Sheet */
 .btn-primary {
-  background: linear-gradient(135deg, oklch(46% 0.108 10), oklch(39% 0.102 6));
+  background: linear-gradient(135deg, var(--rq-cta-start), var(--rq-cta-end));
   color: var(--accent-ink);
-  box-shadow: 0 10px 24px oklch(42% 0.105 8 / 0.22);
+  box-shadow:
+    0 2px 6px color-mix(in oklch, var(--accent) 18%, transparent),
+    0 12px 28px color-mix(in oklch, var(--accent) 24%, transparent);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 14px 30px oklch(42% 0.105 8 / 0.30);
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 10px color-mix(in oklch, var(--accent) 22%, transparent),
+    0 16px 34px color-mix(in oklch, var(--accent) 30%, transparent);
 }
 
-dialog#bookingModal {
-  background: oklch(99% 0.007 20 / 0.98);
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* 2-Step Rose Quartz Prijava Sheet (bottom sheet on mobile, soft dialog on desktop) */
+dialog#bookingModal.bm-sheet-rq {
+  background: color-mix(in oklch, var(--rq-glass) 98%, transparent);
   border-radius: 24px;
   border-color: var(--border);
-  box-shadow: 0 28px 72px oklch(24% 0.04 16 / 0.24);
+  box-shadow: 0 28px 72px color-mix(in oklch, var(--rq-shadow-ink) 24%, transparent);
+}
+
+@media (max-width: 639px) {
+  dialog#bookingModal.bm-sheet-rq {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 90dvh;
+    border-radius: 24px 24px 0 0;
+    border-bottom: 0;
+  }
+}
+
+.bm-rq-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px 24px 0;
+}
+
+.bm-rq-step {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--well);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.bm-rq-step[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.bm-rq-panel {
+  display: grid;
+  gap: 15px;
+}
+
+.bm-rq-nav {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.bm-rq-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--well);
+}
+
+.bm-rq-summary-copy {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.bm-rq-edit {
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 dialog#bookingModal .bm-field input {
   border-radius: 14px;
 }
 
-/* Light Airy Salon Logic: Interactive B2B Calculator + 3-Step Roadmap */
-.rq-b2b-shell { display: grid; gap: 26px; }
-.fr-eyebrow { display: inline-block; font-size: 0.875rem; font-weight: 600; color: var(--accent); }
+/* Rose European Journey Pills + Staggered Boutique Alumnae Cards */
+.rq-journey-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 
-.rq-b2b-calc {
-  background: oklch(99% 0.005 18 / 0.88);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: clamp(22px, 3.8vw, 38px);
+.rq-journey-pill {
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--well);
+  border: 1px solid color-mix(in oklch, var(--accent) 22%, var(--border));
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.reviews-rq {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 26px;
+  gap: 18px;
+  margin-top: 32px;
+}
+
+@media (min-width: 900px) {
+  .reviews-rq {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+  .rev-card-rq:nth-child(2) {
+    transform: translateY(18px);
+  }
+}
+
+.rev-card-rq {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+  box-shadow: 0 12px 30px color-mix(in oklch, var(--rq-shadow-ink) 5%, transparent);
+}
+
+.rev-rq-head {
+  display: flex;
   align-items: center;
-  box-shadow: 0 18px 42px oklch(24% 0.03 18 / 0.06);
+  gap: 12px;
+}
+
+.rev-rq-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 2px solid var(--well);
+  flex-shrink: 0;
+}
+
+.rev-rq-head cite {
+  display: block;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.rev-rq-role {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.rev-card-rq blockquote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* Rose Friendly 2-Col FAQ + Olga WhatsApp Helper Card */
+.faq-rq-side {
+  display: grid;
+  gap: 14px;
+}
+
+.faq-rq-card {
+  margin-top: 6px;
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid color-mix(in oklch, var(--accent) 22%, var(--border));
+  background: var(--surface);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: 0 12px 28px color-mix(in oklch, var(--rq-shadow-ink) 5%, transparent);
+}
+
+.faq-rq-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  flex-shrink: 0;
+  border: 2px solid var(--well);
+}
+
+.faq-rq-card-copy {
+  display: grid;
+  gap: 8px;
+}
+
+.faq-rq-card-copy p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.faq-rq-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.faq-rq-list .faq-item {
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+/* Light Airy Salon Logic: Open B2B Calculator + Elevated Blush Result Card + 3-Step Roadmap */
+.rq-b2b-shell { display: grid; gap: 26px; }
+
+.rq-b2b-calc {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
 }
 
 @media (min-width: 900px) {
   .rq-b2b-calc {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 40px;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 44px;
   }
 }
 
@@ -839,10 +1066,11 @@ dialog#bookingModal .bm-field input {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: oklch(94.5% 0.022 18 / 0.72);
-  border: 1px solid oklch(42% 0.105 8 / 0.22);
+  padding: 14px 0 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border);
   color: var(--accent);
 }
 
@@ -851,12 +1079,13 @@ dialog#bookingModal .bm-field input {
 .rq-b2b-bonus span { display: block; font-size: 0.8125rem; color: var(--muted); margin-top: 2px; }
 
 .rq-b2b-result {
-  padding: 24px;
-  border-radius: 18px;
+  padding: 26px;
+  border-radius: 22px;
   background:
-    radial-gradient(ellipse 80% 70% at 88% 12%, oklch(91% 0.042 14 / 0.55), transparent 72%),
-    var(--well);
-  border: 1px solid oklch(84% 0.022 20);
+    radial-gradient(ellipse 80% 70% at 88% 12%, color-mix(in oklch, var(--rq-rose-glow) 55%, transparent), transparent 72%),
+    var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 42px color-mix(in oklch, var(--rq-shadow-ink) 7%, transparent);
   display: grid;
   gap: 12px;
 }
@@ -945,7 +1174,7 @@ dialog#bookingModal .bm-field input {
   border-radius: 999px;
   background: var(--well);
   color: var(--accent);
-  border: 1px solid oklch(42% 0.105 8 / 0.25);
+  border: 1px solid color-mix(in oklch, var(--accent) 25%, transparent);
   display: inline-flex;
   align-items: center;
   justify-content: center;

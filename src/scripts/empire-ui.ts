@@ -4,15 +4,18 @@ export function initEmpireUI(): void {
   initRevealObserver();
   initScrollChrome();
   initReadingProgress();
+  initEditorialScrollProgress();
   initScrollSpy();
   initMobileNav();
   initEditorialLookbook();
   initObsidianSpotlight();
+  initObsidianTestimonials();
   initRoseGalleryFilter();
   initFranchiseToggle();
   initEditorialFranchise();
   initBoutiqueB2BCalc();
   initFoilTilt();
+  initMagneticButtons();
   initSpringPills();
   initSignatureScene();
   initFaqAccordion();
@@ -81,6 +84,31 @@ function initReadingProgress(): void {
     const max = Math.max(1, doc.scrollHeight - window.innerHeight);
     const ratio = Math.min(1, Math.max(0, window.scrollY / max));
     bar.style.setProperty("--read-progress", ratio.toFixed(4));
+    ticking = false;
+  };
+  update();
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
+}
+
+function initEditorialScrollProgress(): void {
+  const bar = document.querySelector<HTMLElement>("[data-ed-scroll-progress]");
+  if (!bar) return;
+
+  let ticking = false;
+  const update = () => {
+    const doc = document.documentElement;
+    const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+    bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     ticking = false;
   };
   update();
@@ -212,39 +240,69 @@ function initSignatureScene(): void {
   const scene = document.querySelector<HTMLElement>("[data-signature-scene]");
   if (!scene) return;
 
+  const stage = scene.querySelector<HTMLElement>("[data-loupe-stage]");
   const pins = Array.from(scene.querySelectorAll<HTMLButtonElement>("[data-hotspot-btn]"));
   const specs = Array.from(scene.querySelectorAll<HTMLButtonElement>("[data-hotspot-spec]"));
+  const zoomBtn = scene.querySelector<HTMLButtonElement>("[data-rq-zoom]");
+  const zoomLabel = scene.querySelector<HTMLElement>("[data-rq-zoom-label]");
+
+  const syncZoomOrigin = (el?: HTMLElement) => {
+    if (!stage || !el) return;
+    const x = el.dataset.x || "50";
+    const y = el.dataset.y || "50";
+    stage.style.setProperty("--zx", `${x}%`);
+    stage.style.setProperty("--zy", `${y}%`);
+  };
 
   const activate = (id: string) => {
+    let matchedEl: HTMLElement | undefined;
     pins.forEach((p) => {
       const match = p.dataset.hotspotBtn === id;
       p.classList.toggle("is-active", match);
       p.setAttribute("aria-pressed", String(match));
+      if (match) matchedEl = p;
     });
     specs.forEach((s) => {
       const match = s.dataset.hotspotSpec === id;
       s.classList.toggle("is-active", match);
       s.setAttribute("aria-pressed", String(match));
     });
+    syncZoomOrigin(matchedEl);
   };
 
   pins.forEach((p) => p.addEventListener("click", () => activate(p.dataset.hotspotBtn || "")));
   specs.forEach((s) => s.addEventListener("click", () => activate(s.dataset.hotspotSpec || "")));
+  syncZoomOrigin(pins.find((p) => p.classList.contains("is-active")) || pins[0]);
 
-  const stage = scene.querySelector<HTMLElement>("[data-loupe-stage]");
+  if (zoomBtn && stage) {
+    zoomBtn.addEventListener("click", () => {
+      const activePin = pins.find((p) => p.classList.contains("is-active")) || pins[0];
+      syncZoomOrigin(activePin);
+      const nextZoom = !stage.classList.contains("is-zoomed");
+      stage.classList.toggle("is-zoomed", nextZoom);
+      zoomBtn.setAttribute("aria-pressed", String(nextZoom));
+      if (zoomLabel) {
+        zoomLabel.textContent = nextZoom ? "Vrati prikaz 1×" : "Uvećaj spoj 1.6×";
+      }
+    });
+  }
+
   const loupe = scene.querySelector<HTMLElement>("[data-macro-loupe]");
   if (stage && loupe && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     stage.addEventListener("pointermove", (e) => {
-      if ((e.target as HTMLElement).closest("[data-hotspot-btn]")) {
+      if ((e.target as HTMLElement).closest("[data-hotspot-btn], [data-rq-zoom]")) {
         stage.classList.remove("is-loupe-active");
         return;
       }
+      if (stage.classList.contains("is-zoomed")) return;
       const rect = stage.getBoundingClientRect();
-      const px = ((e.clientX - rect.left) / rect.width) * 100;
-      const py = ((e.clientY - rect.top) / rect.height) * 100;
-      loupe.style.left = `${px}%`;
-      loupe.style.top = `${py}%`;
-      loupe.style.backgroundPosition = `${px}% ${py}%`;
+      const lx = e.clientX - rect.left;
+      const ly = e.clientY - rect.top;
+      const px = (lx / rect.width) * 100;
+      const py = (ly / rect.height) * 100;
+      loupe.style.setProperty("--lx", `${lx.toFixed(1)}px`);
+      loupe.style.setProperty("--ly", `${ly.toFixed(1)}px`);
+      loupe.style.backgroundPosition = `${px.toFixed(1)}% ${py.toFixed(1)}%`;
       stage.classList.add("is-loupe-active");
     });
     stage.addEventListener("pointerleave", () => stage.classList.remove("is-loupe-active"));
@@ -263,12 +321,18 @@ function initFaqAccordion(): void {
       const isOpen = trigger.getAttribute("aria-expanded") === "true";
       items.forEach((other) => {
         const otherBtn = other.querySelector<HTMLButtonElement>("[data-faq-trigger]");
+        const panelId = otherBtn?.getAttribute("aria-controls");
+        const panel = panelId ? document.getElementById(panelId) : null;
         other.classList.remove("is-open");
         otherBtn?.setAttribute("aria-expanded", "false");
+        panel?.setAttribute("aria-hidden", "true");
       });
       if (!isOpen) {
+        const panelId = trigger.getAttribute("aria-controls");
+        const panel = panelId ? document.getElementById(panelId) : null;
         item.classList.add("is-open");
         trigger.setAttribute("aria-expanded", "true");
+        panel?.setAttribute("aria-hidden", "false");
       }
     });
   });
@@ -302,7 +366,7 @@ function initEditorialLookbook(): void {
     const course = EMPIRE_DATA.courses.find((c) => c.id === courseId);
     if (!course) return;
 
-    if (captionEl) captionEl.textContent = `0${idx + 1} / 0${rows.length} · ${course.duration}`;
+    if (captionEl) captionEl.textContent = `0${idx + 1} / 0${rows.length}, ${course.duration}`;
     if (levelEl) levelEl.textContent = course.levelLabel;
     if (priceEl) priceEl.textContent = course.priceFormatted;
     if (titleEl) titleEl.textContent = course.title;
@@ -468,7 +532,7 @@ function initGalleryAndLightbox(): void {
       lbImg.alt = item.alt;
     }
     if (lbCap) lbCap.textContent = `${item.label} (${currentIndex + 1} / ${items.length})`;
-    if (lbDetail) lbDetail.textContent = `${item.technique} — ${item.detail}`;
+    if (lbDetail) lbDetail.textContent = `${item.technique}: ${item.detail}`;
   }
 
   function openLightbox(idx: number) {
@@ -631,12 +695,50 @@ function initBookingModal(): void {
   const copiedIcon = dialog.querySelector<SVGElement>("#bmCopiedIcon");
   const copyLabel = dialog.querySelector<HTMLElement>("#bmCopyLabel");
   const closeBtn = dialog.querySelector<HTMLButtonElement>("#ebCloseModal");
+  const panel1 = dialog.querySelector<HTMLElement>('[data-bm-panel="1"]');
+  const panel2 = dialog.querySelector<HTMLElement>('[data-bm-panel="2"]');
+  const stepBtns = Array.from(dialog.querySelectorAll<HTMLButtonElement>("[data-bm-step]"));
+  const nextBtn = dialog.querySelector<HTMLButtonElement>("[data-bm-next]");
+  const backBtn = dialog.querySelector<HTMLButtonElement>("[data-bm-back]");
+  const stepSummaryEl = dialog.querySelector<HTMLElement>("#bmStep1Summary");
 
   if (!courseInput || !payInput || !chanInput || !nameEl || !phoneEl || !previewEl || !sendLink || !sendLabel) return;
+
+  const syncStepSummary = () => {
+    if (!stepSummaryEl) return;
+    const courseDisplay = dialog.querySelector<HTMLElement>('[data-custom-select="bmCourse"] [data-cs-display]')?.textContent?.trim();
+    stepSummaryEl.textContent = `${courseDisplay || courseInput.value}, ${payInput.value}`;
+  };
+
+  const setBookingStep = (step: 1 | 2) => {
+    if (!panel1 || !panel2) return;
+    const isStep1 = step === 1;
+    panel1.hidden = !isStep1;
+    panel2.hidden = isStep1;
+    stepBtns.forEach((btn) => {
+      const match = Number(btn.dataset.bmStep) === step;
+      btn.setAttribute("aria-selected", String(match));
+    });
+    syncStepSummary();
+    if (!isStep1) {
+      updatePreview();
+      nameEl.focus();
+    }
+  };
+
+  stepBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = Number(btn.dataset.bmStep) === 2 ? 2 : 1;
+      setBookingStep(target);
+    });
+  });
+  nextBtn?.addEventListener("click", () => setBookingStep(2));
+  backBtn?.addEventListener("click", () => setBookingStep(1));
 
   const setPayment = (val: string) => {
     payInput.value = val;
     payBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.bmPay === val)));
+    syncStepSummary();
   };
 
   const setChannel = (val: string) => {
@@ -666,17 +768,17 @@ function initBookingModal(): void {
     previewEl.textContent = msg;
     const chan = chanInput.value;
     if (chan === "whatsapp") {
-      if (chanLabelEl) chanLabelEl.textContent = "WhatsApp · Najbrži odgovor";
+      if (chanLabelEl) chanLabelEl.textContent = "WhatsApp: Najbrži odgovor";
       sendLink.href = `https://wa.me/${EMPIRE_DATA.whatsappNumber}?text=${encodeURIComponent(msg)}`;
       sendLink.target = "_blank";
       sendLabel.textContent = "Pošalji putem WhatsAppa";
     } else if (chan === "telegram") {
-      if (chanLabelEl) chanLabelEl.textContent = "Telegram · @empire_hair";
+      if (chanLabelEl) chanLabelEl.textContent = "Telegram: @empire_hair";
       sendLink.href = EMPIRE_DATA.telegramUrl;
       sendLink.target = "_blank";
       sendLabel.textContent = "Otvori Telegram";
     } else {
-      if (chanLabelEl) chanLabelEl.textContent = "Poziv · Direktan razgovor";
+      if (chanLabelEl) chanLabelEl.textContent = "Poziv: Direktan razgovor";
       sendLink.href = EMPIRE_DATA.phoneHref;
       sendLink.removeAttribute("target");
       sendLabel.textContent = `Nazovi ${EMPIRE_DATA.phoneDisplay}`;
@@ -743,9 +845,14 @@ function initBookingModal(): void {
       if (matchPay) setPayment(matchPay.dataset.bmPay || "Jednokratno");
     }
     resetCopyBtn();
+    setBookingStep(1);
     updatePreview();
     dialog.showModal();
-    nameEl.focus();
+    if (!panel1) {
+      nameEl.focus();
+    } else {
+      dialog.querySelector<HTMLButtonElement>('[data-custom-select="bmCourse"] [data-cs-trigger]')?.focus();
+    }
   });
 
   updatePreview();
@@ -928,7 +1035,7 @@ function initInstallmentCalc(): void {
     }
     if (roiFillEl) {
       const pct = Math.min(100, Math.max(25, Math.round((c.roiClients / 8) * 100)));
-      roiFillEl.style.width = `${pct}%`;
+      roiFillEl.style.transform = `scaleX(${(pct / 100).toFixed(3)})`;
     }
     bookBtn.setAttribute("data-course", c.shortTitle);
     bookBtn.setAttribute("data-payment", activeRate === 1 ? "Jednokratno" : `Na ${activeRate} rate`);
@@ -1054,7 +1161,7 @@ function initFranchiseToggle(): void {
     if (badgeEl) badgeEl.textContent = tier.badge;
     if (savingsEl) savingsEl.textContent = tier.savingsFormatted;
     if (netEl) netEl.textContent = tier.netCostFormatted;
-    if (barEl) barEl.style.width = tier.id === "2y" ? "100%" : "50%";
+    if (barEl) barEl.style.transform = tier.id === "2y" ? "scaleX(1)" : "scaleX(0.5)";
     if (ctaEl) ctaEl.setAttribute("data-note", tier.bookingNote);
   };
 
@@ -1222,5 +1329,59 @@ function enableClosedByFallback(dialog: HTMLDialogElement): void {
   });
   dialog.addEventListener("pointerup", (e) => {
     if (pressedOutside && isOutside(e)) dialog.close("backdrop");
+  });
+}
+
+function initMagneticButtons(): void {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const targets = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-magnetic], .theme-obsidian .btn-primary")
+  );
+  if (!targets.length) return;
+
+  targets.forEach((btn) => {
+    btn.addEventListener("pointermove", (e) => {
+      const r = btn.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      const dx = Math.max(-6, Math.min(6, nx * 12));
+      const dy = Math.max(-4, Math.min(4, ny * 8));
+      btn.style.setProperty("--mag-x", `${dx.toFixed(1)}px`);
+      btn.style.setProperty("--mag-y", `${dy.toFixed(1)}px`);
+    });
+    btn.addEventListener("pointerleave", () => {
+      btn.style.setProperty("--mag-x", "0px");
+      btn.style.setProperty("--mag-y", "0px");
+    });
+  });
+}
+
+function initObsidianTestimonials(): void {
+  const stage = document.querySelector<HTMLElement>("[data-ob-testi-stage]");
+  if (!stage) return;
+
+  const tabs = Array.from(stage.querySelectorAll<HTMLButtonElement>("[data-ob-testi-btn]"));
+  const panels = Array.from(stage.querySelectorAll<HTMLElement>("[data-ob-testi-panel]"));
+  if (!tabs.length || !panels.length) return;
+
+  const selectTab = (idx: number) => {
+    tabs.forEach((t) => {
+      const match = Number(t.dataset.obTestiBtn) === idx;
+      t.setAttribute("aria-selected", String(match));
+    });
+    panels.forEach((p) => {
+      const match = Number(p.dataset.obTestiPanel) === idx;
+      p.hidden = !match;
+      p.classList.toggle("is-active", match);
+    });
+  };
+
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectTab(Number(btn.dataset.obTestiBtn || 0));
+    });
   });
 }

@@ -17,7 +17,8 @@ const obsidianCourses = [
 ---
 
 <ConceptLayout
-  title="Empire Beauty Osijek — Obsidian & Champagne Atelier"
+  variant="obsidian"
+  title="Empire Beauty Osijek, Obsidian & Champagne Atelier"
   description="Certificirani treninzi nadogradnje kose i B2B franšiza u Osijeku pod vodstvom Olge Kovtunets."
   fontHref="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Gloock&display=swap"
 >
@@ -75,7 +76,7 @@ const obsidianCourses = [
       <a href="#faq" style="--i: 5;">Česta pitanja</a>
     </nav>
     <div class="wrap ob-fs-foot">
-      <span>{EMPIRE_DATA.address} · {EMPIRE_DATA.phoneDisplay}</span>
+      <span>{EMPIRE_DATA.address}, {EMPIRE_DATA.phoneDisplay}</span>
       <button type="button" class="btn-primary ob-sheen" data-book>Rezerviraj termin</button>
     </div>
   </div>
@@ -162,7 +163,7 @@ const obsidianCourses = [
                   )}
                 </div>
                 <div style="display: grid; gap: 10px;">
-                  <div class="atelier-meta">{c.duration} · {c.installmentNote} ({c.monthlyFrom})</div>
+                  <div class="atelier-meta">{c.duration}, {c.installmentNote} ({c.monthlyFrom})</div>
                   <details class="syllabus-details">
                     <summary>
                       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
@@ -185,7 +186,12 @@ const obsidianCourses = [
 
     <section id="radovi" class="ob-band">
       <div class="wrap">
-        <SignatureCapsules blendDark={true} />
+        <SignatureCapsules
+          variant="obsidian"
+          blendDark={true}
+          title={EMPIRE_DATA.signature.title}
+          subtitle={EMPIRE_DATA.signature.copy}
+        />
         <div class="ob-gal-divider" aria-hidden="true"></div>
         <GalleryObsidian />
       </div>
@@ -195,32 +201,60 @@ const obsidianCourses = [
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <h2>Glas naših polaznica</h2>
-          <p>Stvarni rezultati i povjerenje nakon praktične nastave u Osijeku.</p>
+          <p>Odaberite polaznicu za uvid u dojmove nakon praktične nastave u Osijeku.</p>
         </div>
-        <div class="testi-grid">
-          {EMPIRE_DATA.testimonials.map((t, idx) => (
-            <article class="glass-card" data-reveal data-glow-card style={`--stagger: ${idx};`}>
-              <div class="ob-photo-blend">
-                <img src={t.image} width="800" height="1067" loading="lazy" alt={`Učenica ${t.name}`} />
-              </div>
-              <blockquote>„{t.quote}“</blockquote>
-              <cite>{t.name}</cite>
-            </article>
-          ))}
+
+        <div class="ob-testi-stage" data-ob-testi-stage data-reveal>
+          <div class="ob-testi-tabs" role="tablist" aria-label="Odaberi iskustvo polaznice">
+            {EMPIRE_DATA.testimonials.map((t, idx) => (
+              <button
+                type="button"
+                class="ob-testi-tab"
+                role="tab"
+                data-ob-testi-btn={idx}
+                aria-selected={idx === 0 ? "true" : "false"}
+              >
+                <span class="ob-testi-num">{`0${idx + 1}`}</span>
+                <span class="ob-testi-name">{t.name}</span>
+              </button>
+            ))}
+          </div>
+
+          <div class="ob-testi-viewport" data-glow-card>
+            {EMPIRE_DATA.testimonials.map((t, idx) => (
+              <article
+                class={`ob-testi-slide ${idx === 0 ? "is-active" : ""}`}
+                data-ob-testi-panel={idx}
+                hidden={idx !== 0}
+              >
+                <div class="ob-testi-media ob-photo-blend">
+                  <img src={t.image} width="800" height="1067" loading="lazy" alt={`Učenica ${t.name}`} />
+                </div>
+                <div class="ob-testi-body">
+                  <span class="ob-testi-badge">Certificirana polaznica</span>
+                  <blockquote>„{t.quote}“</blockquote>
+                  <div class="ob-testi-foot">
+                    <cite>{t.name}</cite>
+                    <span>Empire Beauty Akademija, Osijek</span>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
 
     <section id="o-meni" class="ob-band">
       <div class="wrap founder-wrap">
-        <div style="display: grid; gap: 14px;" data-reveal>
+        <div style="display: grid; gap: 16px;" data-reveal>
           <div class="sec-head" style="margin-bottom: 4px;">
             <h2>{EMPIRE_DATA.founder.name}, 9 godina međunarodne prakse</h2>
           </div>
           {EMPIRE_DATA.founder.bioParagraphs.map((p) => <p style="color: var(--muted);">{p}</p>)}
-          <div class="stats">
+          <div class="stats stats-ob-monumental">
             {EMPIRE_DATA.founder.stats.map((s) => (
-              <div>
+              <div class="stat-ob-item">
                 <strong data-count={s.num} data-suffix={s.suffix}>{s.value}</strong>
                 <span>{s.label}</span>
               </div>
@@ -241,7 +275,7 @@ const obsidianCourses = [
 
     <section id="faq" class="ob-band">
       <div class="wrap">
-        <FaqSection />
+        <FaqSection variant="obsidian" />
       </div>
     </section>
   </main>
